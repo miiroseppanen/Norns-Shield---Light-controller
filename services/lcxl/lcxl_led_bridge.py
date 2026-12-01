@@ -122,6 +122,23 @@ class Bridge:
         except Exception as exc:  # rtmidi.SystemError / OSError on unplug
             print(f"[LCXL] send failed: {exc!r}", flush=True)
 
+    def close_out(self) -> None:
+        port = self.out
+        self.out, gone, self.out_name = None, self.out_name, None
+        if port is None:
+            return gone
+        try:
+            port.close_port()
+        except Exception:
+            pass
+        delete = getattr(port, "delete", None)
+        if callable(delete):
+            try:
+                delete()
+            except Exception:
+                pass
+        return gone
+
     def on_feedback(self, event, _data=None) -> None:
         msg, _delta = event
         result = translate(list(msg))
@@ -129,7 +146,11 @@ class Bridge:
             return
         key, out = result
         with self.lock:
+            changed = self.cache.get(key) != out
             self.cache[key] = out
+            if changed:
+                code = out[-2] if out and out[0] == 0xF0 else (out[2] if len(out) > 2 else None)
+                print(f"[LCXL] {key} -> {code}", flush=True)
             self.send(out)
 
     def replay(self) -> None:
@@ -137,6 +158,21 @@ class Bridge:
             self.send(reset_leds(MIDI_CHANNEL))
             for message in self.cache.values():
                 self.send(message)
+
+
+def _close_midi(port) -> None:
+    if port is None:
+        return
+    try:
+        port.close_port()
+    except Exception:
+        pass
+    delete = getattr(port, "delete", None)
+    if callable(delete):
+        try:
+            delete()
+        except Exception:
+            pass
 
 
 def main() -> int:
@@ -158,17 +194,20 @@ def main() -> int:
     feedback_in.set_callback(bridge.on_feedback)
     print(f"[LCXL] feedback input: {VIRTUAL_PORT} (template {TEMPLATE}, channel {MIDI_CHANNEL})", flush=True)
 
+    # One scanner client for the process. Constructing MidiOut every poll
+    # leaks ALSA sequencer clients until open() fails with ENOMEM.
+    scanner = rtmidi.MidiOut()
     while running:
-        probe = rtmidi.MidiOut()
-        names = list(probe.get_ports())
+        try:
+            names = list(scanner.get_ports())
+        except Exception as exc:
+            print(f"[LCXL] port scan failed: {exc!r}", flush=True)
+            time.sleep(POLL_INTERVAL)
+            continue
         found = physical_lcxl_index(names)
         if bridge.out_name and (found is None or names[found] != bridge.out_name):
             with bridge.lock:
-                try:
-                    bridge.out.close_port()
-                except Exception:
-                    pass
-                bridge.out, gone, bridge.out_name = None, bridge.out_name, None
+                gone = bridge.close_out()
             print(f"[LCXL] disconnected: {gone}", flush=True)
         if found is not None and bridge.out_name is None:
             port = rtmidi.MidiOut()
@@ -176,16 +215,19 @@ def main() -> int:
                 port.open_port(found, "LCXL LED Bridge Output")
             except Exception as exc:
                 print(f"[LCXL] open failed: {names[found]}: {exc!r}", flush=True)
+                _close_midi(port)
             else:
                 with bridge.lock:
                     bridge.out, bridge.out_name = port, names[found]
                 print(f"[LCXL] connected: {names[found]}", flush=True)
                 bridge.replay()
-        del probe
         time.sleep(POLL_INTERVAL)
 
     with bridge.lock:
         bridge.send(reset_leds(MIDI_CHANNEL))
+        bridge.close_out()
+    _close_midi(scanner)
+    _close_midi(feedback_in)
     print("[LCXL] stopped", flush=True)
     return 0
 

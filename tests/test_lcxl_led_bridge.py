@@ -60,6 +60,25 @@ def test_faders_and_other_messages_are_ignored():
     assert L.translate([0xF8]) is None
 
 
+def test_close_out_releases_port():
+    closed = []
+
+    class Out:
+        def close_port(self):
+            closed.append("close")
+
+        def delete(self):
+            closed.append("delete")
+
+    bridge = L.Bridge()
+    bridge.out = Out()
+    bridge.out_name = "Launch Control XL Launch Contro"
+    gone = bridge.close_out()
+    assert gone == "Launch Control XL Launch Contro"
+    assert bridge.out is None
+    assert closed == ["close", "delete"]
+
+
 def test_cache_keeps_last_value_per_led():
     bridge = L.Bridge()
     sent = []
