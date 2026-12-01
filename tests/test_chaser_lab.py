@@ -53,6 +53,7 @@ def test_prepare_chaser_lab_binds_lcxl_and_keeps_capacity():
     ) in prepared
     assert 'Channel="188" LowerValue="24" UpperValue="124"' in prepared
     assert 'Channel="212" LowerValue="24" UpperValue="30"' in prepared
+    assert 'Channel="176" LowerValue="24" UpperValue="30"' in prepared
     assert 'Channel="13"/>' in prepared
     assert 'Channel="77" UpperValue="0"' in prepared
     assert virtual_console_page_index(prepared) == 0

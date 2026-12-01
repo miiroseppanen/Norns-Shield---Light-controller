@@ -1275,7 +1275,7 @@ Oloaxolx</Manufacturer>
      </Appearance>
      <Function ID="4294967295"/>
      <Action>Blackout</Action>
-     <Input ID="0" Universe="0" Channel="176" LowerValue="24" UpperValue="126"/>
+     <Input ID="0" Universe="0" Channel="176" LowerValue="24" UpperValue="30"/>
     </Button>
     <Button Caption="STOP ALL" ID="134">
      <WindowState Visible="True" X="807" Y="876" Width="115" Height="92"/>

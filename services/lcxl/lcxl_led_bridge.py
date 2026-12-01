@@ -6,12 +6,12 @@ The bridge drives the physical Launch Control XL (Mk1) LEDs:
 
   * Buttons (Note On/Off): passed through unchanged. QLC already sends the
     LCXL colour code as velocity (widget LowerValue/UpperValue = 2 x code).
-  * Knobs (CC 13-20, 29-36, 49-56): the feedback value (0..127, QLC sends
-    value>>1) is mapped to a colour that shows the knob position:
-    0 = off, then dim red -> red -> amber -> yellow -> green at the top.
-    Knob LEDs are Note On on the CC number (velocity = colour). SysEx Set LED
-    is kept as a helper; ALSA sequencer output did not reach this unit's LEDs,
-    so the bridge writes ALSA raw MIDI (the same path as amidi).
+  * Knobs (CC 13-20, 29-36, 49-56): QLC 5.2.2 QML sliders do not emit MIDI
+    feedback, so the bridge also subscribes to the LCXL (QLC keeps the same
+    input). CC is mapped to colour: 0 = off, then dim red -> red -> amber ->
+    yellow -> green, and sent as Set LED SysEx over raw MIDI.
+  * BLACKOUT (note 48): QLC sends off on MIDI note-off; the bridge latches so
+    the LED follows the toggle. Colour is red, same as STOP ALL.
   * Everything else (faders, other CCs) is ignored.
 
 The last state of every LED is cached and replayed whenever the controller
@@ -40,6 +40,8 @@ POLL_INTERVAL = 1.0
 
 # LCXL colour code = 12 + red(0..3) + 16 * green(0..3)
 OFF = 12
+BLACKOUT_NOTE = 48  # QLC channel 176
+STOP_NOTE = 84  # QLC channel 212
 
 
 def colour(red: int, green: int) -> int:
@@ -146,8 +148,8 @@ def translate(msg: list[int], *, template: int = TEMPLATE) -> tuple[tuple, list[
         velocity = data2 if status == 0x90 else 0
         return ("note", chan, data1), [0x90 | chan, data1, velocity]
     if status == 0xB0 and data1 in KNOB_LED_INDEX:
-        # User template 1 lights knob LEDs with Note On on the CC number.
-        return ("knob", data1), [0x90 | chan, data1, knob_colour(data2)]
+        code = knob_colour(data2)
+        return ("knob", data1), set_led_sysex(template, KNOB_LED_INDEX[data1], code)
     return None
 
 
@@ -247,10 +249,18 @@ class Bridge:
             return
         key, out = result
         with self.lock:
+            if key[0] == "note" and key[2] == BLACKOUT_NOTE:
+                vel = out[2]
+                if vel in (0, OFF):
+                    return
+                prev = self.cache.get(key)
+                lit = prev is not None and prev[2] not in (0, OFF)
+                out = [out[0], out[1], OFF if lit else RED]
             changed = self.cache.get(key) != out
             self.cache[key] = out
             if changed:
-                print(f"[LCXL] {key} -> {out[-1] if out else None}", flush=True)
+                code = out[-2] if out and out[0] == 0xF0 else (out[2] if len(out) > 2 else None)
+                print(f"[LCXL] {key} -> {code}", flush=True)
             self.send(out)
 
     def replay(self) -> None:
@@ -294,8 +304,30 @@ def main() -> int:
     feedback_in.set_callback(bridge.on_feedback)
     print(f"[LCXL] feedback input: {VIRTUAL_PORT} (template {TEMPLATE}, channel {MIDI_CHANNEL})", flush=True)
 
+    def on_hardware(event, _data=None) -> None:
+        raw = list(event[0])
+        if len(raw) < 3:
+            return
+        status, data1, data2 = raw[0] & 0xF0, raw[1] & 0x7F, raw[2] & 0x7F
+        if status == 0xB0 and data1 in KNOB_LED_INDEX:
+            bridge.on_feedback((raw, 0))
+        elif status in (0x90, 0x80) and data1 == STOP_NOTE:
+            vel = data2 if status == 0x90 else 0
+            bridge.on_feedback(([0x90, STOP_NOTE, RED if vel else OFF], 0))
+
+    # One MidiIn used only to list ports. Opening a new client every poll leaks.
+    scanner = rtmidi.MidiIn()
+    knob_in = None
+    knob_in_name = None
     while running:
         found = physical_rawmidi_port()
+        try:
+            names = list(scanner.get_ports())
+        except Exception as exc:
+            print(f"[LCXL] port scan failed: {exc!r}", flush=True)
+            names = []
+        tap_idx = physical_lcxl_index(names)
+        tap_name = names[tap_idx] if tap_idx is not None else None
         if bridge.out_name and found != bridge.out_name:
             with bridge.lock:
                 gone = bridge.close_out()
@@ -310,11 +342,29 @@ def main() -> int:
                     bridge.out, bridge.out_name = port, found
                 print(f"[LCXL] connected: {found}", flush=True)
                 bridge.replay()
+        if knob_in_name and tap_name != knob_in_name:
+            _close_midi(knob_in)
+            knob_in, knob_in_name = None, None
+            print(f"[LCXL] knob tap closed", flush=True)
+        if tap_name is not None and knob_in_name is None:
+            tap = rtmidi.MidiIn()
+            try:
+                tap.open_port(tap_idx, "LCXL knob tap")
+            except Exception as exc:
+                print(f"[LCXL] knob tap failed: {tap_name}: {exc!r}", flush=True)
+                _close_midi(tap)
+            else:
+                tap.ignore_types(sysex=True, timing=True, active_sense=True)
+                tap.set_callback(on_hardware)
+                knob_in, knob_in_name = tap, tap_name
+                print(f"[LCXL] knob tap: {tap_name}", flush=True)
         time.sleep(POLL_INTERVAL)
 
     with bridge.lock:
         bridge.send(reset_leds(MIDI_CHANNEL))
         bridge.close_out()
+    _close_midi(knob_in)
+    _close_midi(scanner)
     _close_midi(feedback_in)
     print("[LCXL] stopped", flush=True)
     return 0

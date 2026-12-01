@@ -47,7 +47,7 @@ Use **User template 1**, MIDI channel 1.
 | `LCXL_TEMPLATE` | `0` | User template 1 |
 | `LCXL_MIDI_CHANNEL` | `1` | Template MIDI channel (reset CC) |
 
-Button off = dark (`LowerValue` colour 12). On: colour buttons and Valko-flash yellow, chasers green, BLACKOUT and SAVU amber, STOP ALL red. Knob LEDs: dark at 0, then dim red → red → amber → yellow → green at the top.
+Button off = dark (`LowerValue` colour 12). On: colour buttons and Valko-flash yellow, chasers green, SAVU amber, BLACKOUT and STOP ALL red. Knob LEDs follow the hardware CC (QLC sliders do not emit MIDI feedback): dark at 0, then dim red → red → amber → yellow → green at the top. BLACKOUT latches so MIDI note-off does not clear the LED.
 
 One-page shows must have Virtual Console page 0 selected (`VC_PAGE|0`). Fader 8 is Grand Master; keep it up. BLACKOUT and Simple Desk channel overrides both look like “MIDI does nothing”.
 

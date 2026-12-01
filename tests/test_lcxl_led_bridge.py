@@ -43,11 +43,28 @@ def test_knob_led_index_rows():
     assert L.KNOB_LED_INDEX[49] == 16 and L.KNOB_LED_INDEX[56] == 23
 
 
-def test_knob_cc_becomes_note_on_with_colour_velocity():
+def test_knob_cc_becomes_set_led_sysex_for_template():
     key, out = L.translate([0xB0, 29, 127], template=0)
     assert key == ("knob", 29)
-    assert out == [0x90, 29, L.GREEN]
-    assert L.set_led_sysex(0, 8, L.GREEN)[-2] == L.GREEN
+    assert out == [0xF0, 0x00, 0x20, 0x29, 0x02, 0x11, 0x78, 0, 8, L.GREEN, 0xF7]
+
+
+def test_blackout_latches_red_and_ignores_note_off():
+    bridge = L.Bridge()
+    sent = []
+
+    class Out:
+        def send_message(self, m):
+            sent.append(list(m))
+
+    bridge.out = Out()
+    bridge.on_feedback(([0x90, 48, 63], 0))
+    assert sent[-1] == [0x90, 48, L.RED]
+    n = len(sent)
+    bridge.on_feedback(([0x90, 48, 12], 0))
+    assert len(sent) == n
+    bridge.on_feedback(([0x90, 48, 63], 0))
+    assert sent[-1] == [0x90, 48, L.OFF]
 
 
 def test_amidi_list_picks_midi1_not_hui():
@@ -104,7 +121,7 @@ def test_cache_keeps_last_value_per_led():
     bridge.on_feedback(([0xB0, 13, 10], 0))
     bridge.on_feedback(([0xB0, 13, 127], 0))
     bridge.on_feedback(([0x90, 60, 15], 0))
-    assert bridge.cache[("knob", 13)][2] == L.GREEN
+    assert bridge.cache[("knob", 13)][-2] == L.GREEN
     sent.clear()
     bridge.replay()
     assert sent[0] == L.reset_leds(1)
