@@ -48,7 +48,7 @@ ARTNET_PORT=6454
 ARTNET_BIND="127.0.0.1"
 WIZ_PORT=38899
 # Dedicated WiZ NIC. "" = legacy default-route + limited broadcast 255.255.255.255.
-WIZ_INTERFACE="wlan1"
+WIZ_INTERFACE=os.environ.get("WIZBRIDGE_INTERFACE","wlan1").strip() or "wlan1"
 SIOCGIFADDR=0x8915
 SIOCGIFBRDADDR=0x8919
 SIOCGIFNETMASK=0x891b
@@ -89,9 +89,20 @@ def parse_channel_mode(text):
 WIZ_CHANNEL_MODE=parse_channel_mode(os.environ.get("WIZBRIDGE_CHANNEL_MODE",""))
 # WiZ has no amber or UV emitter: they are rendered with RGB. White on its own uses the
 # lamp's white LEDs at PAR6_WHITE_TEMP_K; white mixed with any colour desaturates the RGB.
-PAR6_AMBER_RGB=(255,140,0)
-PAR6_UV_RGB=(90,0,255)
-PAR6_WHITE_TEMP_K=5000
+# Amber is oranger than CSS darkorange so it tracks PAR amber diodes, not yellow.
+# UV is a dim violet (a little red in the blue) so globes track PAR UV, not cyan.
+PAR6_AMBER_RGB=(255,92,0)
+PAR6_UV_RGB=(52,12,255)
+PAR6_UV_LEVEL=0.25
+# Pure W: cold white + a little warm (kills leftover green) + magenta RGB.
+# When W is up, keep c/w on even if Amber/RGB is also up, so amber adds heat
+# instead of dropping the white LEDs. PAR6_WHITE_TEMP_K is CCT fallback only.
+PAR6_WHITE_TEMP_K=6000
+PAR6_WHITE_COLD=255
+PAR6_WHITE_WARM=40
+PAR6_WHITE_RGB=(42,0,32)
+# Ease-in so low W stays under the globes vs PARs. 1.0 = linear. Full W stays 255.
+PAR6_WHITE_GAMMA=1.4
 BRIDGE_STOPPED="STOPPED"
 BRIDGE_READY="READY"
 BRIDGE_FAILED="FAILED"
@@ -934,22 +945,47 @@ def artnet_listener():
         if DEBUG_DMX and (seen==1 or seen%50==0):
             print(f"[DEBUG ARTNET] n={seen} len={length} ch1-6={ch}",flush=True)
 
+def par6_white_level(w):
+    """DMX W -> eased 0..255. Softer than linear at the bottom, identity at 255."""
+    n=int(w)
+    if n<=0:
+        return 0
+    if n>=255:
+        return 255
+    return max(0,min(255,round(255.0*(n/255.0)**PAR6_WHITE_GAMMA)))
+
+
 def par6_to_legacy(ch):
-    """R,G,B,W,A,UV -> legacy (master,r,g,b,white,temp) tuple used by build_on_params."""
+    """R,G,B,W,A,UV -> (master,r,g,b,white,temp) for build_on_params.
+
+    Colour-only: RGB normalized, dimming from peak. White-only or white+colour:
+    keep the W channel so setPilot can drive c/w together with RGB. Do not fold
+    W into RGB; that turns the white LEDs off and looks like a dimmer.
+    """
     r,g,b,w,a,uv=(int(v) for v in tuple(ch)[:6])
-    rr=r+a*PAR6_AMBER_RGB[0]/255.0+uv*PAR6_UV_RGB[0]/255.0
-    gg=g+a*PAR6_AMBER_RGB[1]/255.0+uv*PAR6_UV_RGB[1]/255.0
-    bb=b+a*PAR6_AMBER_RGB[2]/255.0+uv*PAR6_UV_RGB[2]/255.0
-    color_peak=min(255.0,max(rr,gg,bb))
-    if w>0 and color_peak<=0:
-        temp_dmx=round((PAR6_WHITE_TEMP_K-MIN_TEMP_K)*255.0/(MAX_TEMP_K-MIN_TEMP_K))
-        return (w,0,0,0,255,max(0,min(255,temp_dmx)))
-    level=round(max(color_peak,w))
-    if level<=0:
+    rr=r+a*PAR6_AMBER_RGB[0]/255.0+uv*PAR6_UV_RGB[0]/255.0*PAR6_UV_LEVEL
+    gg=g+a*PAR6_AMBER_RGB[1]/255.0+uv*PAR6_UV_RGB[1]/255.0*PAR6_UV_LEVEL
+    bb=b+a*PAR6_AMBER_RGB[2]/255.0+uv*PAR6_UV_RGB[2]/255.0*PAR6_UV_LEVEL
+    color_peak=min(255.0,max(rr,gg,bb,0.0))
+    w_out=par6_white_level(w)
+    if w_out>0:
+        wr,wg,wb=PAR6_WHITE_RGB
+        if color_peak<=0:
+            # White-only: mix stays full, fade with dimming so off→on does not
+            # pop at dimming 100 with a tiny cold-white channel.
+            return (w_out,wr,wg,wb,w_out,0)
+        scale=w_out/255.0
+        rr=min(255.0,rr+wr*scale)
+        gg=min(255.0,gg+wg*scale)
+        bb=min(255.0,bb+wb*scale)
+        level=round(max(color_peak,w_out))
+        if level<=0:
+            return (0,0,0,0,0,0)
+        return (level,round(rr),round(gg),round(bb),w_out,0)
+    if color_peak<=0:
         return (0,0,0,0,0,0)
-    rr,gg,bb=rr+w,gg+w,bb+w
     top=max(rr,gg,bb)
-    return (level,round(rr*255/top),round(gg*255/top),round(bb*255/top),0,0)
+    return (round(color_peak),round(rr*255/top),round(gg*255/top),round(bb*255/top),0,0)
 
 def decode_wiz_channels(ch):
     """Return the legacy 6-tuple for one slot regardless of WIZ_CHANNEL_MODE."""
@@ -958,6 +994,28 @@ def decode_wiz_channels(ch):
     return tuple(ch)
 
 def build_on_params(master,r,g,b,white,temp):
+    if WIZ_CHANNEL_MODE==CHANNEL_MODE_PAR6:
+        if master<=0 and white<=0:
+            return None
+        if white>0:
+            wr,wg,wb=PAR6_WHITE_RGB
+            if (int(r),int(g),int(b))==(wr,wg,wb):
+                return {
+                    "state":True,
+                    "r":wr,"g":wg,"b":wb,
+                    "c":int(PAR6_WHITE_COLD),"w":int(PAR6_WHITE_WARM),
+                    "dimming":max(1,min(100,round(100.0*white/255.0))),
+                }
+            return {
+                "state":True,
+                "r":int(r),"g":int(g),"b":int(b),
+                "c":round(PAR6_WHITE_COLD*white/255.0),
+                "w":round(PAR6_WHITE_WARM*white/255.0),
+                "dimming":100,
+            }
+        if master<=0:
+            return None
+        return {"state":True,"r":int(r),"g":int(g),"b":int(b),"dimming":level_to_wiz_dimming(master)}
     if white>0:
         effective=round(master*white/255.0)
         if effective<=0: return None
