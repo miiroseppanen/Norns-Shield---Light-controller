@@ -78,6 +78,9 @@ def test_machine_profile_loads_repo_defaults():
     assert machine.launch_control_xl.name == "Launch Control XL Launch Contro"
     assert machine.launch_control_xl.uid == "1-1.4:0"
     assert machine.launch_control_xl.profile == "Novation Launch Control XL"
+    assert machine.launch_control_xl.feedback_name == "LCXL LEDs"
+    assert machine.launch_control_xl.feedback_uid == ""
+    assert machine.launch_control_xl.feedback_line == "3"
     assert "28" not in machine.launch_control_xl.name
     assert "28" not in machine.launch_control_xl.uid
 
@@ -138,6 +141,9 @@ def _profile_with_lcxl(**kwargs) -> ShieldMachineProfile:
         profile="Novation Launch Control XL",
         usb_id="1235:0061",
         line_fallback="1",
+        feedback_name="LCXL LEDs",
+        feedback_uid="",
+        feedback_line="3",
     )
     lcxl.update(kwargs)
     return ShieldMachineProfile(
@@ -176,15 +182,28 @@ def test_prepare_rewrites_launch_control_xl_feedback():
     assert kinds["FEEDBACK"].old_name == "Launch Control XL"
     assert kinds["FEEDBACK"].old_uid == "None"
     assert kinds["FEEDBACK"].old_line == "0"
+    assert kinds["FEEDBACK"].new_name == "LCXL LEDs"
+    assert kinds["FEEDBACK"].new_uid == ""
+    assert kinds["FEEDBACK"].new_line == "3"
+    assert (
+        '<Feedback Plugin="MIDI" Name="LCXL LEDs" '
+        'UID="" Line="3" Profile="Novation Launch Control XL"/>'
+    ) in patched
+    assert kinds["INPUT"].new_name == "Launch Control XL Launch Contro"
+    assert kinds["INPUT"].new_uid == "1-1.4:0"
+    assert kinds["INPUT"].new_line == "1"
+
+
+def test_lcxl_feedback_without_virtual_port_follows_hardware():
+    patched, changes = prepare_for_shield_report(
+        LCXL_FEEDBACK_SRC,
+        profile=_profile_with_lcxl(feedback_name="", feedback_uid="", feedback_line=""),
+    )
+    kinds = {c.kind: c for c in changes}
     assert kinds["FEEDBACK"].new_name == "Launch Control XL Launch Contro"
     assert kinds["FEEDBACK"].new_uid == "1-1.4:0"
     assert kinds["FEEDBACK"].new_line == "1"
-    assert (
-        '<Feedback Plugin="MIDI" Name="Launch Control XL Launch Contro" '
-        'UID="1-1.4:0" Line="1" Profile="Novation Launch Control XL"/>'
-    ) in patched
     assert kinds["INPUT"].new_uid == "1-1.4:0"
-    assert kinds["INPUT"].new_line == "1"
 
 
 def test_prepare_rewrites_launch_control_xl_mac_binding():

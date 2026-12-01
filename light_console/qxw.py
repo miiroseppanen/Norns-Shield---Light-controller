@@ -246,6 +246,21 @@ def _is_launchpad_feedback(
     return _is_surface_feedback(attrs, lp, has_launchpad_input)
 
 
+def _surface_midi_identity(surface: MidiSurface, kind: str) -> tuple[str, str, str]:
+    """Name, UID, Line for an Input or Feedback rewrite."""
+    if (
+        kind.lower() == "feedback"
+        and isinstance(surface, LaunchControlXlBinding)
+        and surface.feedback_name
+    ):
+        return (
+            surface.feedback_name,
+            surface.feedback_uid,
+            surface.feedback_line or surface.line_fallback,
+        )
+    return surface.name, surface.uid, surface.line_fallback
+
+
 def format_midi_report(changes: tuple[MidiBindingChange, ...]) -> str:
     if not changes:
         return "MIDI: no Launchpad bindings rewritten"
@@ -306,12 +321,13 @@ def prepare_for_shield_report(
                     break
         if surface is None:
             return match.group(0)
+        new_name, new_uid, new_line = _surface_midi_identity(surface, kind)
         old_name = parsed.get("name") or "None"
         old_uid = parsed.get("uid") or "None"
         old_line = parsed.get("line") or "0"
-        attrs = _set_attr(attrs, "Name", surface.name)
-        attrs = _set_attr(attrs, "UID", surface.uid)
-        attrs = _set_attr(attrs, "Line", surface.line_fallback)
+        attrs = _set_attr(attrs, "Name", new_name)
+        attrs = _set_attr(attrs, "UID", new_uid)
+        attrs = _set_attr(attrs, "Line", new_line)
         if kind.lower() == "input":
             attrs = _set_attr(attrs, "Profile", parsed.get("profile") or surface.profile)
         changes.append(
@@ -320,9 +336,9 @@ def prepare_for_shield_report(
                 old_name=old_name,
                 old_uid=old_uid,
                 old_line=old_line,
-                new_name=surface.name,
-                new_uid=surface.uid,
-                new_line=surface.line_fallback,
+                new_name=new_name,
+                new_uid=new_uid,
+                new_line=new_line,
             )
         )
         return f"<{kind}{attrs}{slash}>"

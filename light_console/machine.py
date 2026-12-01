@@ -30,6 +30,10 @@ class LaunchControlXlBinding:
     profile: str
     usb_id: str = "1235:0061"
     line_fallback: str = "1"
+    # QLC Feedback goes to the LED-bridge virtual port, not the hardware.
+    feedback_name: str = ""
+    feedback_uid: str = ""
+    feedback_line: str = ""
 
 
 @dataclass(frozen=True)
@@ -64,6 +68,9 @@ def load_machine_profile(path: Path | None = None) -> ShieldMachineProfile:
             profile=lcxl.get("profile") or "Novation Launch Control XL",
             usb_id=lcxl.get("usb_id") or "1235:0061",
             line_fallback=lcxl.get("line_fallback") or "1",
+            feedback_name=lcxl.get("feedback_name") or "",
+            feedback_uid=lcxl.get("feedback_uid") or "",
+            feedback_line=lcxl.get("feedback_line") or "",
         )
     return ShieldMachineProfile(
         launchpad=LaunchpadBinding(
