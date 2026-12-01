@@ -44,15 +44,17 @@ def test_prepare_chaser_lab_binds_lcxl_and_keeps_capacity():
     prepared = prepare_for_shield(original)
     assert original == CHASER.read_text(encoding="utf-8")
     assert "192.168.88.248" not in prepared
-    assert 'UID="1-1.4:0"' in prepared
     assert 'Name="Launch Control XL Launch Contro"' in prepared
+    assert 'UID="1-1.4:0"' in prepared
     assert 'Profile="Novation Launch Control XL"' in prepared
     assert (
-        '<Feedback Plugin="MIDI" Name="Launch Control XL Launch Contro" '
-        'UID="1-1.4:0" Line="1" Profile="Novation Launch Control XL"/>'
+        '<Feedback Plugin="MIDI" Name="LCXL LEDs" '
+        'UID="" Line="3" Profile="Novation Launch Control XL"/>'
     ) in prepared
-    assert 'Channel="188" LowerValue="26" UpperValue="30"' in prepared
-    assert 'Channel="13" UpperValue="0"' in prepared
+    assert 'Channel="188" LowerValue="24" UpperValue="124"' in prepared
+    assert 'Channel="212" LowerValue="24" UpperValue="30"' in prepared
+    assert 'Channel="13"/>' in prepared
+    assert 'Channel="77" UpperValue="0"' in prepared
     assert virtual_console_page_index(prepared) == 0
     assert universe_channels(prepared, 1) == 52
     routes = parse_output_routes(prepared)
