@@ -47,6 +47,12 @@ def test_prepare_chaser_lab_binds_lcxl_and_keeps_capacity():
     assert 'UID="1-1.4:0"' in prepared
     assert 'Name="Launch Control XL Launch Contro"' in prepared
     assert 'Profile="Novation Launch Control XL"' in prepared
+    assert (
+        '<Feedback Plugin="MIDI" Name="Launch Control XL Launch Contro" '
+        'UID="1-1.4:0" Line="1" Profile="Novation Launch Control XL"/>'
+    ) in prepared
+    assert 'Channel="188" LowerValue="26" UpperValue="30"' in prepared
+    assert 'Channel="13" UpperValue="0"' in prepared
     assert virtual_console_page_index(prepared) == 0
     assert universe_channels(prepared, 1) == 52
     routes = parse_output_routes(prepared)

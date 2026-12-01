@@ -11,6 +11,7 @@
    <BeatGenerator BeatType="Internal" BPM="120"/>
    <Universe Name="Universe 1" ID="0">
     <Input Plugin="MIDI" Name="Launch Control XL" UID="-1303241440" Line="0" Profile="Novation Launch Control XL"/>
+    <Feedback Plugin="MIDI" Name="Launch Control XL" UID="" Line="0" Profile="Novation Launch Control XL"/>
     <Output Plugin="ArtNet" Name="192.168.1.131" UID="" Line="1">
      <PluginParameters UniverseChannels="120" outputIP="192.168.88.248"/>
     </Output>
@@ -801,7 +802,7 @@ Oloaxolx</Manufacturer>
      <Appearance>
       <BackgroundColor>4282664004</BackgroundColor>
      </Appearance>
-     <Input ID="0" Universe="0" Channel="13"/>
+     <Input ID="0" Universe="0" Channel="13" UpperValue="0"/>
      <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
      <Level LowLimit="0" HighLimit="255" Value="0">
        <Channel Fixture="0">0</Channel>
@@ -831,7 +832,7 @@ Oloaxolx</Manufacturer>
      <Appearance>
       <BackgroundColor>4282664004</BackgroundColor>
      </Appearance>
-     <Input ID="0" Universe="0" Channel="14"/>
+     <Input ID="0" Universe="0" Channel="14" UpperValue="0"/>
      <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
      <Level LowLimit="0" HighLimit="255" Value="0">
        <Channel Fixture="0">1</Channel>
@@ -861,7 +862,7 @@ Oloaxolx</Manufacturer>
      <Appearance>
       <BackgroundColor>4282664004</BackgroundColor>
      </Appearance>
-     <Input ID="0" Universe="0" Channel="15"/>
+     <Input ID="0" Universe="0" Channel="15" UpperValue="0"/>
      <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
      <Level LowLimit="0" HighLimit="255" Value="0">
        <Channel Fixture="0">2</Channel>
@@ -891,7 +892,7 @@ Oloaxolx</Manufacturer>
      <Appearance>
       <BackgroundColor>4282664004</BackgroundColor>
      </Appearance>
-     <Input ID="0" Universe="0" Channel="16"/>
+     <Input ID="0" Universe="0" Channel="16" UpperValue="0"/>
      <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
      <Level LowLimit="0" HighLimit="255" Value="0">
        <Channel Fixture="0">3</Channel>
@@ -921,7 +922,7 @@ Oloaxolx</Manufacturer>
      <Appearance>
       <BackgroundColor>4282664004</BackgroundColor>
      </Appearance>
-     <Input ID="0" Universe="0" Channel="17"/>
+     <Input ID="0" Universe="0" Channel="17" UpperValue="0"/>
      <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
      <Level LowLimit="0" HighLimit="255" Value="0">
        <Channel Fixture="0">4</Channel>
@@ -951,7 +952,7 @@ Oloaxolx</Manufacturer>
      <Appearance>
       <BackgroundColor>4282664004</BackgroundColor>
      </Appearance>
-     <Input ID="0" Universe="0" Channel="18"/>
+     <Input ID="0" Universe="0" Channel="18" UpperValue="0"/>
      <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
      <Level LowLimit="0" HighLimit="255" Value="0">
        <Channel Fixture="0">5</Channel>
@@ -981,7 +982,7 @@ Oloaxolx</Manufacturer>
      <Appearance>
       <BackgroundColor>4282664004</BackgroundColor>
      </Appearance>
-     <Input ID="0" Universe="0" Channel="19"/>
+     <Input ID="0" Universe="0" Channel="19" UpperValue="0"/>
      <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
      <Level LowLimit="0" HighLimit="255" Value="0"/>
     </Slider>
@@ -990,7 +991,7 @@ Oloaxolx</Manufacturer>
      <Appearance>
       <BackgroundColor>4282664004</BackgroundColor>
      </Appearance>
-     <Input ID="0" Universe="0" Channel="20"/>
+     <Input ID="0" Universe="0" Channel="20" UpperValue="0"/>
      <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
      <Level LowLimit="0" HighLimit="255" Value="0"/>
     </Slider>
@@ -999,7 +1000,7 @@ Oloaxolx</Manufacturer>
      <Appearance>
       <BackgroundColor>4282664004</BackgroundColor>
      </Appearance>
-     <Input ID="0" Universe="0" Channel="29"/>
+     <Input ID="0" Universe="0" Channel="29" UpperValue="0"/>
      <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
      <Level LowLimit="0" HighLimit="255" Value="0">
        <Channel Fixture="20">0</Channel>
@@ -1013,7 +1014,7 @@ Oloaxolx</Manufacturer>
      <Appearance>
       <BackgroundColor>4282664004</BackgroundColor>
      </Appearance>
-     <Input ID="0" Universe="0" Channel="30"/>
+     <Input ID="0" Universe="0" Channel="30" UpperValue="0"/>
      <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
      <Level LowLimit="0" HighLimit="255" Value="0">
        <Channel Fixture="20">1</Channel>
@@ -1027,7 +1028,7 @@ Oloaxolx</Manufacturer>
      <Appearance>
       <BackgroundColor>4282664004</BackgroundColor>
      </Appearance>
-     <Input ID="0" Universe="0" Channel="31"/>
+     <Input ID="0" Universe="0" Channel="31" UpperValue="0"/>
      <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
      <Level LowLimit="0" HighLimit="255" Value="0">
        <Channel Fixture="20">2</Channel>
@@ -1041,7 +1042,7 @@ Oloaxolx</Manufacturer>
      <Appearance>
       <BackgroundColor>4282664004</BackgroundColor>
      </Appearance>
-     <Input ID="0" Universe="0" Channel="32"/>
+     <Input ID="0" Universe="0" Channel="32" UpperValue="0"/>
      <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
      <Level LowLimit="0" HighLimit="255" Value="0">
        <Channel Fixture="20">3</Channel>
@@ -1055,7 +1056,7 @@ Oloaxolx</Manufacturer>
      <Appearance>
       <BackgroundColor>4282664004</BackgroundColor>
      </Appearance>
-     <Input ID="0" Universe="0" Channel="33"/>
+     <Input ID="0" Universe="0" Channel="33" UpperValue="0"/>
      <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
      <Level LowLimit="0" HighLimit="255" Value="0">
        <Channel Fixture="20">4</Channel>
@@ -1069,7 +1070,7 @@ Oloaxolx</Manufacturer>
      <Appearance>
       <BackgroundColor>4282664004</BackgroundColor>
      </Appearance>
-     <Input ID="0" Universe="0" Channel="34"/>
+     <Input ID="0" Universe="0" Channel="34" UpperValue="0"/>
      <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
      <Level LowLimit="0" HighLimit="255" Value="0">
        <Channel Fixture="20">5</Channel>
@@ -1083,7 +1084,7 @@ Oloaxolx</Manufacturer>
      <Appearance>
       <BackgroundColor>4282664004</BackgroundColor>
      </Appearance>
-     <Input ID="0" Universe="0" Channel="35"/>
+     <Input ID="0" Universe="0" Channel="35" UpperValue="0"/>
      <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
      <Level LowLimit="0" HighLimit="255" Value="0"/>
     </Slider>
@@ -1092,7 +1093,7 @@ Oloaxolx</Manufacturer>
      <Appearance>
       <BackgroundColor>4282664004</BackgroundColor>
      </Appearance>
-     <Input ID="0" Universe="0" Channel="36"/>
+     <Input ID="0" Universe="0" Channel="36" UpperValue="0"/>
      <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
      <Level LowLimit="0" HighLimit="255" Value="0"/>
     </Slider>
@@ -1101,7 +1102,7 @@ Oloaxolx</Manufacturer>
      <Appearance>
       <BackgroundColor>4282664004</BackgroundColor>
      </Appearance>
-     <Input ID="0" Universe="0" Channel="49"/>
+     <Input ID="0" Universe="0" Channel="49" UpperValue="0"/>
      <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
      <Level LowLimit="0" HighLimit="255" Value="0">
        <Channel Fixture="25">0</Channel>
@@ -1113,7 +1114,7 @@ Oloaxolx</Manufacturer>
      <Appearance>
       <BackgroundColor>4282664004</BackgroundColor>
      </Appearance>
-     <Input ID="0" Universe="0" Channel="50"/>
+     <Input ID="0" Universe="0" Channel="50" UpperValue="0"/>
      <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
      <Level LowLimit="0" HighLimit="255" Value="0">
        <Channel Fixture="25">1</Channel>
@@ -1125,7 +1126,7 @@ Oloaxolx</Manufacturer>
      <Appearance>
       <BackgroundColor>4282664004</BackgroundColor>
      </Appearance>
-     <Input ID="0" Universe="0" Channel="51"/>
+     <Input ID="0" Universe="0" Channel="51" UpperValue="0"/>
      <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
      <Level LowLimit="0" HighLimit="255" Value="0">
        <Channel Fixture="25">2</Channel>
@@ -1137,7 +1138,7 @@ Oloaxolx</Manufacturer>
      <Appearance>
       <BackgroundColor>4282664004</BackgroundColor>
      </Appearance>
-     <Input ID="0" Universe="0" Channel="52"/>
+     <Input ID="0" Universe="0" Channel="52" UpperValue="0"/>
      <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
      <Level LowLimit="0" HighLimit="255" Value="0">
        <Channel Fixture="25">3</Channel>
@@ -1149,7 +1150,7 @@ Oloaxolx</Manufacturer>
      <Appearance>
       <BackgroundColor>4282664004</BackgroundColor>
      </Appearance>
-     <Input ID="0" Universe="0" Channel="53"/>
+     <Input ID="0" Universe="0" Channel="53" UpperValue="0"/>
      <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
      <Level LowLimit="0" HighLimit="255" Value="0">
        <Channel Fixture="25">4</Channel>
@@ -1161,7 +1162,7 @@ Oloaxolx</Manufacturer>
      <Appearance>
       <BackgroundColor>4282664004</BackgroundColor>
      </Appearance>
-     <Input ID="0" Universe="0" Channel="54"/>
+     <Input ID="0" Universe="0" Channel="54" UpperValue="0"/>
      <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
      <Level LowLimit="0" HighLimit="255" Value="0">
        <Channel Fixture="25">5</Channel>
@@ -1173,7 +1174,7 @@ Oloaxolx</Manufacturer>
      <Appearance>
       <BackgroundColor>4282664004</BackgroundColor>
      </Appearance>
-     <Input ID="0" Universe="0" Channel="55"/>
+     <Input ID="0" Universe="0" Channel="55" UpperValue="0"/>
      <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
      <Level LowLimit="0" HighLimit="255" Value="0"/>
     </Slider>
@@ -1182,7 +1183,7 @@ Oloaxolx</Manufacturer>
      <Appearance>
       <BackgroundColor>4282664004</BackgroundColor>
      </Appearance>
-     <Input ID="0" Universe="0" Channel="56"/>
+     <Input ID="0" Universe="0" Channel="56" UpperValue="0"/>
      <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
      <Level LowLimit="0" HighLimit="255" Value="0"/>
     </Slider>
@@ -1194,7 +1195,7 @@ Oloaxolx</Manufacturer>
      </Appearance>
      <Function ID="1"/>
      <Action>Toggle</Action>
-     <Input ID="0" Universe="0" Channel="188"/>
+     <Input ID="0" Universe="0" Channel="188" LowerValue="26" UpperValue="30"/>
     </Button>
     <Button Caption="Oranssi" ID="126">
      <WindowState Visible="True" X="115" Y="784" Width="115" Height="92"/>
@@ -1204,7 +1205,7 @@ Oloaxolx</Manufacturer>
      </Appearance>
      <Function ID="2"/>
      <Action>Toggle</Action>
-     <Input ID="0" Universe="0" Channel="190"/>
+     <Input ID="0" Universe="0" Channel="190" LowerValue="58" UpperValue="126"/>
     </Button>
     <Button Caption="Keltainen" ID="127">
      <WindowState Visible="True" X="230" Y="784" Width="115" Height="92"/>
@@ -1214,7 +1215,7 @@ Oloaxolx</Manufacturer>
      </Appearance>
      <Function ID="3"/>
      <Action>Toggle</Action>
-     <Input ID="0" Universe="0" Channel="192"/>
+     <Input ID="0" Universe="0" Channel="192" LowerValue="90" UpperValue="124"/>
     </Button>
     <Button Caption="Vihreä" ID="128">
      <WindowState Visible="True" X="346" Y="784" Width="115" Height="92"/>
@@ -1224,7 +1225,7 @@ Oloaxolx</Manufacturer>
      </Appearance>
      <Function ID="4"/>
      <Action>Toggle</Action>
-     <Input ID="0" Universe="0" Channel="193"/>
+     <Input ID="0" Universe="0" Channel="193" LowerValue="56" UpperValue="120"/>
     </Button>
     <Button Caption="Syaani" ID="129">
      <WindowState Visible="True" X="461" Y="784" Width="115" Height="92"/>
@@ -1234,7 +1235,7 @@ Oloaxolx</Manufacturer>
      </Appearance>
      <Function ID="5"/>
      <Action>Toggle</Action>
-     <Input ID="0" Universe="0" Channel="195"/>
+     <Input ID="0" Universe="0" Channel="195" LowerValue="56" UpperValue="120"/>
     </Button>
     <Button Caption="Sininen" ID="130">
      <WindowState Visible="True" X="576" Y="784" Width="115" Height="92"/>
@@ -1244,7 +1245,7 @@ Oloaxolx</Manufacturer>
      </Appearance>
      <Function ID="6"/>
      <Action>Toggle</Action>
-     <Input ID="0" Universe="0" Channel="197"/>
+     <Input ID="0" Universe="0" Channel="197" LowerValue="26" UpperValue="126"/>
     </Button>
     <Button Caption="Violetti" ID="131">
      <WindowState Visible="True" X="692" Y="784" Width="115" Height="92"/>
@@ -1254,37 +1255,37 @@ Oloaxolx</Manufacturer>
      </Appearance>
      <Function ID="7"/>
      <Action>Toggle</Action>
-     <Input ID="0" Universe="0" Channel="199"/>
+     <Input ID="0" Universe="0" Channel="199" LowerValue="26" UpperValue="30"/>
     </Button>
     <Button Caption="Valkoinen" ID="132">
-     <WindowState Visible="True" X="807" Y="784" Width="115" Height="92"/>
+     <WindowState Visible="True" X="0" Y="876" Width="115" Height="92"/>
      <Appearance>
       <ForegroundColor>4278190080</ForegroundColor>
       <BackgroundColor>4293980400</BackgroundColor>
      </Appearance>
      <Function ID="8"/>
      <Action>Toggle</Action>
-     <Input ID="0" Universe="0" Channel="176"/>
+     <Input ID="0" Universe="0" Channel="200" LowerValue="90" UpperValue="124"/>
     </Button>
     <Button Caption="BLACKOUT" ID="133">
-     <WindowState Visible="True" X="0" Y="876" Width="115" Height="92"/>
+     <WindowState Visible="True" X="807" Y="784" Width="115" Height="92"/>
      <Appearance>
       <ForegroundColor>4294967295</ForegroundColor>
       <BackgroundColor>4278190080</BackgroundColor>
      </Appearance>
      <Function ID="4294967295"/>
      <Action>Blackout</Action>
-     <Input ID="0" Universe="0" Channel="200"/>
+     <Input ID="0" Universe="0" Channel="176" LowerValue="24" UpperValue="30"/>
     </Button>
     <Button Caption="STOP ALL" ID="134">
-     <WindowState Visible="True" X="115" Y="876" Width="115" Height="92"/>
+     <WindowState Visible="True" X="807" Y="876" Width="115" Height="92"/>
      <Appearance>
       <ForegroundColor>4294967295</ForegroundColor>
       <BackgroundColor>4284874752</BackgroundColor>
      </Appearance>
      <Function ID="4294967295"/>
      <Action>StopAll</Action>
-     <Input ID="0" Universe="0" Channel="202"/>
+     <Input ID="0" Universe="0" Channel="212" LowerValue="26" UpperValue="30"/>
     </Button>
     <Button Caption="WiZ kierto" ID="135">
      <WindowState Visible="True" X="230" Y="876" Width="115" Height="92"/>
@@ -1294,7 +1295,7 @@ Oloaxolx</Manufacturer>
      </Appearance>
      <Function ID="31"/>
      <Action>Toggle</Action>
-     <Input ID="0" Universe="0" Channel="204"/>
+     <Input ID="0" Universe="0" Channel="204" LowerValue="58" UpperValue="120"/>
     </Button>
     <Button Caption="PAR kierto" ID="136">
      <WindowState Visible="True" X="346" Y="876" Width="115" Height="92"/>
@@ -1304,7 +1305,7 @@ Oloaxolx</Manufacturer>
      </Appearance>
      <Function ID="38"/>
      <Action>Toggle</Action>
-     <Input ID="0" Universe="0" Channel="205"/>
+     <Input ID="0" Universe="0" Channel="205" LowerValue="58" UpperValue="120"/>
     </Button>
     <Button Caption="Värikierto" ID="137">
      <WindowState Visible="True" X="461" Y="876" Width="115" Height="92"/>
@@ -1314,7 +1315,7 @@ Oloaxolx</Manufacturer>
      </Appearance>
      <Function ID="39"/>
      <Action>Toggle</Action>
-     <Input ID="0" Universe="0" Channel="207"/>
+     <Input ID="0" Universe="0" Channel="207" LowerValue="58" UpperValue="120"/>
     </Button>
     <Button Caption="Sininen hengitys" ID="138">
      <WindowState Visible="True" X="576" Y="876" Width="115" Height="92"/>
@@ -1324,7 +1325,7 @@ Oloaxolx</Manufacturer>
      </Appearance>
      <Function ID="40"/>
      <Action>Toggle</Action>
-     <Input ID="0" Universe="0" Channel="209"/>
+     <Input ID="0" Universe="0" Channel="209" LowerValue="58" UpperValue="120"/>
     </Button>
     <Button Caption="Valko-flash" ID="139">
      <WindowState Visible="True" X="692" Y="876" Width="115" Height="92"/>
@@ -1334,17 +1335,17 @@ Oloaxolx</Manufacturer>
      </Appearance>
      <Function ID="8"/>
      <Action>Flash</Action>
-     <Input ID="0" Universe="0" Channel="211"/>
+     <Input ID="0" Universe="0" Channel="211" LowerValue="90" UpperValue="124"/>
     </Button>
     <Button Caption="SAVU (pidä)" ID="140">
-     <WindowState Visible="True" X="807" Y="876" Width="115" Height="92"/>
+     <WindowState Visible="True" X="115" Y="876" Width="115" Height="92"/>
      <Appearance>
       <ForegroundColor>4294967295</ForegroundColor>
       <BackgroundColor>4286019447</BackgroundColor>
      </Appearance>
      <Function ID="9"/>
      <Action>Flash</Action>
-     <Input ID="0" Universe="0" Channel="212"/>
+     <Input ID="0" Universe="0" Channel="202" LowerValue="26" UpperValue="30"/>
     </Button>
     <Frame Caption="Faderit" ID="186">
      <WindowState Visible="True" X="0" Y="461" Width="922" Height="323"/>
@@ -1358,7 +1359,7 @@ Oloaxolx</Manufacturer>
       <Appearance>
        <BackgroundColor>4282664004</BackgroundColor>
       </Appearance>
-      <Input ID="0" Universe="0" Channel="77"/>
+      <Input ID="0" Universe="0" Channel="77" UpperValue="0"/>
       <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
       <Level LowLimit="0" HighLimit="255" Value="0">
        <Channel Fixture="0">0</Channel>
@@ -1394,7 +1395,7 @@ Oloaxolx</Manufacturer>
       <Appearance>
        <BackgroundColor>4282664004</BackgroundColor>
       </Appearance>
-      <Input ID="0" Universe="0" Channel="78"/>
+      <Input ID="0" Universe="0" Channel="78" UpperValue="0"/>
       <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
       <Level LowLimit="0" HighLimit="255" Value="0">
        <Channel Fixture="0">1</Channel>
@@ -1430,7 +1431,7 @@ Oloaxolx</Manufacturer>
       <Appearance>
        <BackgroundColor>4282664004</BackgroundColor>
       </Appearance>
-      <Input ID="0" Universe="0" Channel="79"/>
+      <Input ID="0" Universe="0" Channel="79" UpperValue="0"/>
       <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
       <Level LowLimit="0" HighLimit="255" Value="0">
        <Channel Fixture="0">2</Channel>
@@ -1466,7 +1467,7 @@ Oloaxolx</Manufacturer>
       <Appearance>
        <BackgroundColor>4282664004</BackgroundColor>
       </Appearance>
-      <Input ID="0" Universe="0" Channel="80"/>
+      <Input ID="0" Universe="0" Channel="80" UpperValue="0"/>
       <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
       <Level LowLimit="0" HighLimit="255" Value="0">
        <Channel Fixture="0">3</Channel>
@@ -1502,7 +1503,7 @@ Oloaxolx</Manufacturer>
       <Appearance>
        <BackgroundColor>4282664004</BackgroundColor>
       </Appearance>
-      <Input ID="0" Universe="0" Channel="81"/>
+      <Input ID="0" Universe="0" Channel="81" UpperValue="0"/>
       <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
       <Level LowLimit="0" HighLimit="255" Value="0">
        <Channel Fixture="0">4</Channel>
@@ -1538,7 +1539,7 @@ Oloaxolx</Manufacturer>
       <Appearance>
        <BackgroundColor>4282664004</BackgroundColor>
       </Appearance>
-      <Input ID="0" Universe="0" Channel="82"/>
+      <Input ID="0" Universe="0" Channel="82" UpperValue="0"/>
       <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
       <Level LowLimit="0" HighLimit="255" Value="0">
        <Channel Fixture="0">5</Channel>
@@ -1574,7 +1575,7 @@ Oloaxolx</Manufacturer>
       <Appearance>
        <BackgroundColor>4282664004</BackgroundColor>
       </Appearance>
-      <Input ID="0" Universe="0" Channel="83"/>
+      <Input ID="0" Universe="0" Channel="83" UpperValue="0"/>
       <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
       <Level LowLimit="0" HighLimit="255" Value="0">
        <Channel Fixture="24">0</Channel>
