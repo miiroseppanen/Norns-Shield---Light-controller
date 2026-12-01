@@ -1,0 +1,79 @@
+"""LCXL LED bridge: pure mapping tests. No MIDI ports are opened."""
+
+from __future__ import annotations
+
+import importlib.util
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+spec = importlib.util.spec_from_file_location("lcxl_led_bridge", ROOT / "services/lcxl/lcxl_led_bridge.py")
+L = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(L)
+
+
+def test_knob_zero_is_dark_and_top_is_green():
+    assert L.knob_colour(0) == L.OFF
+    assert L.knob_colour(127) == L.GREEN
+
+
+def test_knob_colour_rises_monotonically_through_red_amber_yellow_green():
+    order = [L.OFF, L.RED_LOW, L.RED, L.AMBER, L.YELLOW, L.GREEN]
+    seen = [L.knob_colour(v) for v in range(128)]
+    ranks = [order.index(c) for c in seen]
+    assert ranks == sorted(ranks)
+    assert set(seen) == set(order)
+
+
+def test_physical_port_skips_hui_and_virtual():
+    names = [
+        "Midi Through Port-0",
+        "Launch Control XL HUI",
+        "LCXL LEDs",
+        "Launch Control XL Launch Contro",
+    ]
+    assert L.physical_lcxl_index(names) == 3
+    assert L.is_physical_lcxl("Launch Control XL Launch Contro")
+    assert not L.is_physical_lcxl("Launch Control XL HUI")
+    assert not L.is_physical_lcxl("LCXL LEDs")
+
+
+def test_knob_led_index_rows():
+    assert L.KNOB_LED_INDEX[13] == 0 and L.KNOB_LED_INDEX[20] == 7
+    assert L.KNOB_LED_INDEX[29] == 8 and L.KNOB_LED_INDEX[36] == 15
+    assert L.KNOB_LED_INDEX[49] == 16 and L.KNOB_LED_INDEX[56] == 23
+
+
+def test_knob_cc_becomes_set_led_sysex_for_template():
+    key, out = L.translate([0xB0, 29, 127], template=0)
+    assert key == ("knob", 29)
+    assert out == [0xF0, 0x00, 0x20, 0x29, 0x02, 0x11, 0x78, 0, 8, L.GREEN, 0xF7]
+
+
+def test_button_note_passes_through_and_note_off_is_dark():
+    assert L.translate([0x90, 60, 15]) == (("note", 0, 60), [0x90, 60, 15])
+    assert L.translate([0x80, 60, 64]) == (("note", 0, 60), [0x90, 60, 0])
+
+
+def test_faders_and_other_messages_are_ignored():
+    assert L.translate([0xB0, 77, 100]) is None
+    assert L.translate([0xC0, 1]) is None
+    assert L.translate([0xF8]) is None
+
+
+def test_cache_keeps_last_value_per_led():
+    bridge = L.Bridge()
+    sent = []
+
+    class Out:
+        def send_message(self, m):
+            sent.append(list(m))
+
+    bridge.out = Out()
+    bridge.on_feedback(([0xB0, 13, 10], 0))
+    bridge.on_feedback(([0xB0, 13, 127], 0))
+    bridge.on_feedback(([0x90, 60, 15], 0))
+    assert bridge.cache[("knob", 13)][-2] == L.GREEN
+    sent.clear()
+    bridge.replay()
+    assert sent[0] == L.reset_leds(1)
+    assert len(sent) == 3

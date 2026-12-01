@@ -1,7 +1,7 @@
 [Unit]
 Description=QLC+ 5.2.2 headless web (Light Console)
 Documentation=file:///home/light/light-console/docs/qlc-integration.md
-After=network-online.target sound.target local-fs.target
+After=network-online.target sound.target local-fs.target lcxl-led-bridge.service
 Wants=network-online.target
 Wants=qlc-startup-chaser.service
 StartLimitIntervalSec=60

@@ -77,6 +77,27 @@ def test_qlcplus_unit_is_independent():
     assert "qlcplus.service" not in [
         ln for ln in lc.splitlines() if ln.startswith(("After=", "Requires=", "Wants=", "BindsTo="))
     ]
+    after = [ln for ln in text.splitlines() if ln.startswith("After=")]
+    assert any("lcxl-led-bridge.service" in ln for ln in after)
+    assert "lcxl-led-bridge.service" not in [
+        ln for ln in text.splitlines() if ln.startswith(("Requires=", "Wants=", "BindsTo="))
+    ]
+
+
+def test_lcxl_led_bridge_install_uses_apt_rtmidi_and_starts_before_qlc():
+    installer = (ROOT / "packaging/install-lcxl-led-bridge.sh").read_text()
+    unit = (ROOT / "packaging/systemd/lcxl-led-bridge.service").read_text()
+    assert "apt-get install -y python3-rtmidi" in installer
+    assert "systemctl enable --now lcxl-led-bridge.service" in installer
+    assert "/home/light/shows" not in installer
+    assert "did not modify workspace files, qlcplus.service, or wizbridge" in installer
+    assert "systemctl restart qlcplus" not in installer
+    assert "User=light" in unit
+    assert "Before=qlcplus.service" in unit
+    assert "Restart=always" in unit
+    assert "lcxl_led_bridge.py" in unit
+    assert "WantedBy=multi-user.target" in unit
+    assert "Requires=qlcplus" not in unit
 
 
 def test_test_workspace_has_no_show_outputs():

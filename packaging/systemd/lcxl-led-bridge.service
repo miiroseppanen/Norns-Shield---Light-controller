@@ -1,0 +1,17 @@
+[Unit]
+Description=Launch Control XL LED bridge (QLC+ feedback -> LCXL LEDs)
+After=sound.target
+Before=qlcplus.service
+
+[Service]
+Type=simple
+User=light
+WorkingDirectory=/home/light/light-console/services/lcxl
+Environment=LCXL_TEMPLATE=0
+Environment=LCXL_MIDI_CHANNEL=1
+ExecStart=/usr/bin/python3 -u /home/light/light-console/services/lcxl/lcxl_led_bridge.py
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target
