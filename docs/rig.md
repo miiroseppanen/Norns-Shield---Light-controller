@@ -28,13 +28,25 @@ QLC UI Universe 1 / XML ID 0 is WiZ Art-Net to `127.0.0.1`. Universe 2 / XML ID 
 
 ## Launch Control XL
 
-Use **User template 1**, MIDI channel 1. Buttons have no LED feedback.
+Use **User template 1**, MIDI channel 1.
 
-`prepare_for_shield` rewrites Mac `Name="Launch Control XL" UID="-1303241440"` to the Shield ALSA/USB identity:
+`prepare_for_shield` rewrites Mac `Name="Launch Control XL" UID="-1303241440"` to the Shield ALSA/USB identity for **input**. **Feedback** goes to the `lcxl-led-bridge` virtual port `LCXL LEDs`, not the hardware:
 
 ```xml
 <Input Plugin="MIDI" Name="Launch Control XL Launch Contro" UID="1-1.4:0" Line="1" Profile="Novation Launch Control XL"/>
+<Feedback Plugin="MIDI" Name="LCXL LEDs" UID="" Line="3" Profile="Novation Launch Control XL"/>
 ```
+
+`lcxl-led-bridge.service` starts at boot (Before=`qlcplus.service`). It needs Debian `python3-rtmidi` (`apt-get install python3-rtmidi`; `/usr/bin/python3`). QLC notes (buttons) are forwarded as colour velocities. Knob CCs 13–20 / 29–36 / 49–56 become Set LED SysEx on User template 1. Faders are ignored. Cached LED state is replayed when the controller is replugged.
+
+| Env | Default | Meaning |
+|---|---|---|
+| `LCXL_LED_PORT` | `LCXL LEDs` | Virtual input QLC sends feedback to |
+| `LCXL_DEVICE_MATCH` | `Launch Control XL` | Hardware output port (HUI excluded) |
+| `LCXL_TEMPLATE` | `0` | User template 1 |
+| `LCXL_MIDI_CHANNEL` | `1` | Template MIDI channel (reset CC) |
+
+Button off = dark (`LowerValue` colour 12). On: colour buttons and Valko-flash yellow, chasers green, BLACKOUT and SAVU amber, STOP ALL red. Knob LEDs: dark at 0, then dim red → red → amber → yellow → green at the top.
 
 One-page shows must have Virtual Console page 0 selected (`VC_PAGE|0`). Fader 8 is Grand Master; keep it up. BLACKOUT and Simple Desk channel overrides both look like “MIDI does nothing”.
 
