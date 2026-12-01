@@ -21,3 +21,22 @@ See `docs/networking.md`. Show `WAIT` while AP is up but lamps have not joined. 
 ## Expected count
 
 `config` `wiz.expected` (default 6). UI must not hardcode six lamps.
+
+## DMX channel mode
+
+The bridge default is **legacy** (`Dim, R, G, B, White Mode, CTC`) via `Environment=WIZBRIDGE_CHANNEL_MODE=legacy` in `wizbridge.service`. Slot addresses stay 6 channels.
+
+For PAR-compatible `R, G, B, W, Amber, UV` (QLC mode `6ch RGBWAUV`, used by `chaser-lab.qxw`), leave the unit file alone and add a drop-in:
+
+```
+/etc/systemd/system/wizbridge.service.d/channel-mode.conf
+```
+
+```
+[Service]
+Environment=WIZBRIDGE_CHANNEL_MODE=par6
+```
+
+Then `sudo systemctl daemon-reload` and restart the bridge the same way WIZ CONTROL does (`light-console-wiz bridge-stop` / `bridge-start`). Confirm `journalctl -u wizbridge` shows `WiZ channel mode: par6`.
+
+Back to legacy: delete the drop-in or set `legacy` in it, reload, restart. Do not enable wizbridge at boot. Do not change this on the production Pi.
