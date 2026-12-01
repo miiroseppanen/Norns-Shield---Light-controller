@@ -1,0 +1,1596 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE Workspace>
+<Workspace xmlns="http://www.qlcplus.org/Workspace" CurrentWindow="VC">
+ <Creator>
+  <Name>Q Light Controller Plus</Name>
+  <Version>5.2.2</Version>
+  <Author>Miiro Seppänen</Author>
+ </Creator>
+ <Engine Autostart="0">
+  <InputOutputMap>
+   <BeatGenerator BeatType="Internal" BPM="120"/>
+   <Universe Name="Universe 1" ID="0">
+    <Input Plugin="MIDI" Name="Launch Control XL" UID="-1303241440" Line="0" Profile="Novation Launch Control XL"/>
+    <Output Plugin="ArtNet" Name="192.168.1.131" UID="" Line="1">
+     <PluginParameters UniverseChannels="120" outputIP="192.168.88.248"/>
+    </Output>
+   </Universe>
+   <Universe Name="Universe 2" ID="1">
+    <Output Plugin="ArtNet" Name="192.168.1.131" UID="" Line="1">
+     <PluginParameters UniverseChannels="52" outputIP="192.168.88.242"/>
+    </Output>
+   </Universe>
+   <Universe Name="Universe 3" ID="2"/>
+   <Universe Name="Universe 4" ID="3"/>
+  </InputOutputMap>
+  <Fixture>
+   <Manufacturer>WiZ</Manufacturer>
+   <Model>WiZ RGB+CCT via Pi</Model>
+   <Mode>6ch RGBWAUV</Mode>
+   <ID>0</ID>
+   <Name>WiZ 01</Name>
+   <Universe>0</Universe>
+   <Address>0</Address>
+   <Channels>6</Channels>
+  </Fixture>
+  <Fixture>
+   <Manufacturer>WiZ</Manufacturer>
+   <Model>WiZ RGB+CCT via Pi</Model>
+   <Mode>6ch RGBWAUV</Mode>
+   <ID>1</ID>
+   <Name>WiZ 02</Name>
+   <Universe>0</Universe>
+   <Address>6</Address>
+   <Channels>6</Channels>
+  </Fixture>
+  <Fixture>
+   <Manufacturer>WiZ</Manufacturer>
+   <Model>WiZ RGB+CCT via Pi</Model>
+   <Mode>6ch RGBWAUV</Mode>
+   <ID>2</ID>
+   <Name>WiZ 03</Name>
+   <Universe>0</Universe>
+   <Address>12</Address>
+   <Channels>6</Channels>
+  </Fixture>
+  <Fixture>
+   <Manufacturer>WiZ</Manufacturer>
+   <Model>WiZ RGB+CCT via Pi</Model>
+   <Mode>6ch RGBWAUV</Mode>
+   <ID>3</ID>
+   <Name>WiZ 04</Name>
+   <Universe>0</Universe>
+   <Address>18</Address>
+   <Channels>6</Channels>
+  </Fixture>
+  <Fixture>
+   <Manufacturer>WiZ</Manufacturer>
+   <Model>WiZ RGB+CCT via Pi</Model>
+   <Mode>6ch RGBWAUV</Mode>
+   <ID>4</ID>
+   <Name>WiZ 05</Name>
+   <Universe>0</Universe>
+   <Address>24</Address>
+   <Channels>6</Channels>
+  </Fixture>
+  <Fixture>
+   <Manufacturer>WiZ</Manufacturer>
+   <Model>WiZ RGB+CCT via Pi</Model>
+   <Mode>6ch RGBWAUV</Mode>
+   <ID>5</ID>
+   <Name>WiZ 06</Name>
+   <Universe>0</Universe>
+   <Address>30</Address>
+   <Channels>6</Channels>
+  </Fixture>
+  <Fixture>
+   <Manufacturer>WiZ</Manufacturer>
+   <Model>WiZ RGB+CCT via Pi</Model>
+   <Mode>6ch RGBWAUV</Mode>
+   <ID>6</ID>
+   <Name>WiZ 07</Name>
+   <Universe>0</Universe>
+   <Address>36</Address>
+   <Channels>6</Channels>
+  </Fixture>
+  <Fixture>
+   <Manufacturer>WiZ</Manufacturer>
+   <Model>WiZ RGB+CCT via Pi</Model>
+   <Mode>6ch RGBWAUV</Mode>
+   <ID>7</ID>
+   <Name>WiZ 08</Name>
+   <Universe>0</Universe>
+   <Address>42</Address>
+   <Channels>6</Channels>
+  </Fixture>
+  <Fixture>
+   <Manufacturer>WiZ</Manufacturer>
+   <Model>WiZ RGB+CCT via Pi</Model>
+   <Mode>6ch RGBWAUV</Mode>
+   <ID>8</ID>
+   <Name>WiZ 09</Name>
+   <Universe>0</Universe>
+   <Address>48</Address>
+   <Channels>6</Channels>
+  </Fixture>
+  <Fixture>
+   <Manufacturer>WiZ</Manufacturer>
+   <Model>WiZ RGB+CCT via Pi</Model>
+   <Mode>6ch RGBWAUV</Mode>
+   <ID>9</ID>
+   <Name>WiZ 10</Name>
+   <Universe>0</Universe>
+   <Address>54</Address>
+   <Channels>6</Channels>
+  </Fixture>
+  <Fixture>
+   <Manufacturer>WiZ</Manufacturer>
+   <Model>WiZ RGB+CCT via Pi</Model>
+   <Mode>6ch RGBWAUV</Mode>
+   <ID>10</ID>
+   <Name>WiZ 11</Name>
+   <Universe>0</Universe>
+   <Address>60</Address>
+   <Channels>6</Channels>
+  </Fixture>
+  <Fixture>
+   <Manufacturer>WiZ</Manufacturer>
+   <Model>WiZ RGB+CCT via Pi</Model>
+   <Mode>6ch RGBWAUV</Mode>
+   <ID>11</ID>
+   <Name>WiZ 12</Name>
+   <Universe>0</Universe>
+   <Address>66</Address>
+   <Channels>6</Channels>
+  </Fixture>
+  <Fixture>
+   <Manufacturer>WiZ</Manufacturer>
+   <Model>WiZ RGB+CCT via Pi</Model>
+   <Mode>6ch RGBWAUV</Mode>
+   <ID>12</ID>
+   <Name>WiZ 13</Name>
+   <Universe>0</Universe>
+   <Address>72</Address>
+   <Channels>6</Channels>
+  </Fixture>
+  <Fixture>
+   <Manufacturer>WiZ</Manufacturer>
+   <Model>WiZ RGB+CCT via Pi</Model>
+   <Mode>6ch RGBWAUV</Mode>
+   <ID>13</ID>
+   <Name>WiZ 14</Name>
+   <Universe>0</Universe>
+   <Address>78</Address>
+   <Channels>6</Channels>
+  </Fixture>
+  <Fixture>
+   <Manufacturer>WiZ</Manufacturer>
+   <Model>WiZ RGB+CCT via Pi</Model>
+   <Mode>6ch RGBWAUV</Mode>
+   <ID>14</ID>
+   <Name>WiZ 15</Name>
+   <Universe>0</Universe>
+   <Address>84</Address>
+   <Channels>6</Channels>
+  </Fixture>
+  <Fixture>
+   <Manufacturer>WiZ</Manufacturer>
+   <Model>WiZ RGB+CCT via Pi</Model>
+   <Mode>6ch RGBWAUV</Mode>
+   <ID>15</ID>
+   <Name>WiZ 16</Name>
+   <Universe>0</Universe>
+   <Address>90</Address>
+   <Channels>6</Channels>
+  </Fixture>
+  <Fixture>
+   <Manufacturer>WiZ</Manufacturer>
+   <Model>WiZ RGB+CCT via Pi</Model>
+   <Mode>6ch RGBWAUV</Mode>
+   <ID>16</ID>
+   <Name>WiZ 17</Name>
+   <Universe>0</Universe>
+   <Address>96</Address>
+   <Channels>6</Channels>
+  </Fixture>
+  <Fixture>
+   <Manufacturer>WiZ</Manufacturer>
+   <Model>WiZ RGB+CCT via Pi</Model>
+   <Mode>6ch RGBWAUV</Mode>
+   <ID>17</ID>
+   <Name>WiZ 18</Name>
+   <Universe>0</Universe>
+   <Address>102</Address>
+   <Channels>6</Channels>
+  </Fixture>
+  <Fixture>
+   <Manufacturer>WiZ</Manufacturer>
+   <Model>WiZ RGB+CCT via Pi</Model>
+   <Mode>6ch RGBWAUV</Mode>
+   <ID>18</ID>
+   <Name>WiZ 19</Name>
+   <Universe>0</Universe>
+   <Address>108</Address>
+   <Channels>6</Channels>
+  </Fixture>
+  <Fixture>
+   <Manufacturer>WiZ</Manufacturer>
+   <Model>WiZ RGB+CCT via Pi</Model>
+   <Mode>6ch RGBWAUV</Mode>
+   <ID>19</ID>
+   <Name>WiZ 20</Name>
+   <Universe>0</Universe>
+   <Address>114</Address>
+   <Channels>6</Channels>
+  </Fixture>
+  <Fixture>
+   <Manufacturer>
+Oloaxolx</Manufacturer>
+   <Model> 60 W Battery LED Par Spot</Model>
+   <Mode>6ch</Mode>
+   <ID>20</ID>
+   <Name>PAR 1</Name>
+   <Universe>1</Universe>
+   <Address>0</Address>
+   <Channels>6</Channels>
+  </Fixture>
+  <Fixture>
+   <Manufacturer>
+Oloaxolx</Manufacturer>
+   <Model> 60 W Battery LED Par Spot</Model>
+   <Mode>6ch</Mode>
+   <ID>21</ID>
+   <Name>PAR 2</Name>
+   <Universe>1</Universe>
+   <Address>8</Address>
+   <Channels>6</Channels>
+  </Fixture>
+  <Fixture>
+   <Manufacturer>
+Oloaxolx</Manufacturer>
+   <Model> 60 W Battery LED Par Spot</Model>
+   <Mode>6ch</Mode>
+   <ID>22</ID>
+   <Name>PAR 3</Name>
+   <Universe>1</Universe>
+   <Address>16</Address>
+   <Channels>6</Channels>
+  </Fixture>
+  <Fixture>
+   <Manufacturer>
+Oloaxolx</Manufacturer>
+   <Model> 60 W Battery LED Par Spot</Model>
+   <Mode>6ch</Mode>
+   <ID>23</ID>
+   <Name>PAR 4</Name>
+   <Universe>1</Universe>
+   <Address>24</Address>
+   <Channels>6</Channels>
+  </Fixture>
+  <Fixture>
+   <Manufacturer>Eurolite</Manufacturer>
+   <Model>N-150 MK2</Model>
+   <Mode>1 channel mode</Mode>
+   <ID>24</ID>
+   <Name>Savukone N-150</Name>
+   <Universe>1</Universe>
+   <Address>32</Address>
+   <Channels>1</Channels>
+  </Fixture>
+  <Fixture>
+   <Manufacturer>Varytec</Manufacturer>
+   <Model>Battery Event Par IP65 6in1</Model>
+   <Mode>6 Channel</Mode>
+   <ID>25</ID>
+   <Name>Varytec 1</Name>
+   <Universe>1</Universe>
+   <Address>40</Address>
+   <Channels>6</Channels>
+  </Fixture>
+  <Fixture>
+   <Manufacturer>Varytec</Manufacturer>
+   <Model>Battery Event Par IP65 6in1</Model>
+   <Mode>6 Channel</Mode>
+   <ID>26</ID>
+   <Name>Varytec 2</Name>
+   <Universe>1</Universe>
+   <Address>46</Address>
+   <Channels>6</Channels>
+  </Fixture>
+  <FixtureGroup ID="0">
+   <Name>WiZ 1-20</Name>
+   <Size X="5" Y="4"/>
+   <Head X="0" Y="0" Fixture="0">0</Head>
+   <Head X="1" Y="0" Fixture="1">0</Head>
+   <Head X="2" Y="0" Fixture="2">0</Head>
+   <Head X="3" Y="0" Fixture="3">0</Head>
+   <Head X="4" Y="0" Fixture="4">0</Head>
+   <Head X="0" Y="1" Fixture="5">0</Head>
+   <Head X="1" Y="1" Fixture="6">0</Head>
+   <Head X="2" Y="1" Fixture="7">0</Head>
+   <Head X="3" Y="1" Fixture="8">0</Head>
+   <Head X="4" Y="1" Fixture="9">0</Head>
+   <Head X="0" Y="2" Fixture="10">0</Head>
+   <Head X="1" Y="2" Fixture="11">0</Head>
+   <Head X="2" Y="2" Fixture="12">0</Head>
+   <Head X="3" Y="2" Fixture="13">0</Head>
+   <Head X="4" Y="2" Fixture="14">0</Head>
+   <Head X="0" Y="3" Fixture="15">0</Head>
+   <Head X="1" Y="3" Fixture="16">0</Head>
+   <Head X="2" Y="3" Fixture="17">0</Head>
+   <Head X="3" Y="3" Fixture="18">0</Head>
+   <Head X="4" Y="3" Fixture="19">0</Head>
+  </FixtureGroup>
+  <FixtureGroup ID="1">
+   <Name>PAR 1-4</Name>
+   <Size X="4" Y="1"/>
+   <Head X="0" Y="0" Fixture="20">0</Head>
+   <Head X="1" Y="0" Fixture="21">0</Head>
+   <Head X="2" Y="0" Fixture="22">0</Head>
+   <Head X="3" Y="0" Fixture="23">0</Head>
+  </FixtureGroup>
+  <FixtureGroup ID="2">
+   <Name>Varytec 1-2</Name>
+   <Size X="2" Y="1"/>
+   <Head X="0" Y="0" Fixture="25">0</Head>
+   <Head X="1" Y="0" Fixture="26">0</Head>
+  </FixtureGroup>
+  <Function ID="0" Type="Scene" Name="Blackout" Path="Perus">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="0">0,0,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="1">0,0,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="2">0,0,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="3">0,0,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="4">0,0,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="5">0,0,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="6">0,0,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="7">0,0,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="8">0,0,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="9">0,0,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="10">0,0,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="11">0,0,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="12">0,0,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="13">0,0,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="14">0,0,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="15">0,0,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="16">0,0,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="17">0,0,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="18">0,0,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="19">0,0,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="20">0,0,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="21">0,0,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="22">0,0,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="23">0,0,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="24">0,0</FixtureVal>
+   <FixtureVal ID="25">0,0,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="26">0,0,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+  </Function>
+  <Function ID="1" Type="Scene" Name="Kaikki Punainen" Path="Testi">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="0">0,255,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="1">0,255,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="2">0,255,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="3">0,255,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="4">0,255,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="5">0,255,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="6">0,255,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="7">0,255,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="8">0,255,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="9">0,255,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="10">0,255,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="11">0,255,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="12">0,255,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="13">0,255,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="14">0,255,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="15">0,255,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="16">0,255,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="17">0,255,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="18">0,255,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="19">0,255,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="20">0,255,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="21">0,255,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="22">0,255,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="23">0,255,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="25">0,255,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="26">0,255,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+  </Function>
+  <Function ID="2" Type="Scene" Name="Kaikki Oranssi" Path="Testi">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="0">0,120,1,0,2,0,3,0,4,255,5,0</FixtureVal>
+   <FixtureVal ID="1">0,120,1,0,2,0,3,0,4,255,5,0</FixtureVal>
+   <FixtureVal ID="2">0,120,1,0,2,0,3,0,4,255,5,0</FixtureVal>
+   <FixtureVal ID="3">0,120,1,0,2,0,3,0,4,255,5,0</FixtureVal>
+   <FixtureVal ID="4">0,120,1,0,2,0,3,0,4,255,5,0</FixtureVal>
+   <FixtureVal ID="5">0,120,1,0,2,0,3,0,4,255,5,0</FixtureVal>
+   <FixtureVal ID="6">0,120,1,0,2,0,3,0,4,255,5,0</FixtureVal>
+   <FixtureVal ID="7">0,120,1,0,2,0,3,0,4,255,5,0</FixtureVal>
+   <FixtureVal ID="8">0,120,1,0,2,0,3,0,4,255,5,0</FixtureVal>
+   <FixtureVal ID="9">0,120,1,0,2,0,3,0,4,255,5,0</FixtureVal>
+   <FixtureVal ID="10">0,120,1,0,2,0,3,0,4,255,5,0</FixtureVal>
+   <FixtureVal ID="11">0,120,1,0,2,0,3,0,4,255,5,0</FixtureVal>
+   <FixtureVal ID="12">0,120,1,0,2,0,3,0,4,255,5,0</FixtureVal>
+   <FixtureVal ID="13">0,120,1,0,2,0,3,0,4,255,5,0</FixtureVal>
+   <FixtureVal ID="14">0,120,1,0,2,0,3,0,4,255,5,0</FixtureVal>
+   <FixtureVal ID="15">0,120,1,0,2,0,3,0,4,255,5,0</FixtureVal>
+   <FixtureVal ID="16">0,120,1,0,2,0,3,0,4,255,5,0</FixtureVal>
+   <FixtureVal ID="17">0,120,1,0,2,0,3,0,4,255,5,0</FixtureVal>
+   <FixtureVal ID="18">0,120,1,0,2,0,3,0,4,255,5,0</FixtureVal>
+   <FixtureVal ID="19">0,120,1,0,2,0,3,0,4,255,5,0</FixtureVal>
+   <FixtureVal ID="20">0,120,1,0,2,0,3,0,4,255,5,0</FixtureVal>
+   <FixtureVal ID="21">0,120,1,0,2,0,3,0,4,255,5,0</FixtureVal>
+   <FixtureVal ID="22">0,120,1,0,2,0,3,0,4,255,5,0</FixtureVal>
+   <FixtureVal ID="23">0,120,1,0,2,0,3,0,4,255,5,0</FixtureVal>
+   <FixtureVal ID="25">0,120,1,0,2,0,3,0,4,255,5,0</FixtureVal>
+   <FixtureVal ID="26">0,120,1,0,2,0,3,0,4,255,5,0</FixtureVal>
+  </Function>
+  <Function ID="3" Type="Scene" Name="Kaikki Keltainen" Path="Testi">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="0">0,255,1,170,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="1">0,255,1,170,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="2">0,255,1,170,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="3">0,255,1,170,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="4">0,255,1,170,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="5">0,255,1,170,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="6">0,255,1,170,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="7">0,255,1,170,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="8">0,255,1,170,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="9">0,255,1,170,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="10">0,255,1,170,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="11">0,255,1,170,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="12">0,255,1,170,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="13">0,255,1,170,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="14">0,255,1,170,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="15">0,255,1,170,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="16">0,255,1,170,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="17">0,255,1,170,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="18">0,255,1,170,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="19">0,255,1,170,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="20">0,255,1,170,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="21">0,255,1,170,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="22">0,255,1,170,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="23">0,255,1,170,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="25">0,255,1,170,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="26">0,255,1,170,2,0,3,0,4,0,5,0</FixtureVal>
+  </Function>
+  <Function ID="4" Type="Scene" Name="Kaikki Vihreä" Path="Testi">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="0">0,0,1,255,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="1">0,0,1,255,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="2">0,0,1,255,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="3">0,0,1,255,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="4">0,0,1,255,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="5">0,0,1,255,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="6">0,0,1,255,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="7">0,0,1,255,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="8">0,0,1,255,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="9">0,0,1,255,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="10">0,0,1,255,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="11">0,0,1,255,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="12">0,0,1,255,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="13">0,0,1,255,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="14">0,0,1,255,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="15">0,0,1,255,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="16">0,0,1,255,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="17">0,0,1,255,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="18">0,0,1,255,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="19">0,0,1,255,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="20">0,0,1,255,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="21">0,0,1,255,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="22">0,0,1,255,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="23">0,0,1,255,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="25">0,0,1,255,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="26">0,0,1,255,2,0,3,0,4,0,5,0</FixtureVal>
+  </Function>
+  <Function ID="5" Type="Scene" Name="Kaikki Syaani" Path="Testi">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="0">0,0,1,255,2,255,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="1">0,0,1,255,2,255,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="2">0,0,1,255,2,255,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="3">0,0,1,255,2,255,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="4">0,0,1,255,2,255,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="5">0,0,1,255,2,255,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="6">0,0,1,255,2,255,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="7">0,0,1,255,2,255,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="8">0,0,1,255,2,255,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="9">0,0,1,255,2,255,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="10">0,0,1,255,2,255,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="11">0,0,1,255,2,255,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="12">0,0,1,255,2,255,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="13">0,0,1,255,2,255,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="14">0,0,1,255,2,255,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="15">0,0,1,255,2,255,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="16">0,0,1,255,2,255,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="17">0,0,1,255,2,255,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="18">0,0,1,255,2,255,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="19">0,0,1,255,2,255,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="20">0,0,1,255,2,255,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="21">0,0,1,255,2,255,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="22">0,0,1,255,2,255,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="23">0,0,1,255,2,255,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="25">0,0,1,255,2,255,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="26">0,0,1,255,2,255,3,0,4,0,5,0</FixtureVal>
+  </Function>
+  <Function ID="6" Type="Scene" Name="Kaikki Sininen" Path="Testi">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="0">0,0,1,0,2,255,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="1">0,0,1,0,2,255,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="2">0,0,1,0,2,255,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="3">0,0,1,0,2,255,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="4">0,0,1,0,2,255,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="5">0,0,1,0,2,255,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="6">0,0,1,0,2,255,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="7">0,0,1,0,2,255,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="8">0,0,1,0,2,255,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="9">0,0,1,0,2,255,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="10">0,0,1,0,2,255,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="11">0,0,1,0,2,255,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="12">0,0,1,0,2,255,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="13">0,0,1,0,2,255,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="14">0,0,1,0,2,255,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="15">0,0,1,0,2,255,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="16">0,0,1,0,2,255,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="17">0,0,1,0,2,255,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="18">0,0,1,0,2,255,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="19">0,0,1,0,2,255,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="20">0,0,1,0,2,255,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="21">0,0,1,0,2,255,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="22">0,0,1,0,2,255,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="23">0,0,1,0,2,255,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="25">0,0,1,0,2,255,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="26">0,0,1,0,2,255,3,0,4,0,5,0</FixtureVal>
+  </Function>
+  <Function ID="7" Type="Scene" Name="Kaikki Violetti" Path="Testi">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="0">0,60,1,0,2,255,3,0,4,0,5,255</FixtureVal>
+   <FixtureVal ID="1">0,60,1,0,2,255,3,0,4,0,5,255</FixtureVal>
+   <FixtureVal ID="2">0,60,1,0,2,255,3,0,4,0,5,255</FixtureVal>
+   <FixtureVal ID="3">0,60,1,0,2,255,3,0,4,0,5,255</FixtureVal>
+   <FixtureVal ID="4">0,60,1,0,2,255,3,0,4,0,5,255</FixtureVal>
+   <FixtureVal ID="5">0,60,1,0,2,255,3,0,4,0,5,255</FixtureVal>
+   <FixtureVal ID="6">0,60,1,0,2,255,3,0,4,0,5,255</FixtureVal>
+   <FixtureVal ID="7">0,60,1,0,2,255,3,0,4,0,5,255</FixtureVal>
+   <FixtureVal ID="8">0,60,1,0,2,255,3,0,4,0,5,255</FixtureVal>
+   <FixtureVal ID="9">0,60,1,0,2,255,3,0,4,0,5,255</FixtureVal>
+   <FixtureVal ID="10">0,60,1,0,2,255,3,0,4,0,5,255</FixtureVal>
+   <FixtureVal ID="11">0,60,1,0,2,255,3,0,4,0,5,255</FixtureVal>
+   <FixtureVal ID="12">0,60,1,0,2,255,3,0,4,0,5,255</FixtureVal>
+   <FixtureVal ID="13">0,60,1,0,2,255,3,0,4,0,5,255</FixtureVal>
+   <FixtureVal ID="14">0,60,1,0,2,255,3,0,4,0,5,255</FixtureVal>
+   <FixtureVal ID="15">0,60,1,0,2,255,3,0,4,0,5,255</FixtureVal>
+   <FixtureVal ID="16">0,60,1,0,2,255,3,0,4,0,5,255</FixtureVal>
+   <FixtureVal ID="17">0,60,1,0,2,255,3,0,4,0,5,255</FixtureVal>
+   <FixtureVal ID="18">0,60,1,0,2,255,3,0,4,0,5,255</FixtureVal>
+   <FixtureVal ID="19">0,60,1,0,2,255,3,0,4,0,5,255</FixtureVal>
+   <FixtureVal ID="20">0,60,1,0,2,255,3,0,4,0,5,255</FixtureVal>
+   <FixtureVal ID="21">0,60,1,0,2,255,3,0,4,0,5,255</FixtureVal>
+   <FixtureVal ID="22">0,60,1,0,2,255,3,0,4,0,5,255</FixtureVal>
+   <FixtureVal ID="23">0,60,1,0,2,255,3,0,4,0,5,255</FixtureVal>
+   <FixtureVal ID="25">0,60,1,0,2,255,3,0,4,0,5,255</FixtureVal>
+   <FixtureVal ID="26">0,60,1,0,2,255,3,0,4,0,5,255</FixtureVal>
+  </Function>
+  <Function ID="8" Type="Scene" Name="Kaikki Valkoinen" Path="Testi">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="0">0,0,1,0,2,0,3,255,4,0,5,0</FixtureVal>
+   <FixtureVal ID="1">0,0,1,0,2,0,3,255,4,0,5,0</FixtureVal>
+   <FixtureVal ID="2">0,0,1,0,2,0,3,255,4,0,5,0</FixtureVal>
+   <FixtureVal ID="3">0,0,1,0,2,0,3,255,4,0,5,0</FixtureVal>
+   <FixtureVal ID="4">0,0,1,0,2,0,3,255,4,0,5,0</FixtureVal>
+   <FixtureVal ID="5">0,0,1,0,2,0,3,255,4,0,5,0</FixtureVal>
+   <FixtureVal ID="6">0,0,1,0,2,0,3,255,4,0,5,0</FixtureVal>
+   <FixtureVal ID="7">0,0,1,0,2,0,3,255,4,0,5,0</FixtureVal>
+   <FixtureVal ID="8">0,0,1,0,2,0,3,255,4,0,5,0</FixtureVal>
+   <FixtureVal ID="9">0,0,1,0,2,0,3,255,4,0,5,0</FixtureVal>
+   <FixtureVal ID="10">0,0,1,0,2,0,3,255,4,0,5,0</FixtureVal>
+   <FixtureVal ID="11">0,0,1,0,2,0,3,255,4,0,5,0</FixtureVal>
+   <FixtureVal ID="12">0,0,1,0,2,0,3,255,4,0,5,0</FixtureVal>
+   <FixtureVal ID="13">0,0,1,0,2,0,3,255,4,0,5,0</FixtureVal>
+   <FixtureVal ID="14">0,0,1,0,2,0,3,255,4,0,5,0</FixtureVal>
+   <FixtureVal ID="15">0,0,1,0,2,0,3,255,4,0,5,0</FixtureVal>
+   <FixtureVal ID="16">0,0,1,0,2,0,3,255,4,0,5,0</FixtureVal>
+   <FixtureVal ID="17">0,0,1,0,2,0,3,255,4,0,5,0</FixtureVal>
+   <FixtureVal ID="18">0,0,1,0,2,0,3,255,4,0,5,0</FixtureVal>
+   <FixtureVal ID="19">0,0,1,0,2,0,3,255,4,0,5,0</FixtureVal>
+   <FixtureVal ID="20">0,0,1,0,2,0,3,255,4,0,5,0</FixtureVal>
+   <FixtureVal ID="21">0,0,1,0,2,0,3,255,4,0,5,0</FixtureVal>
+   <FixtureVal ID="22">0,0,1,0,2,0,3,255,4,0,5,0</FixtureVal>
+   <FixtureVal ID="23">0,0,1,0,2,0,3,255,4,0,5,0</FixtureVal>
+   <FixtureVal ID="25">0,0,1,0,2,0,3,255,4,0,5,0</FixtureVal>
+   <FixtureVal ID="26">0,0,1,0,2,0,3,255,4,0,5,0</FixtureVal>
+  </Function>
+  <Function ID="9" Type="Scene" Name="Savu 100%" Path="Testi">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="24">0,255</FixtureVal>
+  </Function>
+  <Function ID="11" Type="Scene" Name="WiZ 01 valkoinen" Path="Testi/yksittäiset">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="0">0,0,1,0,2,0,3,255,4,0,5,0</FixtureVal>
+  </Function>
+  <Function ID="12" Type="Scene" Name="WiZ 02 valkoinen" Path="Testi/yksittäiset">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="1">0,0,1,0,2,0,3,255,4,0,5,0</FixtureVal>
+  </Function>
+  <Function ID="13" Type="Scene" Name="WiZ 03 valkoinen" Path="Testi/yksittäiset">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="2">0,0,1,0,2,0,3,255,4,0,5,0</FixtureVal>
+  </Function>
+  <Function ID="14" Type="Scene" Name="WiZ 04 valkoinen" Path="Testi/yksittäiset">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="3">0,0,1,0,2,0,3,255,4,0,5,0</FixtureVal>
+  </Function>
+  <Function ID="15" Type="Scene" Name="WiZ 05 valkoinen" Path="Testi/yksittäiset">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="4">0,0,1,0,2,0,3,255,4,0,5,0</FixtureVal>
+  </Function>
+  <Function ID="16" Type="Scene" Name="WiZ 06 valkoinen" Path="Testi/yksittäiset">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="5">0,0,1,0,2,0,3,255,4,0,5,0</FixtureVal>
+  </Function>
+  <Function ID="17" Type="Scene" Name="WiZ 07 valkoinen" Path="Testi/yksittäiset">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="6">0,0,1,0,2,0,3,255,4,0,5,0</FixtureVal>
+  </Function>
+  <Function ID="18" Type="Scene" Name="WiZ 08 valkoinen" Path="Testi/yksittäiset">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="7">0,0,1,0,2,0,3,255,4,0,5,0</FixtureVal>
+  </Function>
+  <Function ID="19" Type="Scene" Name="WiZ 09 valkoinen" Path="Testi/yksittäiset">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="8">0,0,1,0,2,0,3,255,4,0,5,0</FixtureVal>
+  </Function>
+  <Function ID="20" Type="Scene" Name="WiZ 10 valkoinen" Path="Testi/yksittäiset">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="9">0,0,1,0,2,0,3,255,4,0,5,0</FixtureVal>
+  </Function>
+  <Function ID="21" Type="Scene" Name="WiZ 11 valkoinen" Path="Testi/yksittäiset">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="10">0,0,1,0,2,0,3,255,4,0,5,0</FixtureVal>
+  </Function>
+  <Function ID="22" Type="Scene" Name="WiZ 12 valkoinen" Path="Testi/yksittäiset">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="11">0,0,1,0,2,0,3,255,4,0,5,0</FixtureVal>
+  </Function>
+  <Function ID="23" Type="Scene" Name="WiZ 13 valkoinen" Path="Testi/yksittäiset">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="12">0,0,1,0,2,0,3,255,4,0,5,0</FixtureVal>
+  </Function>
+  <Function ID="24" Type="Scene" Name="WiZ 14 valkoinen" Path="Testi/yksittäiset">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="13">0,0,1,0,2,0,3,255,4,0,5,0</FixtureVal>
+  </Function>
+  <Function ID="25" Type="Scene" Name="WiZ 15 valkoinen" Path="Testi/yksittäiset">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="14">0,0,1,0,2,0,3,255,4,0,5,0</FixtureVal>
+  </Function>
+  <Function ID="26" Type="Scene" Name="WiZ 16 valkoinen" Path="Testi/yksittäiset">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="15">0,0,1,0,2,0,3,255,4,0,5,0</FixtureVal>
+  </Function>
+  <Function ID="27" Type="Scene" Name="WiZ 17 valkoinen" Path="Testi/yksittäiset">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="16">0,0,1,0,2,0,3,255,4,0,5,0</FixtureVal>
+  </Function>
+  <Function ID="28" Type="Scene" Name="WiZ 18 valkoinen" Path="Testi/yksittäiset">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="17">0,0,1,0,2,0,3,255,4,0,5,0</FixtureVal>
+  </Function>
+  <Function ID="29" Type="Scene" Name="WiZ 19 valkoinen" Path="Testi/yksittäiset">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="18">0,0,1,0,2,0,3,255,4,0,5,0</FixtureVal>
+  </Function>
+  <Function ID="30" Type="Scene" Name="WiZ 20 valkoinen" Path="Testi/yksittäiset">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="19">0,0,1,0,2,0,3,255,4,0,5,0</FixtureVal>
+  </Function>
+  <Function ID="31" Type="Chaser" Name="WiZ kierto" Path="Testi">
+   <Speed FadeIn="0" FadeOut="0" Duration="300"/>
+   <Direction>Forward</Direction>
+   <RunOrder>Loop</RunOrder>
+   <SpeedModes FadeIn="Common" FadeOut="Common" Duration="Common"/>
+   <Step Number="0" FadeIn="0" Hold="300" FadeOut="0">11</Step>
+   <Step Number="1" FadeIn="0" Hold="300" FadeOut="0">12</Step>
+   <Step Number="2" FadeIn="0" Hold="300" FadeOut="0">13</Step>
+   <Step Number="3" FadeIn="0" Hold="300" FadeOut="0">14</Step>
+   <Step Number="4" FadeIn="0" Hold="300" FadeOut="0">15</Step>
+   <Step Number="5" FadeIn="0" Hold="300" FadeOut="0">16</Step>
+   <Step Number="6" FadeIn="0" Hold="300" FadeOut="0">17</Step>
+   <Step Number="7" FadeIn="0" Hold="300" FadeOut="0">18</Step>
+   <Step Number="8" FadeIn="0" Hold="300" FadeOut="0">19</Step>
+   <Step Number="9" FadeIn="0" Hold="300" FadeOut="0">20</Step>
+   <Step Number="10" FadeIn="0" Hold="300" FadeOut="0">21</Step>
+   <Step Number="11" FadeIn="0" Hold="300" FadeOut="0">22</Step>
+   <Step Number="12" FadeIn="0" Hold="300" FadeOut="0">23</Step>
+   <Step Number="13" FadeIn="0" Hold="300" FadeOut="0">24</Step>
+   <Step Number="14" FadeIn="0" Hold="300" FadeOut="0">25</Step>
+   <Step Number="15" FadeIn="0" Hold="300" FadeOut="0">26</Step>
+   <Step Number="16" FadeIn="0" Hold="300" FadeOut="0">27</Step>
+   <Step Number="17" FadeIn="0" Hold="300" FadeOut="0">28</Step>
+   <Step Number="18" FadeIn="0" Hold="300" FadeOut="0">29</Step>
+   <Step Number="19" FadeIn="0" Hold="300" FadeOut="0">30</Step>
+  </Function>
+  <Function ID="32" Type="Scene" Name="PAR 1 valkoinen" Path="Testi/yksittäiset">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="20">0,0,1,0,2,0,3,255,4,0,5,0</FixtureVal>
+  </Function>
+  <Function ID="33" Type="Scene" Name="PAR 2 valkoinen" Path="Testi/yksittäiset">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="21">0,0,1,0,2,0,3,255,4,0,5,0</FixtureVal>
+  </Function>
+  <Function ID="34" Type="Scene" Name="PAR 3 valkoinen" Path="Testi/yksittäiset">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="22">0,0,1,0,2,0,3,255,4,0,5,0</FixtureVal>
+  </Function>
+  <Function ID="35" Type="Scene" Name="PAR 4 valkoinen" Path="Testi/yksittäiset">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="23">0,0,1,0,2,0,3,255,4,0,5,0</FixtureVal>
+  </Function>
+  <Function ID="36" Type="Scene" Name="Varytec 1 valkoinen" Path="Testi/yksittäiset">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="25">0,0,1,0,2,0,3,255,4,0,5,0</FixtureVal>
+  </Function>
+  <Function ID="37" Type="Scene" Name="Varytec 2 valkoinen" Path="Testi/yksittäiset">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="26">0,0,1,0,2,0,3,255,4,0,5,0</FixtureVal>
+  </Function>
+  <Function ID="38" Type="Chaser" Name="PAR+Varytec kierto" Path="Testi">
+   <Speed FadeIn="0" FadeOut="0" Duration="400"/>
+   <Direction>Forward</Direction>
+   <RunOrder>Loop</RunOrder>
+   <SpeedModes FadeIn="Common" FadeOut="Common" Duration="Common"/>
+   <Step Number="0" FadeIn="0" Hold="400" FadeOut="0">32</Step>
+   <Step Number="1" FadeIn="0" Hold="400" FadeOut="0">33</Step>
+   <Step Number="2" FadeIn="0" Hold="400" FadeOut="0">34</Step>
+   <Step Number="3" FadeIn="0" Hold="400" FadeOut="0">35</Step>
+   <Step Number="4" FadeIn="0" Hold="400" FadeOut="0">36</Step>
+   <Step Number="5" FadeIn="0" Hold="400" FadeOut="0">37</Step>
+  </Function>
+  <Function ID="39" Type="Chaser" Name="Värikierto" Path="Testi">
+   <Speed FadeIn="2000" FadeOut="0" Duration="2000"/>
+   <Direction>Forward</Direction>
+   <RunOrder>Loop</RunOrder>
+   <SpeedModes FadeIn="Common" FadeOut="Common" Duration="Common"/>
+   <Step Number="0" FadeIn="2000" Hold="2000" FadeOut="0">1</Step>
+   <Step Number="1" FadeIn="2000" Hold="2000" FadeOut="0">2</Step>
+   <Step Number="2" FadeIn="2000" Hold="2000" FadeOut="0">3</Step>
+   <Step Number="3" FadeIn="2000" Hold="2000" FadeOut="0">4</Step>
+   <Step Number="4" FadeIn="2000" Hold="2000" FadeOut="0">5</Step>
+   <Step Number="5" FadeIn="2000" Hold="2000" FadeOut="0">6</Step>
+   <Step Number="6" FadeIn="2000" Hold="2000" FadeOut="0">7</Step>
+  </Function>
+  <Function ID="40" Type="Chaser" Name="Sininen hengitys" Path="Testi">
+   <Speed FadeIn="2000" FadeOut="0" Duration="600"/>
+   <Direction>Forward</Direction>
+   <RunOrder>Loop</RunOrder>
+   <SpeedModes FadeIn="Common" FadeOut="Common" Duration="Common"/>
+   <Step Number="0" FadeIn="2000" Hold="600" FadeOut="0">6</Step>
+   <Step Number="1" FadeIn="2000" Hold="600" FadeOut="0">0</Step>
+  </Function>
+  <Function ID="41" Type="Chaser" Name="startup" Path="Perus">
+   <Speed FadeIn="5000" FadeOut="0" Duration="6000"/>
+   <Direction>Forward</Direction>
+   <RunOrder>Loop</RunOrder>
+   <SpeedModes FadeIn="Common" FadeOut="Common" Duration="Common"/>
+   <Step Number="0" FadeIn="5000" Hold="6000" FadeOut="0">1</Step>
+   <Step Number="1" FadeIn="5000" Hold="6000" FadeOut="0">2</Step>
+   <Step Number="2" FadeIn="5000" Hold="6000" FadeOut="0">3</Step>
+   <Step Number="3" FadeIn="5000" Hold="6000" FadeOut="0">4</Step>
+   <Step Number="4" FadeIn="5000" Hold="6000" FadeOut="0">5</Step>
+   <Step Number="5" FadeIn="5000" Hold="6000" FadeOut="0">6</Step>
+   <Step Number="6" FadeIn="5000" Hold="6000" FadeOut="0">7</Step>
+  </Function>
+ </Engine>
+ <VirtualConsole>
+  <Frame Caption="LaunchControlXL" ID="1">
+   <Appearance>
+    <Font>Roboto Condensed,16,-1,5,400,0,0,0,0,0,0,0,0,0,0,1</Font>
+   </Appearance>
+   <WindowState Visible="True" X="0" Y="0" Width="1080" Height="1080"/>
+   <AllowResize>False</AllowResize>
+   <ShowHeader>False</ShowHeader>
+   <ShowEnableButton>True</ShowEnableButton>
+   <Collapsed>False</Collapsed>
+   <Disabled>False</Disabled>
+   <Frame Caption="Launch Control XL – testipreset" ID="10">
+    <WindowState Visible="True" X="0" Y="0" Width="1084" Height="1084"/>
+    <AllowResize>True</AllowResize>
+    <ShowHeader>True</ShowHeader>
+    <ShowEnableButton>True</ShowEnableButton>
+    <Collapsed>False</Collapsed>
+    <Disabled>False</Disabled>
+    <Slider Caption="WiZ R" ID="101" WidgetStyle="Knob" InvertedAppearance="false">
+     <WindowState Visible="True" X="23" Y="46" Width="92" Height="138"/>
+     <Appearance>
+      <BackgroundColor>4282664004</BackgroundColor>
+     </Appearance>
+     <Input ID="0" Universe="0" Channel="13"/>
+     <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
+     <Level LowLimit="0" HighLimit="255" Value="0">
+       <Channel Fixture="0">0</Channel>
+       <Channel Fixture="1">0</Channel>
+       <Channel Fixture="2">0</Channel>
+       <Channel Fixture="3">0</Channel>
+       <Channel Fixture="4">0</Channel>
+       <Channel Fixture="5">0</Channel>
+       <Channel Fixture="6">0</Channel>
+       <Channel Fixture="7">0</Channel>
+       <Channel Fixture="8">0</Channel>
+       <Channel Fixture="9">0</Channel>
+       <Channel Fixture="10">0</Channel>
+       <Channel Fixture="11">0</Channel>
+       <Channel Fixture="12">0</Channel>
+       <Channel Fixture="13">0</Channel>
+       <Channel Fixture="14">0</Channel>
+       <Channel Fixture="15">0</Channel>
+       <Channel Fixture="16">0</Channel>
+       <Channel Fixture="17">0</Channel>
+       <Channel Fixture="18">0</Channel>
+       <Channel Fixture="19">0</Channel>
+     </Level>
+    </Slider>
+    <Slider Caption="WiZ G" ID="102" WidgetStyle="Knob" InvertedAppearance="false">
+     <WindowState Visible="True" X="138" Y="46" Width="92" Height="138"/>
+     <Appearance>
+      <BackgroundColor>4282664004</BackgroundColor>
+     </Appearance>
+     <Input ID="0" Universe="0" Channel="14"/>
+     <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
+     <Level LowLimit="0" HighLimit="255" Value="0">
+       <Channel Fixture="0">1</Channel>
+       <Channel Fixture="1">1</Channel>
+       <Channel Fixture="2">1</Channel>
+       <Channel Fixture="3">1</Channel>
+       <Channel Fixture="4">1</Channel>
+       <Channel Fixture="5">1</Channel>
+       <Channel Fixture="6">1</Channel>
+       <Channel Fixture="7">1</Channel>
+       <Channel Fixture="8">1</Channel>
+       <Channel Fixture="9">1</Channel>
+       <Channel Fixture="10">1</Channel>
+       <Channel Fixture="11">1</Channel>
+       <Channel Fixture="12">1</Channel>
+       <Channel Fixture="13">1</Channel>
+       <Channel Fixture="14">1</Channel>
+       <Channel Fixture="15">1</Channel>
+       <Channel Fixture="16">1</Channel>
+       <Channel Fixture="17">1</Channel>
+       <Channel Fixture="18">1</Channel>
+       <Channel Fixture="19">1</Channel>
+     </Level>
+    </Slider>
+    <Slider Caption="WiZ B" ID="103" WidgetStyle="Knob" InvertedAppearance="false">
+     <WindowState Visible="True" X="253" Y="46" Width="92" Height="138"/>
+     <Appearance>
+      <BackgroundColor>4282664004</BackgroundColor>
+     </Appearance>
+     <Input ID="0" Universe="0" Channel="15"/>
+     <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
+     <Level LowLimit="0" HighLimit="255" Value="0">
+       <Channel Fixture="0">2</Channel>
+       <Channel Fixture="1">2</Channel>
+       <Channel Fixture="2">2</Channel>
+       <Channel Fixture="3">2</Channel>
+       <Channel Fixture="4">2</Channel>
+       <Channel Fixture="5">2</Channel>
+       <Channel Fixture="6">2</Channel>
+       <Channel Fixture="7">2</Channel>
+       <Channel Fixture="8">2</Channel>
+       <Channel Fixture="9">2</Channel>
+       <Channel Fixture="10">2</Channel>
+       <Channel Fixture="11">2</Channel>
+       <Channel Fixture="12">2</Channel>
+       <Channel Fixture="13">2</Channel>
+       <Channel Fixture="14">2</Channel>
+       <Channel Fixture="15">2</Channel>
+       <Channel Fixture="16">2</Channel>
+       <Channel Fixture="17">2</Channel>
+       <Channel Fixture="18">2</Channel>
+       <Channel Fixture="19">2</Channel>
+     </Level>
+    </Slider>
+    <Slider Caption="WiZ W" ID="104" WidgetStyle="Knob" InvertedAppearance="false">
+     <WindowState Visible="True" X="369" Y="46" Width="92" Height="138"/>
+     <Appearance>
+      <BackgroundColor>4282664004</BackgroundColor>
+     </Appearance>
+     <Input ID="0" Universe="0" Channel="16"/>
+     <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
+     <Level LowLimit="0" HighLimit="255" Value="0">
+       <Channel Fixture="0">3</Channel>
+       <Channel Fixture="1">3</Channel>
+       <Channel Fixture="2">3</Channel>
+       <Channel Fixture="3">3</Channel>
+       <Channel Fixture="4">3</Channel>
+       <Channel Fixture="5">3</Channel>
+       <Channel Fixture="6">3</Channel>
+       <Channel Fixture="7">3</Channel>
+       <Channel Fixture="8">3</Channel>
+       <Channel Fixture="9">3</Channel>
+       <Channel Fixture="10">3</Channel>
+       <Channel Fixture="11">3</Channel>
+       <Channel Fixture="12">3</Channel>
+       <Channel Fixture="13">3</Channel>
+       <Channel Fixture="14">3</Channel>
+       <Channel Fixture="15">3</Channel>
+       <Channel Fixture="16">3</Channel>
+       <Channel Fixture="17">3</Channel>
+       <Channel Fixture="18">3</Channel>
+       <Channel Fixture="19">3</Channel>
+     </Level>
+    </Slider>
+    <Slider Caption="WiZ A" ID="105" WidgetStyle="Knob" InvertedAppearance="false">
+     <WindowState Visible="True" X="484" Y="46" Width="92" Height="138"/>
+     <Appearance>
+      <BackgroundColor>4282664004</BackgroundColor>
+     </Appearance>
+     <Input ID="0" Universe="0" Channel="17"/>
+     <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
+     <Level LowLimit="0" HighLimit="255" Value="0">
+       <Channel Fixture="0">4</Channel>
+       <Channel Fixture="1">4</Channel>
+       <Channel Fixture="2">4</Channel>
+       <Channel Fixture="3">4</Channel>
+       <Channel Fixture="4">4</Channel>
+       <Channel Fixture="5">4</Channel>
+       <Channel Fixture="6">4</Channel>
+       <Channel Fixture="7">4</Channel>
+       <Channel Fixture="8">4</Channel>
+       <Channel Fixture="9">4</Channel>
+       <Channel Fixture="10">4</Channel>
+       <Channel Fixture="11">4</Channel>
+       <Channel Fixture="12">4</Channel>
+       <Channel Fixture="13">4</Channel>
+       <Channel Fixture="14">4</Channel>
+       <Channel Fixture="15">4</Channel>
+       <Channel Fixture="16">4</Channel>
+       <Channel Fixture="17">4</Channel>
+       <Channel Fixture="18">4</Channel>
+       <Channel Fixture="19">4</Channel>
+     </Level>
+    </Slider>
+    <Slider Caption="WiZ UV" ID="106" WidgetStyle="Knob" InvertedAppearance="false">
+     <WindowState Visible="True" X="599" Y="46" Width="92" Height="138"/>
+     <Appearance>
+      <BackgroundColor>4282664004</BackgroundColor>
+     </Appearance>
+     <Input ID="0" Universe="0" Channel="18"/>
+     <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
+     <Level LowLimit="0" HighLimit="255" Value="0">
+       <Channel Fixture="0">5</Channel>
+       <Channel Fixture="1">5</Channel>
+       <Channel Fixture="2">5</Channel>
+       <Channel Fixture="3">5</Channel>
+       <Channel Fixture="4">5</Channel>
+       <Channel Fixture="5">5</Channel>
+       <Channel Fixture="6">5</Channel>
+       <Channel Fixture="7">5</Channel>
+       <Channel Fixture="8">5</Channel>
+       <Channel Fixture="9">5</Channel>
+       <Channel Fixture="10">5</Channel>
+       <Channel Fixture="11">5</Channel>
+       <Channel Fixture="12">5</Channel>
+       <Channel Fixture="13">5</Channel>
+       <Channel Fixture="14">5</Channel>
+       <Channel Fixture="15">5</Channel>
+       <Channel Fixture="16">5</Channel>
+       <Channel Fixture="17">5</Channel>
+       <Channel Fixture="18">5</Channel>
+       <Channel Fixture="19">5</Channel>
+     </Level>
+    </Slider>
+    <Slider Caption="vapaa" ID="107" WidgetStyle="Knob" InvertedAppearance="false">
+     <WindowState Visible="True" X="715" Y="46" Width="92" Height="138"/>
+     <Appearance>
+      <BackgroundColor>4282664004</BackgroundColor>
+     </Appearance>
+     <Input ID="0" Universe="0" Channel="19"/>
+     <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
+     <Level LowLimit="0" HighLimit="255" Value="0"/>
+    </Slider>
+    <Slider Caption="vapaa" ID="108" WidgetStyle="Knob" InvertedAppearance="false">
+     <WindowState Visible="True" X="830" Y="46" Width="92" Height="138"/>
+     <Appearance>
+      <BackgroundColor>4282664004</BackgroundColor>
+     </Appearance>
+     <Input ID="0" Universe="0" Channel="20"/>
+     <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
+     <Level LowLimit="0" HighLimit="255" Value="0"/>
+    </Slider>
+    <Slider Caption="PAR R" ID="109" WidgetStyle="Knob" InvertedAppearance="false">
+     <WindowState Visible="True" X="23" Y="184" Width="92" Height="138"/>
+     <Appearance>
+      <BackgroundColor>4282664004</BackgroundColor>
+     </Appearance>
+     <Input ID="0" Universe="0" Channel="29"/>
+     <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
+     <Level LowLimit="0" HighLimit="255" Value="0">
+       <Channel Fixture="20">0</Channel>
+       <Channel Fixture="21">0</Channel>
+       <Channel Fixture="22">0</Channel>
+       <Channel Fixture="23">0</Channel>
+     </Level>
+    </Slider>
+    <Slider Caption="PAR G" ID="110" WidgetStyle="Knob" InvertedAppearance="false">
+     <WindowState Visible="True" X="138" Y="184" Width="92" Height="138"/>
+     <Appearance>
+      <BackgroundColor>4282664004</BackgroundColor>
+     </Appearance>
+     <Input ID="0" Universe="0" Channel="30"/>
+     <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
+     <Level LowLimit="0" HighLimit="255" Value="0">
+       <Channel Fixture="20">1</Channel>
+       <Channel Fixture="21">1</Channel>
+       <Channel Fixture="22">1</Channel>
+       <Channel Fixture="23">1</Channel>
+     </Level>
+    </Slider>
+    <Slider Caption="PAR B" ID="111" WidgetStyle="Knob" InvertedAppearance="false">
+     <WindowState Visible="True" X="253" Y="184" Width="92" Height="138"/>
+     <Appearance>
+      <BackgroundColor>4282664004</BackgroundColor>
+     </Appearance>
+     <Input ID="0" Universe="0" Channel="31"/>
+     <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
+     <Level LowLimit="0" HighLimit="255" Value="0">
+       <Channel Fixture="20">2</Channel>
+       <Channel Fixture="21">2</Channel>
+       <Channel Fixture="22">2</Channel>
+       <Channel Fixture="23">2</Channel>
+     </Level>
+    </Slider>
+    <Slider Caption="PAR W" ID="112" WidgetStyle="Knob" InvertedAppearance="false">
+     <WindowState Visible="True" X="369" Y="184" Width="92" Height="138"/>
+     <Appearance>
+      <BackgroundColor>4282664004</BackgroundColor>
+     </Appearance>
+     <Input ID="0" Universe="0" Channel="32"/>
+     <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
+     <Level LowLimit="0" HighLimit="255" Value="0">
+       <Channel Fixture="20">3</Channel>
+       <Channel Fixture="21">3</Channel>
+       <Channel Fixture="22">3</Channel>
+       <Channel Fixture="23">3</Channel>
+     </Level>
+    </Slider>
+    <Slider Caption="PAR A" ID="113" WidgetStyle="Knob" InvertedAppearance="false">
+     <WindowState Visible="True" X="484" Y="184" Width="92" Height="138"/>
+     <Appearance>
+      <BackgroundColor>4282664004</BackgroundColor>
+     </Appearance>
+     <Input ID="0" Universe="0" Channel="33"/>
+     <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
+     <Level LowLimit="0" HighLimit="255" Value="0">
+       <Channel Fixture="20">4</Channel>
+       <Channel Fixture="21">4</Channel>
+       <Channel Fixture="22">4</Channel>
+       <Channel Fixture="23">4</Channel>
+     </Level>
+    </Slider>
+    <Slider Caption="PAR UV" ID="114" WidgetStyle="Knob" InvertedAppearance="false">
+     <WindowState Visible="True" X="599" Y="184" Width="92" Height="138"/>
+     <Appearance>
+      <BackgroundColor>4282664004</BackgroundColor>
+     </Appearance>
+     <Input ID="0" Universe="0" Channel="34"/>
+     <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
+     <Level LowLimit="0" HighLimit="255" Value="0">
+       <Channel Fixture="20">5</Channel>
+       <Channel Fixture="21">5</Channel>
+       <Channel Fixture="22">5</Channel>
+       <Channel Fixture="23">5</Channel>
+     </Level>
+    </Slider>
+    <Slider Caption="vapaa" ID="115" WidgetStyle="Knob" InvertedAppearance="false">
+     <WindowState Visible="True" X="715" Y="184" Width="92" Height="138"/>
+     <Appearance>
+      <BackgroundColor>4282664004</BackgroundColor>
+     </Appearance>
+     <Input ID="0" Universe="0" Channel="35"/>
+     <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
+     <Level LowLimit="0" HighLimit="255" Value="0"/>
+    </Slider>
+    <Slider Caption="vapaa" ID="116" WidgetStyle="Knob" InvertedAppearance="false">
+     <WindowState Visible="True" X="830" Y="184" Width="92" Height="138"/>
+     <Appearance>
+      <BackgroundColor>4282664004</BackgroundColor>
+     </Appearance>
+     <Input ID="0" Universe="0" Channel="36"/>
+     <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
+     <Level LowLimit="0" HighLimit="255" Value="0"/>
+    </Slider>
+    <Slider Caption="Varytec R" ID="117" WidgetStyle="Knob" InvertedAppearance="false">
+     <WindowState Visible="True" X="23" Y="323" Width="92" Height="138"/>
+     <Appearance>
+      <BackgroundColor>4282664004</BackgroundColor>
+     </Appearance>
+     <Input ID="0" Universe="0" Channel="49"/>
+     <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
+     <Level LowLimit="0" HighLimit="255" Value="0">
+       <Channel Fixture="25">0</Channel>
+       <Channel Fixture="26">0</Channel>
+     </Level>
+    </Slider>
+    <Slider Caption="Varytec G" ID="118" WidgetStyle="Knob" InvertedAppearance="false">
+     <WindowState Visible="True" X="138" Y="323" Width="92" Height="138"/>
+     <Appearance>
+      <BackgroundColor>4282664004</BackgroundColor>
+     </Appearance>
+     <Input ID="0" Universe="0" Channel="50"/>
+     <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
+     <Level LowLimit="0" HighLimit="255" Value="0">
+       <Channel Fixture="25">1</Channel>
+       <Channel Fixture="26">1</Channel>
+     </Level>
+    </Slider>
+    <Slider Caption="Varytec B" ID="119" WidgetStyle="Knob" InvertedAppearance="false">
+     <WindowState Visible="True" X="253" Y="323" Width="92" Height="138"/>
+     <Appearance>
+      <BackgroundColor>4282664004</BackgroundColor>
+     </Appearance>
+     <Input ID="0" Universe="0" Channel="51"/>
+     <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
+     <Level LowLimit="0" HighLimit="255" Value="0">
+       <Channel Fixture="25">2</Channel>
+       <Channel Fixture="26">2</Channel>
+     </Level>
+    </Slider>
+    <Slider Caption="Varytec W" ID="120" WidgetStyle="Knob" InvertedAppearance="false">
+     <WindowState Visible="True" X="369" Y="323" Width="92" Height="138"/>
+     <Appearance>
+      <BackgroundColor>4282664004</BackgroundColor>
+     </Appearance>
+     <Input ID="0" Universe="0" Channel="52"/>
+     <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
+     <Level LowLimit="0" HighLimit="255" Value="0">
+       <Channel Fixture="25">3</Channel>
+       <Channel Fixture="26">3</Channel>
+     </Level>
+    </Slider>
+    <Slider Caption="Varytec A" ID="121" WidgetStyle="Knob" InvertedAppearance="false">
+     <WindowState Visible="True" X="484" Y="323" Width="92" Height="138"/>
+     <Appearance>
+      <BackgroundColor>4282664004</BackgroundColor>
+     </Appearance>
+     <Input ID="0" Universe="0" Channel="53"/>
+     <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
+     <Level LowLimit="0" HighLimit="255" Value="0">
+       <Channel Fixture="25">4</Channel>
+       <Channel Fixture="26">4</Channel>
+     </Level>
+    </Slider>
+    <Slider Caption="Varytec UV" ID="122" WidgetStyle="Knob" InvertedAppearance="false">
+     <WindowState Visible="True" X="599" Y="323" Width="92" Height="138"/>
+     <Appearance>
+      <BackgroundColor>4282664004</BackgroundColor>
+     </Appearance>
+     <Input ID="0" Universe="0" Channel="54"/>
+     <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
+     <Level LowLimit="0" HighLimit="255" Value="0">
+       <Channel Fixture="25">5</Channel>
+       <Channel Fixture="26">5</Channel>
+     </Level>
+    </Slider>
+    <Slider Caption="vapaa" ID="123" WidgetStyle="Knob" InvertedAppearance="false">
+     <WindowState Visible="True" X="715" Y="323" Width="92" Height="138"/>
+     <Appearance>
+      <BackgroundColor>4282664004</BackgroundColor>
+     </Appearance>
+     <Input ID="0" Universe="0" Channel="55"/>
+     <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
+     <Level LowLimit="0" HighLimit="255" Value="0"/>
+    </Slider>
+    <Slider Caption="vapaa" ID="124" WidgetStyle="Knob" InvertedAppearance="false">
+     <WindowState Visible="True" X="830" Y="323" Width="92" Height="138"/>
+     <Appearance>
+      <BackgroundColor>4282664004</BackgroundColor>
+     </Appearance>
+     <Input ID="0" Universe="0" Channel="56"/>
+     <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
+     <Level LowLimit="0" HighLimit="255" Value="0"/>
+    </Slider>
+    <Button Caption="Punainen" ID="125">
+     <WindowState Visible="True" X="0" Y="784" Width="115" Height="92"/>
+     <Appearance>
+      <ForegroundColor>4294967295</ForegroundColor>
+      <BackgroundColor>4292878368</BackgroundColor>
+     </Appearance>
+     <Function ID="1"/>
+     <Action>Toggle</Action>
+     <Input ID="0" Universe="0" Channel="188"/>
+    </Button>
+    <Button Caption="Oranssi" ID="126">
+     <WindowState Visible="True" X="115" Y="784" Width="115" Height="92"/>
+     <Appearance>
+      <ForegroundColor>4294967295</ForegroundColor>
+      <BackgroundColor>4294937600</BackgroundColor>
+     </Appearance>
+     <Function ID="2"/>
+     <Action>Toggle</Action>
+     <Input ID="0" Universe="0" Channel="190"/>
+    </Button>
+    <Button Caption="Keltainen" ID="127">
+     <WindowState Visible="True" X="230" Y="784" Width="115" Height="92"/>
+     <Appearance>
+      <ForegroundColor>4278190080</ForegroundColor>
+      <BackgroundColor>4294955008</BackgroundColor>
+     </Appearance>
+     <Function ID="3"/>
+     <Action>Toggle</Action>
+     <Input ID="0" Universe="0" Channel="192"/>
+    </Button>
+    <Button Caption="Vihreä" ID="128">
+     <WindowState Visible="True" X="346" Y="784" Width="115" Height="92"/>
+     <Appearance>
+      <ForegroundColor>4294967295</ForegroundColor>
+      <BackgroundColor>4280336448</BackgroundColor>
+     </Appearance>
+     <Function ID="4"/>
+     <Action>Toggle</Action>
+     <Input ID="0" Universe="0" Channel="193"/>
+    </Button>
+    <Button Caption="Syaani" ID="129">
+     <WindowState Visible="True" X="461" Y="784" Width="115" Height="92"/>
+     <Appearance>
+      <ForegroundColor>4278190080</ForegroundColor>
+      <BackgroundColor>4278241496</BackgroundColor>
+     </Appearance>
+     <Function ID="5"/>
+     <Action>Toggle</Action>
+     <Input ID="0" Universe="0" Channel="195"/>
+    </Button>
+    <Button Caption="Sininen" ID="130">
+     <WindowState Visible="True" X="576" Y="784" Width="115" Height="92"/>
+     <Appearance>
+      <ForegroundColor>4294967295</ForegroundColor>
+      <BackgroundColor>4280303871</BackgroundColor>
+     </Appearance>
+     <Function ID="6"/>
+     <Action>Toggle</Action>
+     <Input ID="0" Universe="0" Channel="197"/>
+    </Button>
+    <Button Caption="Violetti" ID="131">
+     <WindowState Visible="True" X="692" Y="784" Width="115" Height="92"/>
+     <Appearance>
+      <ForegroundColor>4294967295</ForegroundColor>
+      <BackgroundColor>4287245282</BackgroundColor>
+     </Appearance>
+     <Function ID="7"/>
+     <Action>Toggle</Action>
+     <Input ID="0" Universe="0" Channel="199"/>
+    </Button>
+    <Button Caption="Valkoinen" ID="132">
+     <WindowState Visible="True" X="807" Y="784" Width="115" Height="92"/>
+     <Appearance>
+      <ForegroundColor>4278190080</ForegroundColor>
+      <BackgroundColor>4293980400</BackgroundColor>
+     </Appearance>
+     <Function ID="8"/>
+     <Action>Toggle</Action>
+     <Input ID="0" Universe="0" Channel="176"/>
+    </Button>
+    <Button Caption="BLACKOUT" ID="133">
+     <WindowState Visible="True" X="0" Y="876" Width="115" Height="92"/>
+     <Appearance>
+      <ForegroundColor>4294967295</ForegroundColor>
+      <BackgroundColor>4278190080</BackgroundColor>
+     </Appearance>
+     <Function ID="4294967295"/>
+     <Action>Blackout</Action>
+     <Input ID="0" Universe="0" Channel="200"/>
+    </Button>
+    <Button Caption="STOP ALL" ID="134">
+     <WindowState Visible="True" X="115" Y="876" Width="115" Height="92"/>
+     <Appearance>
+      <ForegroundColor>4294967295</ForegroundColor>
+      <BackgroundColor>4284874752</BackgroundColor>
+     </Appearance>
+     <Function ID="4294967295"/>
+     <Action>StopAll</Action>
+     <Input ID="0" Universe="0" Channel="202"/>
+    </Button>
+    <Button Caption="WiZ kierto" ID="135">
+     <WindowState Visible="True" X="230" Y="876" Width="115" Height="92"/>
+     <Appearance>
+      <ForegroundColor>4294967295</ForegroundColor>
+      <BackgroundColor>4281549943</BackgroundColor>
+     </Appearance>
+     <Function ID="31"/>
+     <Action>Toggle</Action>
+     <Input ID="0" Universe="0" Channel="204"/>
+    </Button>
+    <Button Caption="PAR kierto" ID="136">
+     <WindowState Visible="True" X="346" Y="876" Width="115" Height="92"/>
+     <Appearance>
+      <ForegroundColor>4294967295</ForegroundColor>
+      <BackgroundColor>4281549943</BackgroundColor>
+     </Appearance>
+     <Function ID="38"/>
+     <Action>Toggle</Action>
+     <Input ID="0" Universe="0" Channel="205"/>
+    </Button>
+    <Button Caption="Värikierto" ID="137">
+     <WindowState Visible="True" X="461" Y="876" Width="115" Height="92"/>
+     <Appearance>
+      <ForegroundColor>4294967295</ForegroundColor>
+      <BackgroundColor>4283773815</BackgroundColor>
+     </Appearance>
+     <Function ID="39"/>
+     <Action>Toggle</Action>
+     <Input ID="0" Universe="0" Channel="207"/>
+    </Button>
+    <Button Caption="Sininen hengitys" ID="138">
+     <WindowState Visible="True" X="576" Y="876" Width="115" Height="92"/>
+     <Appearance>
+      <ForegroundColor>4294967295</ForegroundColor>
+      <BackgroundColor>4280299648</BackgroundColor>
+     </Appearance>
+     <Function ID="40"/>
+     <Action>Toggle</Action>
+     <Input ID="0" Universe="0" Channel="209"/>
+    </Button>
+    <Button Caption="Valko-flash" ID="139">
+     <WindowState Visible="True" X="692" Y="876" Width="115" Height="92"/>
+     <Appearance>
+      <ForegroundColor>4278190080</ForegroundColor>
+      <BackgroundColor>4293980400</BackgroundColor>
+     </Appearance>
+     <Function ID="8"/>
+     <Action>Flash</Action>
+     <Input ID="0" Universe="0" Channel="211"/>
+    </Button>
+    <Button Caption="SAVU (pidä)" ID="140">
+     <WindowState Visible="True" X="807" Y="876" Width="115" Height="92"/>
+     <Appearance>
+      <ForegroundColor>4294967295</ForegroundColor>
+      <BackgroundColor>4286019447</BackgroundColor>
+     </Appearance>
+     <Function ID="9"/>
+     <Action>Flash</Action>
+     <Input ID="0" Universe="0" Channel="212"/>
+    </Button>
+    <Frame Caption="Faderit" ID="186">
+     <WindowState Visible="True" X="0" Y="461" Width="922" Height="323"/>
+     <AllowResize>True</AllowResize>
+     <ShowHeader>False</ShowHeader>
+     <ShowEnableButton>True</ShowEnableButton>
+     <Collapsed>False</Collapsed>
+     <Disabled>False</Disabled>
+     <Slider Caption="Kaikki R" ID="141" WidgetStyle="Slider" InvertedAppearance="false">
+      <WindowState Visible="True" X="7" Y="7" Width="115" Height="307"/>
+      <Appearance>
+       <BackgroundColor>4282664004</BackgroundColor>
+      </Appearance>
+      <Input ID="0" Universe="0" Channel="77"/>
+      <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
+      <Level LowLimit="0" HighLimit="255" Value="0">
+       <Channel Fixture="0">0</Channel>
+       <Channel Fixture="1">0</Channel>
+       <Channel Fixture="2">0</Channel>
+       <Channel Fixture="3">0</Channel>
+       <Channel Fixture="4">0</Channel>
+       <Channel Fixture="5">0</Channel>
+       <Channel Fixture="6">0</Channel>
+       <Channel Fixture="7">0</Channel>
+       <Channel Fixture="8">0</Channel>
+       <Channel Fixture="9">0</Channel>
+       <Channel Fixture="10">0</Channel>
+       <Channel Fixture="11">0</Channel>
+       <Channel Fixture="12">0</Channel>
+       <Channel Fixture="13">0</Channel>
+       <Channel Fixture="14">0</Channel>
+       <Channel Fixture="15">0</Channel>
+       <Channel Fixture="16">0</Channel>
+       <Channel Fixture="17">0</Channel>
+       <Channel Fixture="18">0</Channel>
+       <Channel Fixture="19">0</Channel>
+       <Channel Fixture="20">0</Channel>
+       <Channel Fixture="21">0</Channel>
+       <Channel Fixture="22">0</Channel>
+       <Channel Fixture="23">0</Channel>
+       <Channel Fixture="25">0</Channel>
+       <Channel Fixture="26">0</Channel>
+      </Level>
+     </Slider>
+     <Slider Caption="Kaikki G" ID="142" WidgetStyle="Slider" InvertedAppearance="false">
+      <WindowState Visible="True" X="122" Y="7" Width="115" Height="307"/>
+      <Appearance>
+       <BackgroundColor>4282664004</BackgroundColor>
+      </Appearance>
+      <Input ID="0" Universe="0" Channel="78"/>
+      <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
+      <Level LowLimit="0" HighLimit="255" Value="0">
+       <Channel Fixture="0">1</Channel>
+       <Channel Fixture="1">1</Channel>
+       <Channel Fixture="2">1</Channel>
+       <Channel Fixture="3">1</Channel>
+       <Channel Fixture="4">1</Channel>
+       <Channel Fixture="5">1</Channel>
+       <Channel Fixture="6">1</Channel>
+       <Channel Fixture="7">1</Channel>
+       <Channel Fixture="8">1</Channel>
+       <Channel Fixture="9">1</Channel>
+       <Channel Fixture="10">1</Channel>
+       <Channel Fixture="11">1</Channel>
+       <Channel Fixture="12">1</Channel>
+       <Channel Fixture="13">1</Channel>
+       <Channel Fixture="14">1</Channel>
+       <Channel Fixture="15">1</Channel>
+       <Channel Fixture="16">1</Channel>
+       <Channel Fixture="17">1</Channel>
+       <Channel Fixture="18">1</Channel>
+       <Channel Fixture="19">1</Channel>
+       <Channel Fixture="20">1</Channel>
+       <Channel Fixture="21">1</Channel>
+       <Channel Fixture="22">1</Channel>
+       <Channel Fixture="23">1</Channel>
+       <Channel Fixture="25">1</Channel>
+       <Channel Fixture="26">1</Channel>
+      </Level>
+     </Slider>
+     <Slider Caption="Kaikki B" ID="143" WidgetStyle="Slider" InvertedAppearance="false">
+      <WindowState Visible="True" X="237" Y="7" Width="115" Height="307"/>
+      <Appearance>
+       <BackgroundColor>4282664004</BackgroundColor>
+      </Appearance>
+      <Input ID="0" Universe="0" Channel="79"/>
+      <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
+      <Level LowLimit="0" HighLimit="255" Value="0">
+       <Channel Fixture="0">2</Channel>
+       <Channel Fixture="1">2</Channel>
+       <Channel Fixture="2">2</Channel>
+       <Channel Fixture="3">2</Channel>
+       <Channel Fixture="4">2</Channel>
+       <Channel Fixture="5">2</Channel>
+       <Channel Fixture="6">2</Channel>
+       <Channel Fixture="7">2</Channel>
+       <Channel Fixture="8">2</Channel>
+       <Channel Fixture="9">2</Channel>
+       <Channel Fixture="10">2</Channel>
+       <Channel Fixture="11">2</Channel>
+       <Channel Fixture="12">2</Channel>
+       <Channel Fixture="13">2</Channel>
+       <Channel Fixture="14">2</Channel>
+       <Channel Fixture="15">2</Channel>
+       <Channel Fixture="16">2</Channel>
+       <Channel Fixture="17">2</Channel>
+       <Channel Fixture="18">2</Channel>
+       <Channel Fixture="19">2</Channel>
+       <Channel Fixture="20">2</Channel>
+       <Channel Fixture="21">2</Channel>
+       <Channel Fixture="22">2</Channel>
+       <Channel Fixture="23">2</Channel>
+       <Channel Fixture="25">2</Channel>
+       <Channel Fixture="26">2</Channel>
+      </Level>
+     </Slider>
+     <Slider Caption="Kaikki W" ID="144" WidgetStyle="Slider" InvertedAppearance="false">
+      <WindowState Visible="True" X="352" Y="7" Width="115" Height="307"/>
+      <Appearance>
+       <BackgroundColor>4282664004</BackgroundColor>
+      </Appearance>
+      <Input ID="0" Universe="0" Channel="80"/>
+      <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
+      <Level LowLimit="0" HighLimit="255" Value="0">
+       <Channel Fixture="0">3</Channel>
+       <Channel Fixture="1">3</Channel>
+       <Channel Fixture="2">3</Channel>
+       <Channel Fixture="3">3</Channel>
+       <Channel Fixture="4">3</Channel>
+       <Channel Fixture="5">3</Channel>
+       <Channel Fixture="6">3</Channel>
+       <Channel Fixture="7">3</Channel>
+       <Channel Fixture="8">3</Channel>
+       <Channel Fixture="9">3</Channel>
+       <Channel Fixture="10">3</Channel>
+       <Channel Fixture="11">3</Channel>
+       <Channel Fixture="12">3</Channel>
+       <Channel Fixture="13">3</Channel>
+       <Channel Fixture="14">3</Channel>
+       <Channel Fixture="15">3</Channel>
+       <Channel Fixture="16">3</Channel>
+       <Channel Fixture="17">3</Channel>
+       <Channel Fixture="18">3</Channel>
+       <Channel Fixture="19">3</Channel>
+       <Channel Fixture="20">3</Channel>
+       <Channel Fixture="21">3</Channel>
+       <Channel Fixture="22">3</Channel>
+       <Channel Fixture="23">3</Channel>
+       <Channel Fixture="25">3</Channel>
+       <Channel Fixture="26">3</Channel>
+      </Level>
+     </Slider>
+     <Slider Caption="Kaikki A" ID="145" WidgetStyle="Slider" InvertedAppearance="false">
+      <WindowState Visible="True" X="467" Y="7" Width="115" Height="307"/>
+      <Appearance>
+       <BackgroundColor>4282664004</BackgroundColor>
+      </Appearance>
+      <Input ID="0" Universe="0" Channel="81"/>
+      <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
+      <Level LowLimit="0" HighLimit="255" Value="0">
+       <Channel Fixture="0">4</Channel>
+       <Channel Fixture="1">4</Channel>
+       <Channel Fixture="2">4</Channel>
+       <Channel Fixture="3">4</Channel>
+       <Channel Fixture="4">4</Channel>
+       <Channel Fixture="5">4</Channel>
+       <Channel Fixture="6">4</Channel>
+       <Channel Fixture="7">4</Channel>
+       <Channel Fixture="8">4</Channel>
+       <Channel Fixture="9">4</Channel>
+       <Channel Fixture="10">4</Channel>
+       <Channel Fixture="11">4</Channel>
+       <Channel Fixture="12">4</Channel>
+       <Channel Fixture="13">4</Channel>
+       <Channel Fixture="14">4</Channel>
+       <Channel Fixture="15">4</Channel>
+       <Channel Fixture="16">4</Channel>
+       <Channel Fixture="17">4</Channel>
+       <Channel Fixture="18">4</Channel>
+       <Channel Fixture="19">4</Channel>
+       <Channel Fixture="20">4</Channel>
+       <Channel Fixture="21">4</Channel>
+       <Channel Fixture="22">4</Channel>
+       <Channel Fixture="23">4</Channel>
+       <Channel Fixture="25">4</Channel>
+       <Channel Fixture="26">4</Channel>
+      </Level>
+     </Slider>
+     <Slider Caption="Kaikki UV" ID="146" WidgetStyle="Slider" InvertedAppearance="false">
+      <WindowState Visible="True" X="582" Y="7" Width="115" Height="307"/>
+      <Appearance>
+       <BackgroundColor>4282664004</BackgroundColor>
+      </Appearance>
+      <Input ID="0" Universe="0" Channel="82"/>
+      <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
+      <Level LowLimit="0" HighLimit="255" Value="0">
+       <Channel Fixture="0">5</Channel>
+       <Channel Fixture="1">5</Channel>
+       <Channel Fixture="2">5</Channel>
+       <Channel Fixture="3">5</Channel>
+       <Channel Fixture="4">5</Channel>
+       <Channel Fixture="5">5</Channel>
+       <Channel Fixture="6">5</Channel>
+       <Channel Fixture="7">5</Channel>
+       <Channel Fixture="8">5</Channel>
+       <Channel Fixture="9">5</Channel>
+       <Channel Fixture="10">5</Channel>
+       <Channel Fixture="11">5</Channel>
+       <Channel Fixture="12">5</Channel>
+       <Channel Fixture="13">5</Channel>
+       <Channel Fixture="14">5</Channel>
+       <Channel Fixture="15">5</Channel>
+       <Channel Fixture="16">5</Channel>
+       <Channel Fixture="17">5</Channel>
+       <Channel Fixture="18">5</Channel>
+       <Channel Fixture="19">5</Channel>
+       <Channel Fixture="20">5</Channel>
+       <Channel Fixture="21">5</Channel>
+       <Channel Fixture="22">5</Channel>
+       <Channel Fixture="23">5</Channel>
+       <Channel Fixture="25">5</Channel>
+       <Channel Fixture="26">5</Channel>
+      </Level>
+     </Slider>
+     <Slider Caption="Savu" ID="147" WidgetStyle="Slider" InvertedAppearance="false">
+      <WindowState Visible="True" X="697" Y="7" Width="115" Height="307"/>
+      <Appearance>
+       <BackgroundColor>4282664004</BackgroundColor>
+      </Appearance>
+      <Input ID="0" Universe="0" Channel="83"/>
+      <SliderMode ValueDisplayStyle="Percentage">Level</SliderMode>
+      <Level LowLimit="0" HighLimit="255" Value="0">
+       <Channel Fixture="24">0</Channel>
+      </Level>
+     </Slider>
+     <Slider Caption="Grand Master" ID="148" WidgetStyle="Slider" InvertedAppearance="false">
+      <WindowState Visible="True" X="812" Y="7" Width="115" Height="307"/>
+      <Appearance>
+       <BackgroundColor>4282664004</BackgroundColor>
+      </Appearance>
+      <Input ID="0" Universe="0" Channel="84"/>
+      <SliderMode ValueDisplayStyle="Percentage">GrandMaster</SliderMode>
+      <Level LowLimit="0" HighLimit="255" Value="255"/>
+     </Slider>
+    </Frame>
+   </Frame>
+  </Frame>
+ </VirtualConsole>
+</Workspace>

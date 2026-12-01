@@ -1,7 +1,8 @@
 # Master workspace
 
 Runtime appliance file: `/home/light/shows/master.qxw`  
-Repo production-safe copy: `qlc/projects/siirtyma-shield.qxw`  
+Current lab source: `qlc/projects/chaser-lab.qxw` (see [`docs/rig.md`](rig.md))  
+Older Shield-safe production copy: `qlc/projects/siirtyma-shield.qxw`  
 Empty merge template (unit tests): `qlc/projects/master.qxw`
 
 ## Cold boot

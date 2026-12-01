@@ -1,0 +1,56 @@
+# Shield XL rig (chaser-lab)
+
+Current lab show is `qlc/projects/chaser-lab.qxw`. OLED SHOWS copies that file onto `/home/light/shows/master.qxw` (`prepare_for_shield` + live U2 routing). Do not load the Mac source as the live engine.
+
+Fixture definitions in this repo: `qlc/fixtures/`. Source of truth is Dropbox `Valot/Fixtures`.
+
+## Patch
+
+| Fixture | QLC Universe | DMX | Mode |
+|---|---|---|---|
+| WiZ 01–20 | 1 → loopback WiZ-bridge (par6) | 1–120 (slot N = (N−1)·6+1) | `6ch RGBWAUV` |
+| PAR 1–4 (Oloaxolx) | 2 → AIR2DMX 192.168.50.107, Art-Net uni 1 | 1, 9, 17, 25 | `6ch` (fixture menu Chnd → 6CH) |
+| Savukone Eurolite N-150 MK2 | 2 | 33 | 1 channel |
+| Varytec 1 / 2 | 2 | 41 / 47 | `6 Channel` (fixture menu Chnd → Ch 6). Varytec 2’s display is broken; confirm the address with a test. |
+
+Universe 2 must advertise at least 52 channels. Reloading chaser-lab through SHOWS keeps the incoming `UniverseChannels` (and covers the fixture span if the attribute is missing). The old master’s smaller value must not win.
+
+## Network
+
+| Host | IPv4 | Role |
+|---|---|---|
+| Shield (`shieldxl-light.local`) | 192.168.50.102 | QLC + Light Console + wizbridge |
+| AIR2DMX | 192.168.50.107 | Wired PAR + fog + Varytec. MAC `3c:61:05:97:e1:93` |
+| Other Art-Net node | 192.168.50.105 | **Not** AIR2DMX (`e6:6a:3d:73:dc:dc`) |
+| Production Pi (`valot.local`) | 192.168.88.248 | LIGHT-CONTROL. Do not touch. |
+
+QLC UI Universe 1 / XML ID 0 is WiZ Art-Net to `127.0.0.1`. Universe 2 / XML ID 1 unicasts Art-Net universe 1 to AIR2DMX.
+
+## Launch Control XL
+
+Use **User template 1**, MIDI channel 1. Buttons have no LED feedback.
+
+`prepare_for_shield` rewrites Mac `Name="Launch Control XL" UID="-1303241440"` to the Shield ALSA/USB identity:
+
+```xml
+<Input Plugin="MIDI" Name="Launch Control XL Launch Contro" UID="1-1.4:0" Line="1" Profile="Novation Launch Control XL"/>
+```
+
+One-page shows must have Virtual Console page 0 selected (`VC_PAGE|0`). Fader 8 is Grand Master; keep it up. BLACKOUT and Simple Desk channel overrides both look like “MIDI does nothing”.
+
+| Control | Function |
+|---|---|
+| Knob row 1, knobs 1–6 | WiZ R G B W A UV (7–8 unused) |
+| Knob row 2, knobs 1–6 | PAR R G B W A UV |
+| Knob row 3, knobs 1–6 | Varytec R G B W A UV |
+| Faders 1–6 | All fixtures R G B W A UV |
+| Fader 7 | Fog |
+| Fader 8 | Grand Master |
+| Top buttons | Punainen, Oranssi, Keltainen, Vihreä, Syaani, Sininen, Violetti, Valkoinen |
+| Bottom buttons | BLACKOUT, STOP ALL, WiZ kierto, PAR+Varytec kierto, Värikierto, Sininen hengitys, Valko-flash, SAVU (flash) |
+
+Taught QLC input channels (Universe 0, User template 1): knobs CC 13–20 / 29–36 / 49–56, faders CC 77–84, top notes 188/190/192/193/195/197/199/176, bottom 200/202/204/205/207/209/211/212.
+
+## WiZ bridge: par6 vs legacy
+
+chaser-lab patches WiZ as `6ch RGBWAUV` (`R, G, B, W, Amber, UV`). The Shield drop-in must be `WIZBRIDGE_CHANNEL_MODE=par6`. Switching back to the older `Dim, R, G, B, White Mode, CTC` layout is documented in [`docs/wiz.md`](wiz.md). Do not enable wizbridge at boot. Do not change this on the production Pi.

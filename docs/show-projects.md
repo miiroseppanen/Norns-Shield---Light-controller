@@ -129,7 +129,9 @@ QLC 5.2.2 `main.cpp` loads the workspace **before** starting WebAccess. `-9` is 
 
 **SHOWS:** OLED lists named `.qxw` files in `/home/light/shows`. Confirm copies the file onto `master.qxw` (prepare_for_shield + live U2) and bounces `qlcplus.service`. Still no `/loadProject` and no `-9`.
 
-**Current appliance:** Shield-safe copy of production `siirtyma-startup.qxw` as `/home/light/shows/master.qxw`. QLC starts `-w -o` that file. See [`docs/production-parity.md`](production-parity.md) and [`docs/boot-sequence.md`](boot-sequence.md).
+**Current appliance:** live show is **chaser-lab**. Source: `qlc/projects/chaser-lab.qxw` (Dropbox `Valot/Showt/chaser-lab/chaser-lab.qxw`). Fixture profiles: `qlc/fixtures/` (Dropbox `Valot/Fixtures`). Rig, patch, and LCXL mapping: [`docs/rig.md`](rig.md). QLC starts `-w -o /home/light/shows/master.qxw`. See [`docs/production-parity.md`](production-parity.md) and [`docs/boot-sequence.md`](boot-sequence.md).
+
+Older production copy `qlc/projects/siirtyma-shield.qxw` is still the Shield-safe import of `siirtyma-startup.qxw`. Do not edit `siirtyma-*.qxw` or `Pirkkala.qxw` from this task.
 
 ```
 SOURCE .qxw
