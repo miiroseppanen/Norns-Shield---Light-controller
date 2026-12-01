@@ -75,6 +75,23 @@ DEBUG_DMX=True
 PRODUCTION_PI_IP="192.168.88.248"
 LIGHT_CONTROL_NET=struct.unpack("!I",socket.inet_aton("192.168.88.0"))[0]
 LIGHT_CONTROL_MASK=struct.unpack("!I",socket.inet_aton("255.255.255.0"))[0]
+# DMX channel layout per WiZ slot (6 channels either way, so slot addressing is unchanged).
+#   legacy: Dimmer, R, G, B, White Mode, CTC   (WiZ RGB.qxf mode "6 Channel")
+#   par6:   R, G, B, W, Amber, UV               (WiZ RGB.qxf mode "6ch RGBWAUV"), same order as
+#           the Oloaxolx / Varytec PARs in 6CH mode so all fixtures are driven the same way.
+CHANNEL_MODE_LEGACY="legacy"
+CHANNEL_MODE_PAR6="par6"
+def parse_channel_mode(text):
+    v=(text or "").strip().lower()
+    if v in ("par6","rgbwauv","par"):
+        return CHANNEL_MODE_PAR6
+    return CHANNEL_MODE_LEGACY
+WIZ_CHANNEL_MODE=parse_channel_mode(os.environ.get("WIZBRIDGE_CHANNEL_MODE",""))
+# WiZ has no amber or UV emitter: they are rendered with RGB. White on its own uses the
+# lamp's white LEDs at PAR6_WHITE_TEMP_K; white mixed with any colour desaturates the RGB.
+PAR6_AMBER_RGB=(255,140,0)
+PAR6_UV_RGB=(90,0,255)
+PAR6_WHITE_TEMP_K=5000
 BRIDGE_STOPPED="STOPPED"
 BRIDGE_READY="READY"
 BRIDGE_FAILED="FAILED"
@@ -917,6 +934,29 @@ def artnet_listener():
         if DEBUG_DMX and (seen==1 or seen%50==0):
             print(f"[DEBUG ARTNET] n={seen} len={length} ch1-6={ch}",flush=True)
 
+def par6_to_legacy(ch):
+    """R,G,B,W,A,UV -> legacy (master,r,g,b,white,temp) tuple used by build_on_params."""
+    r,g,b,w,a,uv=(int(v) for v in tuple(ch)[:6])
+    rr=r+a*PAR6_AMBER_RGB[0]/255.0+uv*PAR6_UV_RGB[0]/255.0
+    gg=g+a*PAR6_AMBER_RGB[1]/255.0+uv*PAR6_UV_RGB[1]/255.0
+    bb=b+a*PAR6_AMBER_RGB[2]/255.0+uv*PAR6_UV_RGB[2]/255.0
+    color_peak=min(255.0,max(rr,gg,bb))
+    if w>0 and color_peak<=0:
+        temp_dmx=round((PAR6_WHITE_TEMP_K-MIN_TEMP_K)*255.0/(MAX_TEMP_K-MIN_TEMP_K))
+        return (w,0,0,0,255,max(0,min(255,temp_dmx)))
+    level=round(max(color_peak,w))
+    if level<=0:
+        return (0,0,0,0,0,0)
+    rr,gg,bb=rr+w,gg+w,bb+w
+    top=max(rr,gg,bb)
+    return (level,round(rr*255/top),round(gg*255/top),round(bb*255/top),0,0)
+
+def decode_wiz_channels(ch):
+    """Return the legacy 6-tuple for one slot regardless of WIZ_CHANNEL_MODE."""
+    if WIZ_CHANNEL_MODE==CHANNEL_MODE_PAR6:
+        return par6_to_legacy(ch)
+    return tuple(ch)
+
 def build_on_params(master,r,g,b,white,temp):
     if white>0:
         effective=round(master*white/255.0)
@@ -979,6 +1019,7 @@ def current_dmx_pilot_params(mac):
         state=tuple(latest_dmx[base:base+CHANNELS_PER_FIXTURE])
     if len(state)<6:
         return None
+    state=decode_wiz_channels(state)
     sat,hue=_live_sat_hue_wiz()
     if _LIVE_COLOR:
         try:
@@ -1116,6 +1157,7 @@ class FixtureWorker:
                 if DEBUG_DMX and state!=prev_seen:
                     print(f"[DEBUG TARGET] WiZ{self.slot} old={prev_seen} new={state}",flush=True)
                     prev_seen=state
+                state=decode_wiz_channels(state)
                 with devices_lock:
                     info=devices.get(self.mac)
                 if not info:
@@ -1226,6 +1268,7 @@ def reset_runtime_for_tests():
 
 def main():
     print("Art-Net -> WiZ bridge 6CH v5 KEEPALIVE",flush=True)
+    print(f"WiZ channel mode: {WIZ_CHANNEL_MODE}",flush=True)
     load_configured_devices()
     if WIZ_INTERFACE:
         deadline=time.monotonic()+60
