@@ -24,8 +24,18 @@ class LaunchpadBinding:
 
 
 @dataclass(frozen=True)
+class LaunchControlXlBinding:
+    name: str
+    uid: str
+    profile: str
+    usb_id: str = "1235:0061"
+    line_fallback: str = "1"
+
+
+@dataclass(frozen=True)
 class ShieldMachineProfile:
     launchpad: LaunchpadBinding
+    launch_control_xl: LaunchControlXlBinding | None = None
 
 
 def default_machine_profile_path() -> Path:
@@ -36,10 +46,25 @@ def load_machine_profile(path: Path | None = None) -> ShieldMachineProfile:
     path = default_machine_profile_path() if path is None else path
     if not path.is_file():
         raise MachineProfileError(f"missing Shield machine profile: {path}")
-    launchpad = _parse_launchpad_block(path.read_text(encoding="utf-8"))
+    text = path.read_text(encoding="utf-8")
+    launchpad = _parse_yaml_block(text, "launchpad")
     if not launchpad.get("name") or not launchpad.get("uid"):
         raise MachineProfileError("machine profile launchpad.name and launchpad.uid are required")
     profile = launchpad.get("profile") or "Novation Launchpad Mini"
+    lcxl = _parse_yaml_block(text, "launch_control_xl")
+    lcxl_binding = None
+    if lcxl:
+        if not lcxl.get("name") or not lcxl.get("uid"):
+            raise MachineProfileError(
+                "machine profile launch_control_xl.name and launch_control_xl.uid are required"
+            )
+        lcxl_binding = LaunchControlXlBinding(
+            name=lcxl["name"],
+            uid=lcxl["uid"],
+            profile=lcxl.get("profile") or "Novation Launch Control XL",
+            usb_id=lcxl.get("usb_id") or "1235:0061",
+            line_fallback=lcxl.get("line_fallback") or "1",
+        )
     return ShieldMachineProfile(
         launchpad=LaunchpadBinding(
             name=launchpad["name"],
@@ -47,19 +72,21 @@ def load_machine_profile(path: Path | None = None) -> ShieldMachineProfile:
             profile=profile,
             usb_id=launchpad.get("usb_id") or "1235:0036",
             line_fallback=launchpad.get("line_fallback") or "1",
-        )
+        ),
+        launch_control_xl=lcxl_binding,
     )
 
 
-def _parse_launchpad_block(text: str) -> dict[str, str]:
-    """Minimal YAML subset: launchpad: then indented key: value pairs."""
+def _parse_yaml_block(text: str, heading: str) -> dict[str, str]:
+    """Minimal YAML subset: <heading>: then indented key: value pairs."""
     in_block = False
     out: dict[str, str] = {}
+    prefix = f"{heading}:"
     for raw in text.splitlines():
         line = raw.split("#", 1)[0].rstrip()
         if not line.strip():
             continue
-        if line.startswith("launchpad:"):
+        if line.startswith(prefix):
             in_block = True
             continue
         if in_block and line and not line[0].isspace():

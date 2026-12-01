@@ -48,6 +48,24 @@ def test_switch_copies_named_file_preserves_u2_and_bounces_qlc(tmp_path: Path):
     assert qlc.observed == RUNNING
 
 
+def test_switch_arms_vc_page_after_qlc_start(tmp_path: Path):
+    shows = tmp_path / "shows"
+    shows.mkdir()
+    shutil.copy(SHOW_A, shows / "halloween.qxw")
+    shutil.copy(SHOW_A, shows / "master.qxw")
+    cat = WorkspaceCatalog(shows)
+    qlc = MockQlcService(desired_on=True, observed=RUNNING)
+    armed: list[Path] = []
+    switch_workspace(
+        cat,
+        "halloween.qxw",
+        qlc_service=qlc,
+        arm_vc_page=armed.append,
+    )
+    assert armed == [shows / "master.qxw"]
+    assert qlc.commands == ["stop", "start"]
+
+
 def test_switch_already_open_does_not_bounce(tmp_path: Path):
     shows = tmp_path / "shows"
     shows.mkdir()

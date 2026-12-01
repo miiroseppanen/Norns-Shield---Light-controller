@@ -1,9 +1,11 @@
 """QLC+ workspace (.qxw) validation and Shield-safe patching.
 
 Never writes the operator's source file. Art-Net destinations are forced to
-loopback (127.0.0.1, Line 0). Launchpad-intended MIDI Input/Feedback is rewritten
-from the Shield machine profile (name + UID). A workspace that still contains a
-forbidden address after patching is rejected so it cannot replace a working show.
+loopback (127.0.0.1, Line 0). Launchpad and Launch Control XL MIDI Input/Feedback
+are rewritten from the Shield machine profile (name + UID). QLC 5.2.2 only
+forwards MIDI to the selected Virtual Console page; one-page shows must select
+page 0. A workspace that still contains a forbidden address after patching is
+rejected so it cannot replace a working show.
 """
 
 from __future__ import annotations
@@ -15,11 +17,16 @@ from pathlib import Path
 
 from light_console.artnet.destinations import FORBIDDEN_HOSTS
 from light_console.machine import (
+    LaunchControlXlBinding,
     LaunchpadBinding,
     MachineProfileError,
     ShieldMachineProfile,
     load_machine_profile,
 )
+
+MidiSurface = LaunchpadBinding | LaunchControlXlBinding
+
+MASTER_QXW = Path("/home/light/shows/master.qxw")
 
 # Shield STA on LIGHT-CONTROL. Art-Net Line 1 bound this address in 0.6B.
 SHIELD_LAN_HOST = "192.168.88.246"
@@ -107,6 +114,32 @@ def safe_show_name(path: Path) -> str:
     return f"{safe}.qxw"
 
 
+def _local(tag: str) -> str:
+    return tag.rsplit("}", 1)[-1]
+
+
+def virtual_console_page_count(text: str) -> int:
+    """Top-level Virtual Console pages (direct Frame children). Read-only."""
+    root = _parse_workspace(drop_elementtree_prefixes(text))
+    vc = next((child for child in root if _local(child.tag) == "VirtualConsole"), None)
+    if vc is None:
+        return 0
+    return sum(1 for child in list(vc) if _local(child.tag) == "Frame")
+
+
+def virtual_console_page_index(text: str) -> int:
+    """Page QLC 5.2.2 must have selected so MIDI reaches VC widgets.
+
+    QLC starts with four empty pages. Loading a one-page workspace deletes the
+    extras and leaves selectedPage negative, so MIDI is dropped until a valid
+    page is selected. Production shows keep Launchpad on page 1.
+    """
+    n = virtual_console_page_count(text)
+    if n <= 1:
+        return 0
+    return 1
+
+
 def _parse_workspace(text: str) -> ET.Element:
     stripped = _DOCTYPE.sub("", text, count=1)
     try:
@@ -176,10 +209,33 @@ def _is_unset(value: str) -> bool:
     return value.strip().lower() in _UNSET
 
 
-def _is_launchpad_input(attrs: dict[str, str], lp: LaunchpadBinding) -> bool:
-    if attrs.get("profile") == lp.profile:
+def _midi_surfaces(machine: ShieldMachineProfile) -> tuple[MidiSurface, ...]:
+    surfaces: list[MidiSurface] = [machine.launchpad]
+    if machine.launch_control_xl is not None:
+        surfaces.append(machine.launch_control_xl)
+    return tuple(surfaces)
+
+
+def _is_surface_input(attrs: dict[str, str], surface: MidiSurface) -> bool:
+    if attrs.get("profile") == surface.profile:
         return True
-    if attrs.get("name") == lp.name:
+    if attrs.get("name") == surface.name:
+        return True
+    return False
+
+
+def _is_launchpad_input(attrs: dict[str, str], lp: LaunchpadBinding) -> bool:
+    return _is_surface_input(attrs, lp)
+
+
+def _is_surface_feedback(
+    attrs: dict[str, str], surface: MidiSurface, has_input: bool
+) -> bool:
+    if attrs.get("profile") == surface.profile:
+        return True
+    if attrs.get("name") == surface.name:
+        return True
+    if has_input and _is_unset(attrs.get("name", "")):
         return True
     return False
 
@@ -187,13 +243,7 @@ def _is_launchpad_input(attrs: dict[str, str], lp: LaunchpadBinding) -> bool:
 def _is_launchpad_feedback(
     attrs: dict[str, str], lp: LaunchpadBinding, has_launchpad_input: bool
 ) -> bool:
-    if attrs.get("profile") == lp.profile:
-        return True
-    if attrs.get("name") == lp.name:
-        return True
-    if has_launchpad_input and _is_unset(attrs.get("name", "")):
-        return True
-    return False
+    return _is_surface_feedback(attrs, lp, has_launchpad_input)
 
 
 def format_midi_report(changes: tuple[MidiBindingChange, ...]) -> str:
@@ -224,16 +274,17 @@ def prepare_for_shield_report(
         machine = profile if profile is not None else load_machine_profile()
     except MachineProfileError as exc:
         raise QxwError(str(exc)) from exc
-    lp = machine.launchpad
+    surfaces = _midi_surfaces(machine)
     patched = _sanitize_caption_hosts(text)
     patched = _ARTNET_OUTPUT_BLOCK.sub(lambda m: _patch_artnet_block(m.group(0)), patched)
-    has_lp_input = False
+    has_input: dict[str, bool] = {surface.profile: False for surface in surfaces}
     for match in _MIDI_IO_TAG.finditer(patched):
-        if match.group(1).lower() == "input" and _is_launchpad_input(
-            _tag_attrs(match.group(2)), lp
-        ):
-            has_lp_input = True
-            break
+        if match.group(1).lower() != "input":
+            continue
+        parsed = _tag_attrs(match.group(2))
+        for surface in surfaces:
+            if _is_surface_input(parsed, surface):
+                has_input[surface.profile] = True
     changes: list[MidiBindingChange] = []
 
     def replace(match: re.Match[str]) -> str:
@@ -242,28 +293,36 @@ def prepare_for_shield_report(
             attrs = attrs.rstrip()[:-1]
             slash = "/"
         parsed = _tag_attrs(attrs)
+        surface = None
         if kind.lower() == "input":
-            if not _is_launchpad_input(parsed, lp):
-                return match.group(0)
-        elif not _is_launchpad_feedback(parsed, lp, has_lp_input):
+            for candidate in surfaces:
+                if _is_surface_input(parsed, candidate):
+                    surface = candidate
+                    break
+        else:
+            for candidate in surfaces:
+                if _is_surface_feedback(parsed, candidate, has_input.get(candidate.profile, False)):
+                    surface = candidate
+                    break
+        if surface is None:
             return match.group(0)
         old_name = parsed.get("name") or "None"
         old_uid = parsed.get("uid") or "None"
         old_line = parsed.get("line") or "0"
-        attrs = _set_attr(attrs, "Name", lp.name)
-        attrs = _set_attr(attrs, "UID", lp.uid)
-        attrs = _set_attr(attrs, "Line", lp.line_fallback)
+        attrs = _set_attr(attrs, "Name", surface.name)
+        attrs = _set_attr(attrs, "UID", surface.uid)
+        attrs = _set_attr(attrs, "Line", surface.line_fallback)
         if kind.lower() == "input":
-            attrs = _set_attr(attrs, "Profile", parsed.get("profile") or lp.profile)
+            attrs = _set_attr(attrs, "Profile", parsed.get("profile") or surface.profile)
         changes.append(
             MidiBindingChange(
                 kind=kind.upper(),
                 old_name=old_name,
                 old_uid=old_uid,
                 old_line=old_line,
-                new_name=lp.name,
-                new_uid=lp.uid,
-                new_line=lp.line_fallback,
+                new_name=surface.name,
+                new_uid=surface.uid,
+                new_line=surface.line_fallback,
             )
         )
         return f"<{kind}{attrs}{slash}>"

@@ -12,6 +12,7 @@ import time
 from pathlib import Path
 
 from light_console.qlc.ws_client import SocketTransport, _parse_ws_url
+from light_console.qxw import MASTER_QXW, virtual_console_page_index
 
 LOG = logging.getLogger("qlc-startup")
 URL = "ws://127.0.0.1:9999/qlcplusWS"
@@ -53,6 +54,24 @@ def _recv_prefixed(transport: SocketTransport, prefix: str, timeout: float) -> s
     raise StartupError(f"no reply: {prefix}")
 
 
+def midi_vc_page_index(master_path: Path | None = None) -> int:
+    path = MASTER_QXW if master_path is None else master_path
+    try:
+        return virtual_console_page_index(path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, ValueError):
+        return VC_PAGE_INDEX
+
+
+def arm_midi_vc_page(master_path: Path | None = None) -> None:
+    """Select the VC page that should receive MIDI. Safe no-op if QLC is down."""
+    page = midi_vc_page_index(master_path)
+    transport = connect()
+    try:
+        _select_vc_page(transport, page)
+    finally:
+        transport.close()
+
+
 def _select_vc_page(transport: SocketTransport, page: int) -> None:
     expected = f"VC_PAGE|{page}"
     try:
@@ -83,7 +102,7 @@ def _function_status(transport: SocketTransport, fid: str) -> str:
 
 def run_once(transport: SocketTransport, settle=time.sleep) -> str:
     functions = _function_list(transport)
-    _select_vc_page(transport, VC_PAGE_INDEX)
+    _select_vc_page(transport, midi_vc_page_index())
     matches = [(fid, name) for fid, name in functions if name == TARGET]
     if len(matches) != 1:
         raise StartupError(f"Expected exactly one '{TARGET}', found {len(matches)}")

@@ -4,3 +4,11 @@ launchpad:
   profile: "Novation Launchpad Mini"
   usb_id: "1235:0036"
   line_fallback: "1"
+
+# ALSA port name is truncated at 32 chars. UID is USB path + seq port (QLC 5.2.2).
+launch_control_xl:
+  name: "Launch Control XL Launch Contro"
+  uid: "1-1.4:0"
+  profile: "Novation Launch Control XL"
+  usb_id: "1235:0061"
+  line_fallback: "1"

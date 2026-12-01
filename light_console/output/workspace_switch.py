@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Callable
 import logging
+from pathlib import Path
 
 from light_console.output.apply import wait_qlc
 from light_console.output.mutate import (
@@ -41,6 +42,7 @@ def switch_workspace(
     progress: Progress | None = None,
     wait_stopped: float = 20.0,
     wait_running: float = 25.0,
+    arm_vc_page: Callable[[Path], None] | None = None,
 ) -> str:
     """Copy a named show onto master.qxw, preserving live U2. Restarts QLC.
 
@@ -110,6 +112,12 @@ def switch_workspace(
         qlc_service.set_desired(True)
         wait_qlc(qlc_service, RUNNING, wait_running)
         raise WorkspaceSwitchError("QLC did not start", restored=bool(original))
+
+    if arm_vc_page is not None:
+        try:
+            arm_vc_page(catalog.master_path)
+        except Exception:
+            LOG.warning("VC page select after workspace switch failed", exc_info=True)
 
     note("")
     return entry.filename

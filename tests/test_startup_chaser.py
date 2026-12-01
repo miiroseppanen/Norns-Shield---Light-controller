@@ -1,4 +1,4 @@
-from light_console.startup_chaser import run_once
+from light_console.startup_chaser import midi_vc_page_index, run_once
 
 
 class FakeTransport:
@@ -13,6 +13,35 @@ class FakeTransport:
         if not self.replies:
             return None
         return self.replies.pop(0)
+
+
+def test_startup_selects_page_zero_for_one_page_master(tmp_path, monkeypatch):
+    master = tmp_path / "master.qxw"
+    master.write_text(
+        """\
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE Workspace>
+<Workspace xmlns="http://www.qlcplus.org/Workspace">
+ <VirtualConsole>
+  <Frame Caption="LaunchControlXL" ID="1"/>
+ </VirtualConsole>
+</Workspace>
+""",
+        encoding="utf-8",
+    )
+    assert midi_vc_page_index(master) == 0
+    monkeypatch.setattr("light_console.startup_chaser.MASTER_QXW", master)
+    fake = FakeTransport(
+        [
+            "QLC+API|getFunctionsList|0|startup",
+            "VC_PAGE|0",
+            "QLC+API|getFunctionType|Chaser",
+            "QLC+API|getFunctionStatus|Running",
+        ]
+    )
+    assert run_once(fake, settle=lambda _: None) == "RUNNING"
+    assert "VC_PAGE|0" in fake.sent
+    assert "VC_PAGE|1" not in fake.sent
 
 
 def test_startup_skips_start_when_already_running(tmp_path, monkeypatch):

@@ -3,6 +3,7 @@ from pathlib import Path
 import pytest
 
 from light_console.machine import (
+    LaunchControlXlBinding,
     LaunchpadBinding,
     MachineProfileError,
     ShieldMachineProfile,
@@ -13,6 +14,7 @@ from light_console.qxw import (
     format_midi_report,
     prepare_file,
     prepare_for_shield_report,
+    virtual_console_page_index,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -72,6 +74,12 @@ def test_machine_profile_loads_repo_defaults():
     assert machine.launchpad.name == "Launchpad Mini MIDI 1"
     assert machine.launchpad.uid == "1-1.2:0"
     assert machine.launchpad.profile == "Novation Launchpad Mini"
+    assert machine.launch_control_xl is not None
+    assert machine.launch_control_xl.name == "Launch Control XL Launch Contro"
+    assert machine.launch_control_xl.uid == "1-1.4:0"
+    assert machine.launch_control_xl.profile == "Novation Launch Control XL"
+    assert "28" not in machine.launch_control_xl.name
+    assert "28" not in machine.launch_control_xl.uid
 
 
 def test_missing_machine_profile_fails_safely(tmp_path):
@@ -103,6 +111,66 @@ def test_none_none_line0_rewrites_input_and_feedback():
     assert "new: Launchpad Mini MIDI 1 / 1-1.2:0" in report
     assert "MIDI FEEDBACK:" in report
     assert "28" not in patched
+
+
+LCXL_SRC = """\
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE Workspace>
+<Workspace xmlns="http://www.qlcplus.org/Workspace">
+ <Engine>
+  <InputOutputMap>
+   <Universe Name="Universe 1" ID="0">
+    <Input Plugin="MIDI" Name="Launch Control XL" UID="-1303241440" Line="0" Profile="Novation Launch Control XL"/>
+    <Output Plugin="ArtNet" Name="192.168.88.254" UID="" Line="1">
+     <PluginParameters UniverseChannels="42" outputIP="192.168.88.248"/>
+    </Output>
+   </Universe>
+  </InputOutputMap>
+ </Engine>
+</Workspace>
+"""
+
+
+def _profile_with_lcxl(**kwargs) -> ShieldMachineProfile:
+    lcxl = dict(
+        name="Launch Control XL Launch Contro",
+        uid="1-1.4:0",
+        profile="Novation Launch Control XL",
+        usb_id="1235:0061",
+        line_fallback="1",
+    )
+    lcxl.update(kwargs)
+    return ShieldMachineProfile(
+        launchpad=LaunchpadBinding(
+            name="Launchpad Mini MIDI 1",
+            uid="1-1.2:0",
+            profile="Novation Launchpad Mini",
+        ),
+        launch_control_xl=LaunchControlXlBinding(**lcxl),
+    )
+
+
+def test_prepare_rewrites_launch_control_xl_mac_binding():
+    patched, changes = prepare_for_shield_report(LCXL_SRC, profile=_profile_with_lcxl())
+    assert 'Name="Launch Control XL Launch Contro"' in patched
+    assert 'UID="1-1.4:0"' in patched
+    assert 'UID="-1303241440"' not in patched
+    assert 'Profile="Novation Launch Control XL"' in patched
+    assert 'Line="1"' in patched
+    assert "Launchpad Mini MIDI 1" not in patched
+    assert changes[0].old_name == "Launch Control XL"
+    assert changes[0].old_uid == "-1303241440"
+    assert changes[0].new_uid == "1-1.4:0"
+    assert "28" not in patched
+
+
+def test_launch_control_xl_does_not_rewrite_launchpad():
+    patched, changes = prepare_for_shield_report(LAUNCHPAD_SRC, profile=_profile_with_lcxl())
+    kinds = {c.kind: c for c in changes}
+    assert kinds["INPUT"].new_name == "Launchpad Mini MIDI 1"
+    assert kinds["INPUT"].new_uid == "1-1.2:0"
+    assert "Launch Control XL Launch Contro" not in patched
+    assert 'UID="1-1.4:0"' not in patched
 
 
 def test_unrelated_midi_not_patched():
@@ -153,6 +221,36 @@ def test_dry_run_report_on_show_a_copy(tmp_path):
     assert 'outputIP="127.0.0.1"' in patched
     assert "192.168.88.201" not in patched
     assert "192.168.88.248" not in patched
+
+
+def test_one_page_workspace_selects_vc_page_zero():
+    src = """\
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE Workspace>
+<Workspace xmlns="http://www.qlcplus.org/Workspace">
+ <VirtualConsole>
+  <Frame Caption="LaunchControlXL" ID="1">
+   <Frame Caption="inner" ID="10"/>
+  </Frame>
+ </VirtualConsole>
+</Workspace>
+"""
+    assert virtual_console_page_index(src) == 0
+
+
+def test_multi_page_workspace_keeps_production_launchpad_page():
+    src = """\
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE Workspace>
+<Workspace xmlns="http://www.qlcplus.org/Workspace">
+ <VirtualConsole>
+  <Frame Caption="Basic controls" ID="1"/>
+  <Frame Caption="Launcpad mini MK2" ID="2"/>
+  <Frame Caption="Loupedeck" ID="3"/>
+ </VirtualConsole>
+</Workspace>
+"""
+    assert virtual_console_page_index(src) == 1
 
 
 def test_wait_for_launchpad_times_out_and_still_ok():

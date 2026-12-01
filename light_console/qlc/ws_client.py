@@ -285,6 +285,15 @@ class QlcWebSocketClient(QLCClient):
             self._send("QLC+API|isProjectLoaded")
             self._send("QLC+API|getFunctionsNumber")
             self._send("QLC+API|getFunctionsList")
+            try:
+                from light_console.qxw import MASTER_QXW, virtual_console_page_index
+
+                page = virtual_console_page_index(
+                    MASTER_QXW.read_text(encoding="utf-8")
+                )
+                self._send(f"VC_PAGE|{page}")
+            except (OSError, UnicodeError, ValueError):
+                pass
             LOG.info("QLC websocket connected")
         except OSError as exc:
             LOG.debug("QLC connect failed: %s", exc)

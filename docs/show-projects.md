@@ -64,6 +64,16 @@ UID + Name are the identity QLC matches. `Line` is fallback only and may not sta
 
 Only bindings intended for this Launchpad are rewritten (`Profile="Novation Launchpad Mini"`, or Feedback `Name="None"` next to that Input). Other MIDI devices are left alone.
 
+Launch Control XL is the same rewrite, from `launch_control_xl` in `config/machine-profile.yaml`. Mac workspaces store `Name="Launch Control XL" UID="-1303241440"`. On this Shield the ALSA port name is truncated to 32 characters and the QLC 5.2.2 UID is the USB path plus sequencer port:
+
+```xml
+<Input Plugin="MIDI" Name="Launch Control XL Launch Contro" UID="1-1.4:0" Line="1" Profile="Novation Launch Control XL"/>
+```
+
+Do not treat ALSA client `28` as identity. The system profile `Novation-LaunchControlXL.qxi` provides `Novation Launch Control XL`.
+
+QLC 5.2.2 forwards MIDI only to the selected Virtual Console page. Loading a one-page show (chaser-lab) leaves `selectedPage` negative unless something sends `VC_PAGE|0`. `startup_chaser` and the QLC websocket client do that from the workspace page count: one page → 0, production Launchpad page → 1. Use LCXL **User template 1** (MIDI channel 1). Fader 8 is Grand Master; keep it up or the rig goes dark.
+
 `qlcplus.service` runs `python3 -m light_console.midi_wait` for up to 12s before `qlcplus-qml -w`. If the pad is still missing it starts QLC anyway. Late plug-in still needs `sudo systemctl restart qlcplus` (password required). There is no USB-triggered automatic restart.
 
 ## Loaded production example (do not copy)
