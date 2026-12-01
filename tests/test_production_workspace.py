@@ -5,6 +5,7 @@ from light_console.output.mutate import (
     RoutePatchError,
     patch_managed_artnet,
     preserve_managed_universe,
+    set_artnet_universe_channels,
     universe_block,
     universe_channels,
 )
@@ -119,13 +120,49 @@ def test_preserve_managed_universe_keeps_wiz_and_current_u2():
     current = _u2(original, AIR2DMX_FALLBACK_IP)
     merged = preserve_managed_universe(prepared, current)
     assert universe_block(merged, 0) == universe_block(prepared, 0)
-    assert universe_block(merged, 1) == universe_block(current, 1)
     routes = parse_output_routes(merged)
     assert routes[0].output_ip == "127.0.0.1"
     assert routes[1].qlc_universe == MANAGED_QLC_UNIVERSE
     assert routes[1].output_ip == AIR2DMX_FALLBACK_IP
+    assert universe_channels(merged, 1) == universe_channels(prepared, 1)
     assert "192.168.88.248" not in merged
     assert original.count("startup") >= 1
+
+
+def test_preserve_managed_universe_keeps_incoming_universe_channels():
+    original = SHIELD.read_text(encoding="utf-8")
+    prepared = set_artnet_universe_channels(prepare_for_shield(original), 1, 52)
+    current = set_artnet_universe_channels(_u2(original, AIR2DMX_FALLBACK_IP), 1, 33)
+    merged = preserve_managed_universe(prepared, current)
+    assert universe_channels(merged, 1) == 52
+    assert parse_output_routes(merged)[1].output_ip == AIR2DMX_FALLBACK_IP
+    assert universe_block(merged, 0) == universe_block(prepared, 0)
+
+
+_VARYTEC_HIGH = """
+  <Fixture>
+   <Manufacturer>Varytec</Manufacturer>
+   <Model>Battery Event PAR</Model>
+   <Mode>6ch</Mode>
+   <ID>99</ID>
+   <Name>Varytec high</Name>
+   <Universe>1</Universe>
+   <Address>46</Address>
+   <Channels>6</Channels>
+  </Fixture>
+"""
+
+
+def test_preserve_managed_universe_covers_fixture_span_when_channels_missing():
+    original = SHIELD.read_text(encoding="utf-8")
+    prepared = prepare_for_shield(original).replace(
+        'UniverseChannels="33" ', "", 1
+    )
+    prepared = prepared.replace("</InputOutputMap>", "</InputOutputMap>" + _VARYTEC_HIGH, 1)
+    current = set_artnet_universe_channels(_u2(original, AIR2DMX_FALLBACK_IP), 1, 33)
+    merged = preserve_managed_universe(prepared, current)
+    assert universe_channels(merged, 1) >= 52
+    assert parse_output_routes(merged)[1].output_ip == AIR2DMX_FALLBACK_IP
 
 
 def test_preserve_managed_universe_refuses_production_pi():

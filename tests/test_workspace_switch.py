@@ -1,7 +1,11 @@
 from pathlib import Path
 import shutil
 
-from light_console.output.mutate import patch_managed_artnet, universe_block
+from light_console.output.mutate import (
+    patch_managed_artnet,
+    set_artnet_universe_channels,
+    universe_channels,
+)
 from light_console.output.routing import parse_output_routes
 from light_console.output.targets import AIR2DMX_FALLBACK_IP, TargetId, apply_plan_for
 from light_console.output.workspace_switch import WorkspaceSwitchError, switch_workspace
@@ -36,7 +40,6 @@ def test_switch_copies_named_file_preserves_u2_and_bounces_qlc(tmp_path: Path):
     assert opened == "halloween.qxw"
     assert named.read_bytes() == before
     installed = (shows / "master.qxw").read_text(encoding="utf-8")
-    assert universe_block(installed, 1) == universe_block(current, 1)
     routes = parse_output_routes(installed)
     assert routes[0].output_ip == "127.0.0.1"
     assert routes[1].output_ip == AIR2DMX_FALLBACK_IP
@@ -46,6 +49,22 @@ def test_switch_copies_named_file_preserves_u2_and_bounces_qlc(tmp_path: Path):
     assert qlc.commands == ["stop", "start"]
     assert qlc.desired_on is True
     assert qlc.observed == RUNNING
+
+
+def test_switch_keeps_incoming_universe_channels(tmp_path: Path):
+    shows = tmp_path / "shows"
+    shows.mkdir()
+    original = SHIELD.read_text(encoding="utf-8")
+    current = set_artnet_universe_channels(_u2(original), 1, 33)
+    (shows / "master.qxw").write_text(current, encoding="utf-8")
+    named = shows / "chaser-lab.qxw"
+    named.write_text(set_artnet_universe_channels(original, 1, 52), encoding="utf-8")
+    cat = WorkspaceCatalog(shows)
+    qlc = MockQlcService(desired_on=True, observed=RUNNING)
+    switch_workspace(cat, "chaser-lab.qxw", qlc_service=qlc)
+    installed = (shows / "master.qxw").read_text(encoding="utf-8")
+    assert universe_channels(installed, 1) >= 52
+    assert parse_output_routes(installed)[1].output_ip == AIR2DMX_FALLBACK_IP
 
 
 def test_switch_arms_vc_page_after_qlc_start(tmp_path: Path):

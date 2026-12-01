@@ -328,11 +328,27 @@ def cover_universe_fixtures(xml: str, xml_universe_id: int = 0, cap: int = 512) 
     return set_artnet_universe_channels(xml, xml_universe_id, cap)
 
 
+def _fixture_span(xml: str, xml_universe_id: int) -> int:
+    need = 0
+    for fx in parse_fixtures(xml):
+        if fx.universe_id == xml_universe_id:
+            need = max(need, fx.address + fx.channels)
+    return need
+
+
+def managed_universe_channel_count(xml: str) -> int:
+    """U2 capacity: incoming UniverseChannels, else the patched fixture span."""
+    wanted = universe_channels(xml, MANAGED_XML_UNIVERSE_ID)
+    return max(wanted or 0, _fixture_span(xml, MANAGED_XML_UNIVERSE_ID))
+
+
 def preserve_managed_universe(prepared: str, current: str) -> str:
-    """Copy current Shield U2 Art-Net onto a prepare_for_shield workspace.
+    """Copy current Shield U2 Art-Net routing onto a prepare_for_shield workspace.
 
     WiZ / QLC U1 (XML ID 0) stays as prepared (loopback). Current U2
-    (XML ID 1) is transplanted verbatim. Never writes the operator source.
+    (XML ID 1) keeps live outputIP/line/UID. UniverseChannels comes from
+    the incoming show (or its fixture span), never from the old master.
+    Never writes the operator source.
     """
     if PROD_PI in prepared or PROD_PI in current:
         raise RoutePatchError("production Pi address present")
@@ -353,10 +369,28 @@ def preserve_managed_universe(prepared: str, current: str) -> str:
     if dest and is_forbidden_apply_host(dest):
         raise RoutePatchError(f"refusing forbidden U2 destination {dest}")
     out = prepared if cur_block == prep_block else prepared.replace(prep_block, cur_block, 1)
+    capacity = managed_universe_channel_count(prepared)
+    if capacity:
+        out = set_artnet_universe_channels(out, MANAGED_XML_UNIVERSE_ID, min(capacity, 512))
     if universe_block(out, 0) != wiz_prep:
         raise RoutePatchError("WiZ loopback routing changed")
-    if universe_block(out, MANAGED_XML_UNIVERSE_ID) != cur_block:
+    kept = [
+        route
+        for route in parse_output_routes(out)
+        if route.qlc_universe == MANAGED_QLC_UNIVERSE and route.plugin == "ARTNET"
+    ]
+    if len(kept) != 1:
         raise RoutePatchError("U2 routing was not preserved")
+    live = managed[0]
+    if (kept[0].output_ip, kept[0].line, kept[0].line_uid, kept[0].name) != (
+        live.output_ip,
+        live.line,
+        live.line_uid,
+        live.name,
+    ):
+        raise RoutePatchError("U2 routing was not preserved")
+    if capacity and universe_channels(out, MANAGED_XML_UNIVERSE_ID) != min(capacity, 512):
+        raise RoutePatchError("incoming UniverseChannels was not kept")
     if PROD_PI in out:
         raise RoutePatchError("production Pi address present after preserve")
     wiz = [route for route in parse_output_routes(prepared) if route.qlc_universe == 1]
