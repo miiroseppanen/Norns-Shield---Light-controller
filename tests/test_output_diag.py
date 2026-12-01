@@ -256,7 +256,7 @@ def test_merge_runtime_bcast_keeps_file_loopback_and_air2dmx_separate():
     titles = [item.title for item in node.items]
     assert titles[0] == "SAFE"
     air = next(item for item in node.items if item.title == "AIR2DMX")
-    assert air.ipv4 == "192.168.88.242"
+    assert air.ipv4 == "192.168.50.107"
     assert air.is_qlc_target is False
 
 

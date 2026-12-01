@@ -85,7 +85,10 @@ def test_detect_safe_air2dmx_pknight_custom_unknown():
     safe = detect_target(_routes())
     assert safe.target_id is TargetId.SAFE
     assert safe.output_ip == SAFE_OUTPUT_IP
-    air = detect_target(_routes(_patch_u2_ip(SHIELD.read_text(encoding="utf-8"), AIR2DMX_FALLBACK_IP)))
+    air = detect_target(
+        _routes(_patch_u2_ip(SHIELD.read_text(encoding="utf-8"), AIR2DMX_FALLBACK_IP)),
+        arp=AIR_ARP,
+    )
     assert air.target_id is TargetId.AIR2DMX
     pkn = detect_target(_routes(_patch_u2_ip(SHIELD.read_text(encoding="utf-8"), PKNIGHT_FALLBACK_IP)))
     assert pkn.target_id is TargetId.PKNIGHT
@@ -216,7 +219,7 @@ def test_qlc_stop_start_sequence_and_no_concurrent(tmp_path):
     assert "QLC STOPPING" in stages
     assert "QLC STARTING" in stages
     routes = parse_output_routes(dest.read_text(encoding="utf-8"))
-    assert detect_target(routes).target_id is TargetId.AIR2DMX
+    assert detect_target(routes, arp=AIR_ARP).target_id is TargetId.AIR2DMX
 
     c = make_controller(shows_dir=dest.parent)
     c._route_arp = AIR_ARP
@@ -239,6 +242,21 @@ def test_air2dmx_unavailable_does_not_apply_stale(tmp_path):
     assert dest.read_bytes() == original
     assert c.state.route_op == FAILED
     assert detect_target(_routes(dest.read_text(encoding="utf-8"))).target_id is TargetId.SAFE
+
+
+WRONG_AIR_MAC = "e6:6a:3d:73:dc:dc"
+
+
+def test_air2dmx_fallback_ip_with_wrong_mac_is_not_used():
+    xml = _patch_u2_ip(SHIELD.read_text(encoding="utf-8"), AIR2DMX_FALLBACK_IP)
+    wrong = {AIR2DMX_FALLBACK_IP: WRONG_AIR_MAC}
+    detected = detect_target(_routes(xml), arp=wrong)
+    assert detected.target_id is TargetId.CUSTOM
+    try:
+        resolve_apply_ipv4(TargetId.AIR2DMX, nodes=KNOWN_ARTNET_NODES, arp=wrong, ping=lambda ip: True)
+        raise AssertionError("expected unavailable")
+    except TargetUnavailable as exc:
+        assert "MAC" in str(exc)
 
 
 def test_resolve_air2dmx_requires_mac():
@@ -279,7 +297,7 @@ def test_node_nav_and_detail_do_not_mutate_explicit_set_target_does(tmp_path):
     _join(c)
     after = dest.read_text(encoding="utf-8")
     assert dest.read_bytes() != before
-    detected = detect_target(parse_output_routes(after))
+    detected = detect_target(parse_output_routes(after), arp=AIR_ARP)
     assert detected.target_id is TargetId.AIR2DMX
     assert universe_block(before.decode("utf-8"), 0) == universe_block(after, 0)
     c.apply_route_target("SAFE")
@@ -362,7 +380,7 @@ def test_app_restart_derives_target_from_qxw(tmp_path):
     plan = apply_plan_for(TargetId.AIR2DMX, AIR2DMX_FALLBACK_IP, lan_uid="192.168.88.246")
     dest.write_text(patch_managed_artnet(dest.read_text(encoding="utf-8"), plan), encoding="utf-8")
     c = make_controller(shows_dir=dest.parent)
-    detected = detect_target(c.state.output_routes)
+    detected = detect_target(c.state.output_routes, arp=AIR_ARP)
     assert detected.target_id is TargetId.AIR2DMX
     pages = build_output_pages_from_controller(c)
     dmx = next(
@@ -376,7 +394,7 @@ def test_app_restart_derives_target_from_qxw(tmp_path):
 def test_read_arp_and_wait_qlc():
     table = read_arp_table(
         "IP address       HW type     Flags       HW address            Mask     Device\n"
-        "192.168.88.242   0x1         0x2         3c:61:05:97:e1:93     *        wlan0\n"
+        "192.168.50.107   0x1         0x2         3c:61:05:97:e1:93     *        wlan0\n"
         "192.168.88.1     0x1         0x0         00:00:00:00:00:00     *        wlan0\n"
     )
     assert table[AIR2DMX_FALLBACK_IP] == AIR2DMX_MAC

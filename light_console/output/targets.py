@@ -28,7 +28,8 @@ PROD_PI = "192.168.88.248"
 
 AIR2DMX_NAME = "AIR2DMX"
 AIR2DMX_MAC = "3c:61:05:97:e1:93"
-AIR2DMX_FALLBACK_IP = "192.168.88.242"
+# Last-known IPv4. Identity is MAC (and ArtPoll name). 192.168.50.105 is another node.
+AIR2DMX_FALLBACK_IP = "192.168.50.107"
 PKNIGHT_NAME = "PKNight"
 PKNIGHT_FALLBACK_IP = "192.168.88.201"
 
@@ -97,8 +98,6 @@ def label_for_output_ip(ip: str) -> str:
         return ""
     if is_loopback_ip(text):
         return "LOOPBACK"
-    if text == AIR2DMX_FALLBACK_IP:
-        return TargetId.AIR2DMX.value
     if text == PKNIGHT_FALLBACK_IP:
         return TargetId.PKNIGHT.value
     return TargetId.CUSTOM.value
@@ -142,8 +141,19 @@ def _identify_ip(
     arp: dict[str, str] | None,
 ) -> TargetId:
     mac = (arp or {}).get(ip, "").lower()
-    if mac and mac == AIR2DMX_MAC:
+    if mac == AIR2DMX_MAC:
         return TargetId.AIR2DMX
+    if mac:
+        # A different NIC owns this IPv4. Do not trust fallback IP or node name.
+        for node in nodes:
+            if node.ipv4 != ip:
+                continue
+            key = node.name.upper().replace(" ", "")
+            if key == TargetId.PKNIGHT.value:
+                return TargetId.PKNIGHT
+        if ip == PKNIGHT_FALLBACK_IP:
+            return TargetId.PKNIGHT
+        return TargetId.CUSTOM
     for node in nodes:
         if node.ipv4 != ip:
             continue
@@ -152,8 +162,6 @@ def _identify_ip(
             return TargetId.AIR2DMX
         if key == TargetId.PKNIGHT.value:
             return TargetId.PKNIGHT
-    if ip == AIR2DMX_FALLBACK_IP:
-        return TargetId.AIR2DMX
     if ip == PKNIGHT_FALLBACK_IP:
         return TargetId.PKNIGHT
     return TargetId.CUSTOM
@@ -261,8 +269,8 @@ def _resolve_air2dmx(
         if not ping(ip):
             continue
         # Ping alone is not identity. Require ARP MAC after reachability.
-        raise TargetUnavailable("AIR2DMX MAC not confirmed")
-    raise TargetUnavailable("AIR2DMX unavailable")
+        raise TargetUnavailable("AIR2DMX MAC mismatch")
+    raise TargetUnavailable("AIR2DMX MAC mismatch")
 
 
 def _resolve_pknight(*, nodes: tuple[ArtNetNode, ...], ping) -> str:

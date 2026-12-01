@@ -13,12 +13,12 @@ class ArtNetNode:
     wire_universe: int | None = None
 
 
-# Identified 2026-09-11 on LIGHT-CONTROL. Not a QLC outputIP unless the
-# workspace/runtime actually has outputIP equal to this address.
+# Identified 2026-11-01 on Archer LAN (MAC 3c:61:05:97:e1:93). Not a QLC
+# outputIP unless the workspace/runtime actually has outputIP equal to this address.
 KNOWN_ARTNET_NODES: tuple[ArtNetNode, ...] = (
     ArtNetNode(
         name="AIR2DMX",
-        ipv4="192.168.88.242",
+        ipv4="192.168.50.107",
         mac="3c:61:05:97:e1:93",
         wire_universe=1,
     ),

@@ -74,6 +74,8 @@ Do not treat ALSA client `28` as identity. The system profile `Novation-LaunchCo
 
 QLC 5.2.2 forwards MIDI only to the selected Virtual Console page. Loading a one-page show (chaser-lab) leaves `selectedPage` negative unless something sends `VC_PAGE|0`. `startup_chaser` and the QLC websocket client do that from the workspace page count: one page → 0, production Launchpad page → 1. Use LCXL **User template 1** (MIDI channel 1). Fader 8 is Grand Master; keep it up or the rig goes dark.
 
+AIR2DMX is identified by MAC `3c:61:05:97:e1:93` (ArtPoll name as a secondary hint). Fallback IPv4 is `192.168.50.107`. `192.168.50.105` is a different Art-Net node (`e6:6a:3d:73:dc:dc`) and must not be treated as AIR2DMX. If the MAC at a candidate IP does not match, the route is not applied.
+
 `qlcplus.service` runs `python3 -m light_console.midi_wait` for up to 12s before `qlcplus-qml -w`. If the pad is still missing it starts QLC anyway. Late plug-in still needs `sudo systemctl restart qlcplus` (password required). There is no USB-triggered automatic restart.
 
 ## Loaded production example (do not copy)
