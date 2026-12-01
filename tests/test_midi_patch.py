@@ -150,6 +150,43 @@ def _profile_with_lcxl(**kwargs) -> ShieldMachineProfile:
     )
 
 
+LCXL_FEEDBACK_SRC = """\
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE Workspace>
+<Workspace xmlns="http://www.qlcplus.org/Workspace">
+ <Engine>
+  <InputOutputMap>
+   <Universe Name="Universe 1" ID="0">
+    <Input Plugin="MIDI" Name="Launch Control XL" UID="-1303241440" Line="0" Profile="Novation Launch Control XL"/>
+    <Feedback Plugin="MIDI" Name="Launch Control XL" UID="" Line="0" Profile="Novation Launch Control XL"/>
+    <Output Plugin="ArtNet" Name="192.168.88.254" UID="" Line="1">
+     <PluginParameters UniverseChannels="42" outputIP="192.168.88.248"/>
+    </Output>
+   </Universe>
+  </InputOutputMap>
+ </Engine>
+</Workspace>
+"""
+
+
+def test_prepare_rewrites_launch_control_xl_feedback():
+    patched, changes = prepare_for_shield_report(LCXL_FEEDBACK_SRC, profile=_profile_with_lcxl())
+    kinds = {c.kind: c for c in changes}
+    assert "FEEDBACK" in kinds
+    assert kinds["FEEDBACK"].old_name == "Launch Control XL"
+    assert kinds["FEEDBACK"].old_uid == "None"
+    assert kinds["FEEDBACK"].old_line == "0"
+    assert kinds["FEEDBACK"].new_name == "Launch Control XL Launch Contro"
+    assert kinds["FEEDBACK"].new_uid == "1-1.4:0"
+    assert kinds["FEEDBACK"].new_line == "1"
+    assert (
+        '<Feedback Plugin="MIDI" Name="Launch Control XL Launch Contro" '
+        'UID="1-1.4:0" Line="1" Profile="Novation Launch Control XL"/>'
+    ) in patched
+    assert kinds["INPUT"].new_uid == "1-1.4:0"
+    assert kinds["INPUT"].new_line == "1"
+
+
 def test_prepare_rewrites_launch_control_xl_mac_binding():
     patched, changes = prepare_for_shield_report(LCXL_SRC, profile=_profile_with_lcxl())
     assert 'Name="Launch Control XL Launch Contro"' in patched
