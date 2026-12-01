@@ -9,8 +9,9 @@ The bridge drives the physical Launch Control XL (Mk1) LEDs:
   * Knobs (CC 13-20, 29-36, 49-56): the feedback value (0..127, QLC sends
     value>>1) is mapped to a colour that shows the knob position:
     0 = off, then dim red -> red -> amber -> yellow -> green at the top.
-    Knob LEDs are set with the LCXL "Set LED" SysEx for the active user
-    template, because a CC echo does not light a knob LED.
+    Knob LEDs are Note On on the CC number (velocity = colour). SysEx Set LED
+    is kept as a helper; ALSA sequencer output did not reach this unit's LEDs,
+    so the bridge writes ALSA raw MIDI (the same path as amidi).
   * Everything else (faders, other CCs) is ignored.
 
 The last state of every LED is cached and replayed whenever the controller
@@ -22,8 +23,11 @@ directly. This process only writes to the controller.
 
 from __future__ import annotations
 
+import ctypes
+import ctypes.util
 import os
 import signal
+import subprocess
 import threading
 import time
 
@@ -67,6 +71,45 @@ def physical_lcxl_index(names: list[str]) -> int | None:
     return next((i for i, n in enumerate(names) if is_physical_lcxl(n)), None)
 
 
+def parse_amidi_list(text: str) -> list[tuple[str, str]]:
+    """Parse `amidi -l` into (hw_port, name) rows."""
+    rows: list[tuple[str, str]] = []
+    for raw in text.splitlines():
+        line = raw.strip()
+        if not line or line.lower().startswith("dir"):
+            continue
+        parts = line.split(None, 2)
+        if len(parts) < 2:
+            continue
+        hw = parts[1]
+        name = parts[2] if len(parts) > 2 else ""
+        rows.append((hw, name))
+    return rows
+
+
+def is_physical_rawmidi(hw: str, name: str) -> bool:
+    if hw.endswith(",1"):
+        return False
+    return is_physical_lcxl(name)
+
+
+def list_rawmidi_ports() -> list[tuple[str, str]]:
+    try:
+        text = subprocess.check_output(["amidi", "-l"], text=True, timeout=2)
+    except (OSError, subprocess.SubprocessError) as exc:
+        print(f"[LCXL] amidi -l failed: {exc!r}", flush=True)
+        return []
+    return parse_amidi_list(text)
+
+
+def physical_rawmidi_port(ports: list[tuple[str, str]] | None = None) -> str | None:
+    override = os.environ.get("LCXL_RAWMIDI", "").strip()
+    if override:
+        return override
+    rows = list_rawmidi_ports() if ports is None else ports
+    return next((hw for hw, name in rows if is_physical_rawmidi(hw, name)), None)
+
+
 def knob_colour(value: int) -> int:
     """Feedback value 0..127 -> LCXL colour code. 0 is dark, the top is green."""
     v = max(0, min(127, int(value)))
@@ -103,8 +146,66 @@ def translate(msg: list[int], *, template: int = TEMPLATE) -> tuple[tuple, list[
         velocity = data2 if status == 0x90 else 0
         return ("note", chan, data1), [0x90 | chan, data1, velocity]
     if status == 0xB0 and data1 in KNOB_LED_INDEX:
-        return ("knob", data1), set_led_sysex(template, KNOB_LED_INDEX[data1], knob_colour(data2))
+        # User template 1 lights knob LEDs with Note On on the CC number.
+        return ("knob", data1), [0x90 | chan, data1, knob_colour(data2)]
     return None
+
+
+_SND_RAWMIDI_SYNC = 0x0004
+_alsa = None
+
+
+def _libasound():
+    global _alsa
+    if _alsa is None:
+        path = ctypes.util.find_library("asound")
+        if not path:
+            raise OSError("libasound not found")
+        _alsa = ctypes.CDLL(path)
+        _alsa.snd_rawmidi_open.argtypes = [
+            ctypes.c_void_p,
+            ctypes.POINTER(ctypes.c_void_p),
+            ctypes.c_char_p,
+            ctypes.c_int,
+        ]
+        _alsa.snd_rawmidi_open.restype = ctypes.c_int
+        _alsa.snd_rawmidi_write.argtypes = [ctypes.c_void_p, ctypes.c_void_p, ctypes.c_size_t]
+        _alsa.snd_rawmidi_write.restype = ctypes.c_long
+        _alsa.snd_rawmidi_drain.argtypes = [ctypes.c_void_p]
+        _alsa.snd_rawmidi_drain.restype = ctypes.c_int
+        _alsa.snd_rawmidi_close.argtypes = [ctypes.c_void_p]
+        _alsa.snd_rawmidi_close.restype = ctypes.c_int
+    return _alsa
+
+
+class RawMidiOut:
+    """ALSA raw MIDI output, the path amidi uses. Sequencer output did not light this LCXL."""
+
+    def __init__(self, hw_port: str) -> None:
+        self.hw_port = hw_port
+        self._handle = ctypes.c_void_p()
+        err = _libasound().snd_rawmidi_open(
+            None, ctypes.byref(self._handle), hw_port.encode("ascii"), _SND_RAWMIDI_SYNC
+        )
+        if err < 0 or not self._handle:
+            raise OSError(err, f"snd_rawmidi_open {hw_port}")
+
+    def send_message(self, message: list[int]) -> None:
+        payload = bytes(message)
+        buf = ctypes.create_string_buffer(payload, len(payload))
+        wrote = _libasound().snd_rawmidi_write(self._handle, buf, len(payload))
+        if wrote < 0:
+            raise OSError(wrote, "snd_rawmidi_write")
+        _libasound().snd_rawmidi_drain(self._handle)
+
+    def close_port(self) -> None:
+        handle = self._handle
+        self._handle = ctypes.c_void_p()
+        if handle:
+            _libasound().snd_rawmidi_close(handle)
+
+    def delete(self) -> None:
+        self.close_port()
 
 
 class Bridge:
@@ -149,8 +250,7 @@ class Bridge:
             changed = self.cache.get(key) != out
             self.cache[key] = out
             if changed:
-                code = out[-2] if out and out[0] == 0xF0 else (out[2] if len(out) > 2 else None)
-                print(f"[LCXL] {key} -> {code}", flush=True)
+                print(f"[LCXL] {key} -> {out[-1] if out else None}", flush=True)
             self.send(out)
 
     def replay(self) -> None:
@@ -194,39 +294,27 @@ def main() -> int:
     feedback_in.set_callback(bridge.on_feedback)
     print(f"[LCXL] feedback input: {VIRTUAL_PORT} (template {TEMPLATE}, channel {MIDI_CHANNEL})", flush=True)
 
-    # One scanner client for the process. Constructing MidiOut every poll
-    # leaks ALSA sequencer clients until open() fails with ENOMEM.
-    scanner = rtmidi.MidiOut()
     while running:
-        try:
-            names = list(scanner.get_ports())
-        except Exception as exc:
-            print(f"[LCXL] port scan failed: {exc!r}", flush=True)
-            time.sleep(POLL_INTERVAL)
-            continue
-        found = physical_lcxl_index(names)
-        if bridge.out_name and (found is None or names[found] != bridge.out_name):
+        found = physical_rawmidi_port()
+        if bridge.out_name and found != bridge.out_name:
             with bridge.lock:
                 gone = bridge.close_out()
             print(f"[LCXL] disconnected: {gone}", flush=True)
         if found is not None and bridge.out_name is None:
-            port = rtmidi.MidiOut()
             try:
-                port.open_port(found, "LCXL LED Bridge Output")
+                port = RawMidiOut(found)
             except Exception as exc:
-                print(f"[LCXL] open failed: {names[found]}: {exc!r}", flush=True)
-                _close_midi(port)
+                print(f"[LCXL] open failed: {found}: {exc!r}", flush=True)
             else:
                 with bridge.lock:
-                    bridge.out, bridge.out_name = port, names[found]
-                print(f"[LCXL] connected: {names[found]}", flush=True)
+                    bridge.out, bridge.out_name = port, found
+                print(f"[LCXL] connected: {found}", flush=True)
                 bridge.replay()
         time.sleep(POLL_INTERVAL)
 
     with bridge.lock:
         bridge.send(reset_leds(MIDI_CHANNEL))
         bridge.close_out()
-    _close_midi(scanner)
     _close_midi(feedback_in)
     print("[LCXL] stopped", flush=True)
     return 0

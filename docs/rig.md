@@ -37,12 +37,13 @@ Use **User template 1**, MIDI channel 1.
 <Feedback Plugin="MIDI" Name="LCXL LEDs" UID="" Line="3" Profile="Novation Launch Control XL"/>
 ```
 
-`lcxl-led-bridge.service` starts at boot (Before=`qlcplus.service`). It needs Debian `python3-rtmidi` (`apt-get install python3-rtmidi`; `/usr/bin/python3`). QLC notes (buttons) are forwarded as colour velocities. Knob CCs 13–20 / 29–36 / 49–56 become Set LED SysEx on User template 1. Faders are ignored. Cached LED state is replayed when the controller is replugged.
+`lcxl-led-bridge.service` starts at boot (Before=`qlcplus.service`). It needs Debian `python3-rtmidi` (`apt-get install python3-rtmidi`; `/usr/bin/python3`) for the virtual `LCXL LEDs` input. LED output is ALSA raw MIDI (`amidi` / `hw:3,0,0`); sequencer output did not reach this unit’s LEDs. QLC notes (buttons) are forwarded as colour velocities. Knob CCs 13–20 / 29–36 / 49–56 become Note On on that CC number (velocity = colour). Faders are ignored. Cached LED state is replayed when the controller is replugged.
 
 | Env | Default | Meaning |
 |---|---|---|
 | `LCXL_LED_PORT` | `LCXL LEDs` | Virtual input QLC sends feedback to |
 | `LCXL_DEVICE_MATCH` | `Launch Control XL` | Hardware output port (HUI excluded) |
+| `LCXL_RAWMIDI` | (from `amidi -l`) | Override e.g. `hw:3,0,0` |
 | `LCXL_TEMPLATE` | `0` | User template 1 |
 | `LCXL_MIDI_CHANNEL` | `1` | Template MIDI channel (reset CC) |
 
