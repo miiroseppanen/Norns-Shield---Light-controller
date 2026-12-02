@@ -1,8 +1,9 @@
 """Wait a bounded time for the Shield Launchpad before QLC starts.
 
-Also waits for the LCXL LED virtual port so QLC IOMAP can bind Feedback
-at process start. Do not spawn the LED bridge from this ExecStartPre:
-systemd kills every process forked here before qlcplus-qml runs.
+Also waits for the LCXL virtual ports (LCXL LEDs, LCXL QLC) so QLC IOMAP
+can bind Feedback and Input at process start. Do not spawn the LED
+bridge from this ExecStartPre: systemd kills every process forked here
+before qlcplus-qml runs.
 
 Exits 0 whether the pad appears or not. Does not start, stop, or restart
 QLC. Does not use ALSA sequencer numbers.
@@ -26,6 +27,8 @@ DEFAULT_TIMEOUT_S = 12.0
 LED_WAIT_S = 5.0
 POLL_S = 0.4
 LED_PORT_NAME = "LCXL LEDs"
+QLC_PORT_NAME = "LCXL QLC"
+LCXL_VIRTUAL_PORTS = (LED_PORT_NAME, QLC_PORT_NAME)
 START_SCRIPT = Path(__file__).resolve().parents[1] / "packaging/start-lcxl-led-bridge.sh"
 
 
@@ -82,7 +85,8 @@ def wait_for_launchpad(
 
 
 def lcxl_leds_visible() -> bool:
-    return LED_PORT_NAME in _cmd_text(["aconnect", "-l"])
+    text = _cmd_text(["aconnect", "-l"])
+    return all(name in text for name in LCXL_VIRTUAL_PORTS)
 
 
 def start_lcxl_led_bridge(
@@ -121,17 +125,17 @@ def wait_for_lcxl_leds(
     probe = visible or lcxl_leds_visible
     deadline = now() + max(0.0, timeout_s)
     if probe():
-        LOG.warning("LCXL LED port present (%s)", LED_PORT_NAME)
+        LOG.warning("LCXL virtual ports present (%s)", ", ".join(LCXL_VIRTUAL_PORTS))
         return True
     while now() < deadline:
         sleep(min(POLL_S, max(0.0, deadline - now())))
         if probe():
-            LOG.warning("LCXL LED port present (%s)", LED_PORT_NAME)
+            LOG.warning("LCXL virtual ports present (%s)", ", ".join(LCXL_VIRTUAL_PORTS))
             return True
     LOG.warning(
-        "LCXL LED port not seen in %.0fs (%s); starting QLC anyway",
+        "LCXL virtual ports not seen in %.0fs (%s); starting QLC anyway",
         timeout_s,
-        LED_PORT_NAME,
+        ", ".join(LCXL_VIRTUAL_PORTS),
     )
     return False
 

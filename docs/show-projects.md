@@ -64,19 +64,20 @@ UID + Name are the identity QLC matches. `Line` is fallback only and may not sta
 
 Only bindings intended for this Launchpad are rewritten (`Profile="Novation Launchpad Mini"`, or Feedback `Name="None"` next to that Input). Other MIDI devices are left alone.
 
-Launch Control XL is the same rewrite, from `launch_control_xl` in `config/machine-profile.yaml`. Mac workspaces store `Name="Launch Control XL" UID="-1303241440"`. On this Shield the ALSA port name is truncated to 32 characters and the QLC 5.2.2 UID is the USB path plus sequencer port:
+Launch Control XL is the same rewrite, from `launch_control_xl` in `config/machine-profile.yaml`. Mac workspaces store `Name="Launch Control XL" UID="-1303241440"`. On this Shield, Input binds to the LED-bridge virtual output and Feedback to the virtual input, so QLC does not open the physical LCXL:
 
 ```xml
-<Input Plugin="MIDI" Name="Launch Control XL Launch Contro" UID="1-1.4:0" Line="1" Profile="Novation Launch Control XL"/>
+<Input Plugin="MIDI" Name="LCXL QLC" UID="" Line="1" Profile="Novation Launch Control XL"/>
+<Feedback Plugin="MIDI" Name="LCXL LEDs" UID="" Line="3" Profile="Novation Launch Control XL"/>
 ```
 
-Do not treat ALSA client `28` as identity. The system profile `Novation-LaunchControlXL.qxi` provides `Novation Launch Control XL`.
+Do not treat ALSA client numbers as identity. The system profile `Novation-LaunchControlXL.qxi` provides `Novation Launch Control XL`.
 
 QLC 5.2.2 forwards MIDI only to the selected Virtual Console page. Loading a one-page show (chaser-lab) leaves `selectedPage` negative unless something sends `VC_PAGE|0`. `startup_chaser` and the QLC websocket client do that from the workspace page count: one page → 0, production Launchpad page → 1. Use LCXL **User template 1** (MIDI channel 1). Fader 8 is Grand Master; keep it up or the rig goes dark.
 
 AIR2DMX is identified by MAC `3c:61:05:97:e1:93` (ArtPoll name as a secondary hint). Fallback IPv4 is `192.168.50.107`. `192.168.50.105` is a different Art-Net node (`e6:6a:3d:73:dc:dc`) and must not be treated as AIR2DMX. If the MAC at a candidate IP does not match, the route is not applied.
 
-`qlcplus.service` runs `python3 -m light_console.midi_wait` for up to 12s before `qlcplus-qml -w`. If the pad is still missing it starts QLC anyway. Late plug-in still needs `sudo systemctl restart qlcplus` (password required). There is no USB-triggered automatic restart.
+`qlcplus.service` runs `python3 -m light_console.midi_wait` for up to 12s before `qlcplus-qml -w`. If the Launchpad is still missing it starts QLC anyway. Late Launchpad plug-in still needs `sudo systemctl restart qlcplus` (password required). LCXL hotplug is handled by `lcxl-led-bridge` virtual ports and does not restart QLC.
 
 ## Loaded production example (do not copy)
 

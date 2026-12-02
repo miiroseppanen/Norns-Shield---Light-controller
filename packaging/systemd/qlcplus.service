@@ -4,6 +4,7 @@ Documentation=file:///home/light/light-console/docs/qlc-integration.md
 After=network-online.target sound.target local-fs.target lcxl-led-bridge.service
 Wants=network-online.target
 Wants=qlc-startup-chaser.service
+Wants=lcxl-led-bridge.service
 StartLimitIntervalSec=60
 StartLimitBurst=5
 # Independent of light-console.service. Do not Require= or After= it.
