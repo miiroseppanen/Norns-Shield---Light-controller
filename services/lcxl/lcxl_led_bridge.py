@@ -1,25 +1,20 @@
 #!/usr/bin/env python3
-"""Launch Control XL LED bridge for QLC+ feedback.
+"""Launch Control XL LED bridge and QLC MIDI hotplug.
 
 QLC+ sends MIDI feedback to the virtual input port "LCXL LEDs" (this process).
+QLC+ reads controller input from the virtual output port "LCXL QLC". The
+bridge forwards physical LCXL notes and CCs there unchanged, so QLC can bind
+both ports at process start even when the hardware is unplugged.
+
 The bridge drives the physical Launch Control XL (Mk1) LEDs:
 
-  * Buttons (Note On/Off): passed through unchanged. QLC already sends the
-    LCXL colour code as velocity (widget LowerValue/UpperValue = 2 x code).
-  * Knobs (CC 13-20, 29-36, 49-56): QLC 5.2.2 QML sliders do not emit MIDI
-    feedback, so the bridge also subscribes to the LCXL (QLC keeps the same
-    input). CC is mapped to colour: 0 = off, then dim red -> red -> amber ->
-    yellow -> green, and sent as Set LED SysEx over raw MIDI.
-  * BLACKOUT (note 48): QLC sends off on MIDI note-off; the bridge latches so
-    the LED follows the toggle. Colour is red.
-  * STOP ALL (note 84): always red; goes dark while the pad is held.
-  * Everything else (faders, other CCs) is ignored.
+  * Buttons (Note On/Off): QLC colour code as velocity (2 x LCXL code).
+  * Knobs (CC 13-20, 29-36, 49-56): hardware tap maps CC to Set LED SysEx.
+  * BLACKOUT (note 48): latched red; QLC note-off / off colour is ignored.
+  * STOP ALL (note 84): always red; dark while the pad is held.
+  * Faders are forwarded to QLC and ignored for LEDs.
 
-The last state of every LED is cached and replayed whenever the controller
-(re)connects, so LEDs come back after an unplug or a bridge restart.
-
-Physical input from the LCXL is NOT handled here: QLC reads the controller
-directly. This process only writes to the controller.
+Cached LED state is replayed when the controller (re)connects.
 """
 
 from __future__ import annotations
@@ -35,6 +30,7 @@ import time
 from typing import NamedTuple
 
 VIRTUAL_PORT = os.environ.get("LCXL_LED_PORT", "LCXL LEDs")
+INPUT_PORT = os.environ.get("LCXL_QLC_PORT", "LCXL QLC")
 DEVICE_MATCH = os.environ.get("LCXL_DEVICE_MATCH", "Launch Control XL")
 # User template 1 = 0, ..., user 8 = 7; factory 1 = 8, ..., factory 8 = 15.
 TEMPLATE = int(os.environ.get("LCXL_TEMPLATE", "0"))
@@ -64,10 +60,18 @@ KNOB_ROWS = (tuple(range(13, 21)), tuple(range(29, 37)), tuple(range(49, 57)))
 KNOB_LED_INDEX = {cc: row * 8 + col for row, ccs in enumerate(KNOB_ROWS) for col, cc in enumerate(ccs)}
 
 
-def is_physical_lcxl(name: str) -> bool:
-    """True for the LCXL MIDI 1 I/O port, not HUI and not this bridge's virtual port."""
+def is_bridge_port(name: str) -> bool:
     n = name.lower()
-    if VIRTUAL_PORT.lower() in n:
+    return any(
+        token in n
+        for token in (VIRTUAL_PORT.lower(), INPUT_PORT.lower(), "knob tap", "hardware tap")
+    )
+
+
+def is_physical_lcxl(name: str) -> bool:
+    """True for the LCXL MIDI 1 I/O port, not HUI and not this bridge's virtual ports."""
+    n = name.lower()
+    if is_bridge_port(name):
         return False
     if "hui" in n:
         return False
@@ -192,8 +196,8 @@ def find_qlc_output(ports: list[SeqPort]) -> SeqPort | None:
     return next((p for p in ports if p.client_name.strip().lower() == "qlcplus"), None)
 
 
-def find_leds_input(ports: list[SeqPort], virtual_port: str = VIRTUAL_PORT) -> SeqPort | None:
-    needle = virtual_port.lower()
+def find_named_port(ports: list[SeqPort], name: str) -> SeqPort | None:
+    needle = name.lower()
     return next(
         (
             p
@@ -202,6 +206,10 @@ def find_leds_input(ports: list[SeqPort], virtual_port: str = VIRTUAL_PORT) -> S
         ),
         None,
     )
+
+
+def find_leds_input(ports: list[SeqPort], virtual_port: str = VIRTUAL_PORT) -> SeqPort | None:
+    return find_named_port(ports, virtual_port)
 
 
 def qlc_feedback_commands(
@@ -219,7 +227,13 @@ def qlc_feedback_commands(
         if peer is None:
             continue
         label = f"{peer.client_name} {peer.port_name}"
-        if is_physical_lcxl(peer.client_name) or is_physical_lcxl(peer.port_name) or is_physical_lcxl(label):
+        steal = (
+            is_physical_lcxl(peer.client_name)
+            or is_physical_lcxl(peer.port_name)
+            or is_physical_lcxl(label)
+            or INPUT_PORT.lower() in label.lower()
+        )
+        if steal:
             cmds.append(["aconnect", "-d", src, f"{dest[0]}:{dest[1]}"])
     leds = find_leds_input(ports, virtual_port)
     if leds is None:
@@ -231,19 +245,60 @@ def qlc_feedback_commands(
     return cmds
 
 
-def apply_qlc_feedback_link() -> None:
+def qlc_input_commands(
+    ports: list[SeqPort], *, input_port: str = INPUT_PORT
+) -> list[list[str]]:
+    """Drop hardware->QLC (would double) and attach LCXL QLC -> QLC."""
+    qlc = find_qlc_output(ports)
+    if qlc is None:
+        return []
+    dst = f"{qlc.client}:{qlc.port}"
+    qlc_addr = (qlc.client, qlc.port)
+    cmds: list[list[str]] = []
+    for peer in ports:
+        label = f"{peer.client_name} {peer.port_name}"
+        if not (
+            is_physical_lcxl(peer.client_name)
+            or is_physical_lcxl(peer.port_name)
+            or is_physical_lcxl(label)
+        ):
+            continue
+        src = f"{peer.client}:{peer.port}"
+        if qlc_addr in peer.connecting_to or (peer.client, peer.port) in qlc.connected_from:
+            cmds.append(["aconnect", "-d", src, dst])
+    virt = find_named_port(ports, input_port)
+    if virt is None:
+        return cmds
+    already = qlc_addr in virt.connecting_to or (virt.client, virt.port) in qlc.connected_from
+    if not already:
+        cmds.append(["aconnect", f"{virt.client}:{virt.port}", dst])
+    return cmds
+
+
+def apply_qlc_links() -> None:
     try:
         text = subprocess.check_output(["aconnect", "-l"], text=True, timeout=2)
     except (OSError, subprocess.SubprocessError) as exc:
         print(f"[LCXL] aconnect -l failed: {exc!r}", flush=True)
         return
-    for argv in qlc_feedback_commands(parse_aconnect_list(text)):
+    ports = parse_aconnect_list(text)
+    for argv in qlc_feedback_commands(ports) + qlc_input_commands(ports):
         try:
             subprocess.check_call(argv, timeout=2)
         except (OSError, subprocess.SubprocessError) as exc:
             print(f"[LCXL] {' '.join(argv)} failed: {exc!r}", flush=True)
         else:
             print(f"[LCXL] {' '.join(argv)}", flush=True)
+
+
+def forward_to_qlc(msg: list[int]) -> list[int] | None:
+    """Pass notes and CCs through unchanged. Drop the rest (no SysEx loop)."""
+    if len(msg) < 3:
+        return None
+    status = msg[0] & 0xF0
+    if status in (0x80, 0x90, 0xB0):
+        return list(msg)
+    return None
 
 
 def knob_colour(value: int) -> int:
@@ -444,8 +499,18 @@ def main() -> int:
     feedback_in.set_callback(bridge.on_feedback)
     print(f"[LCXL] feedback input: {VIRTUAL_PORT} (template {TEMPLATE}, channel {MIDI_CHANNEL})", flush=True)
 
+    qlc_out = rtmidi.MidiOut()
+    qlc_out.open_virtual_port(INPUT_PORT)
+    print(f"[LCXL] qlc output: {INPUT_PORT}", flush=True)
+
     def on_hardware(event, _data=None) -> None:
         raw = list(event[0])
+        fwd = forward_to_qlc(raw)
+        if fwd is not None:
+            try:
+                qlc_out.send_message(fwd)
+            except Exception as exc:
+                print(f"[LCXL] qlc send failed: {exc!r}", flush=True)
         if len(raw) < 3:
             return
         status, data1, data2 = raw[0] & 0xF0, raw[1] & 0x7F, raw[2] & 0x7F
@@ -482,7 +547,7 @@ def main() -> int:
                     bridge.out, bridge.out_name = port, found
                 print(f"[LCXL] connected: {found}", flush=True)
                 bridge.replay()
-        apply_qlc_feedback_link()
+        apply_qlc_links()
         if knob_in_name and tap_name != knob_in_name:
             _close_midi(knob_in)
             knob_in, knob_in_name = None, None
@@ -507,6 +572,7 @@ def main() -> int:
     _close_midi(knob_in)
     _close_midi(scanner)
     _close_midi(feedback_in)
+    _close_midi(qlc_out)
     print("[LCXL] stopped", flush=True)
     return 0
 

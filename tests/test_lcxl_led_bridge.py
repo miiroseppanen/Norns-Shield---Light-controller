@@ -29,12 +29,15 @@ def test_physical_port_skips_hui_and_virtual():
         "Midi Through Port-0",
         "Launch Control XL HUI",
         "LCXL LEDs",
+        "LCXL QLC",
         "Launch Control XL Launch Contro",
     ]
-    assert L.physical_lcxl_index(names) == 3
+    assert L.physical_lcxl_index(names) == 4
     assert L.is_physical_lcxl("Launch Control XL Launch Contro")
     assert not L.is_physical_lcxl("Launch Control XL HUI")
     assert not L.is_physical_lcxl("LCXL LEDs")
+    assert not L.is_physical_lcxl("LCXL QLC")
+    assert not L.is_physical_lcxl("RtMidiIn Client:LCXL knob tap")
 
 
 def test_knob_led_index_rows():
@@ -147,6 +150,8 @@ client 128: 'qlcplus' [type=user,pid=1599]
 	Connected From: 28:0
 client 132: 'python3' [type=user,pid=4000]
     0 'LCXL LEDs'
+client 133: 'python3' [type=user,pid=4000]
+    0 'LCXL QLC'
 """
 
 ACONNECT_LINKED = """
@@ -174,6 +179,14 @@ client 132: 'python3' [type=user,pid=4000]
 """
 
 
+def test_forward_to_qlc_passes_notes_and_ccs_only():
+    assert L.forward_to_qlc([0x90, 48, 127]) == [0x90, 48, 127]
+    assert L.forward_to_qlc([0x80, 48, 64]) == [0x80, 48, 64]
+    assert L.forward_to_qlc([0xB0, 77, 10]) == [0xB0, 77, 10]
+    assert L.forward_to_qlc([0xC0, 1]) is None
+    assert L.forward_to_qlc([0xF0, 0, 0xF7]) is None
+
+
 def test_aconnect_attaches_qlc_feedback_to_virtual_port():
     ports = L.parse_aconnect_list(ACONNECT_BOOT)
     qlc = L.find_qlc_output(ports)
@@ -183,6 +196,10 @@ def test_aconnect_attaches_qlc_feedback_to_virtual_port():
     assert leds.port_name == "LCXL LEDs"
     assert L.qlc_feedback_commands(ports) == [["aconnect", "128:0", "132:0"]]
     assert L.qlc_feedback_commands(L.parse_aconnect_list(ACONNECT_LINKED)) == []
+    assert L.qlc_input_commands(ports) == [
+        ["aconnect", "-d", "28:0", "128:0"],
+        ["aconnect", "133:0", "128:0"],
+    ]
 
 
 def test_aconnect_drops_qlc_output_to_physical_lcxl():
