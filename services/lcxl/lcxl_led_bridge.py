@@ -10,7 +10,9 @@ The bridge drives the physical Launch Control XL (Mk1) LEDs:
 
   * Buttons (Note On/Off): QLC colour code as velocity (2 x LCXL code).
   * Knobs (CC 13-20, 29-36, 49-56): hardware tap maps CC to Set LED SysEx.
-  * BLACKOUT (note 48): latched red; QLC note-off / off colour is ignored.
+  * CC 20 (Tempo): still forwarded, and also becomes a tap series for the
+    SpeedDial. QLC 5.2.2 has no WebSocket BPM command.
+  * BLACKOUT (note 48): QLC feedback is forwarded as sent. No local toggle.
   * STOP ALL (note 84): always red; dark while the pad is held.
   * Faders are forwarded to QLC and ignored for LEDs.
 
@@ -43,6 +45,12 @@ OFF = 12
 QLC_OFF = 24
 BLACKOUT_NOTE = 48  # QLC channel 176
 STOP_NOTE = 84  # QLC channel 212
+TEMPO_CC = 20  # column 8, row 1
+TEMPO_NOTE = 120  # MIDI channel 1 note 120 = QLC channel 248
+TEMPO_DEBOUNCE_S = 0.150
+TEMPO_MEASURED_TAPS = 3
+BPM_MIN = 30.0
+BPM_MAX = 240.0
 
 
 def colour(red: int, green: int) -> int:
@@ -301,6 +309,96 @@ def forward_to_qlc(msg: list[int]) -> list[int] | None:
     return None
 
 
+def tempo_bpm(value: int) -> float:
+    """CC 0..127 -> BPM. Center (64) is 120. Ends clamp to 30 and 240."""
+    v = max(0, min(127, int(value)))
+    bpm = 120.0 * (2.0 ** ((v - 64) / 32.0))
+    return max(BPM_MIN, min(BPM_MAX, bpm))
+
+
+def tempo_tap_pair(channel: int = MIDI_CHANNEL) -> list[list[int]]:
+    """Note On ch1 note 120 velocity 127, then Note Off. QLC tap input."""
+    chan = (channel - 1) & 0x0F
+    return [
+        [0x90 | chan, TEMPO_NOTE, 127],
+        [0x80 | chan, TEMPO_NOTE, 0],
+    ]
+
+
+class TempoTapper:
+    """Turn a settled CC20 into taps on the SpeedDial.
+
+    QLC ignores the first tap when the previous one is at least 1500 ms old,
+    and computes BPM from the later gaps. A primer tap is sent immediately,
+    then three taps spaced at 60000/BPM ms. A new CC cancels the series.
+    """
+
+    def __init__(
+        self,
+        *,
+        debounce_s: float = TEMPO_DEBOUNCE_S,
+        measured_taps: int = TEMPO_MEASURED_TAPS,
+    ) -> None:
+        self.debounce_s = debounce_s
+        self.measured_taps = measured_taps
+        self._cv = threading.Condition()
+        self._value: int | None = None
+        self._since: float | None = None
+        self._times: list[float] = []
+        self._armed = False
+
+    def on_cc(self, value: int, now: float) -> None:
+        value &= 0x7F
+        with self._cv:
+            if value == self._value:
+                return
+            self._value = value
+            self._since = now
+            self._times = []
+            self._armed = False
+            self._cv.notify()
+
+    def poll(self, now: float) -> list[list[int]]:
+        with self._cv:
+            return self._take_due(now)
+
+    def seconds_until(self, now: float) -> float:
+        with self._cv:
+            return self._seconds_until(now)
+
+    def wait_until_due(self, now: float) -> None:
+        """Sleep until the next tap or a new CC. Caller must not hold the lock."""
+        with self._cv:
+            self._cv.wait(timeout=self._seconds_until(now))
+
+    def _arm(self, now: float) -> None:
+        if self._armed or self._value is None or self._since is None:
+            return
+        if now + 1e-9 < self._since + self.debounce_s:
+            return
+        interval = 60.0 / tempo_bpm(self._value)
+        start = self._since + self.debounce_s
+        self._times = [start + i * interval for i in range(self.measured_taps + 1)]
+        self._armed = True
+
+    def _take_due(self, now: float) -> list[list[int]]:
+        self._arm(now)
+        due: list[list[int]] = []
+        while self._times and self._times[0] <= now + 1e-9:
+            self._times.pop(0)
+            due.extend(tempo_tap_pair())
+        return due
+
+    def _seconds_until(self, now: float) -> float:
+        if self._value is None or self._since is None:
+            return 1.0
+        if not self._armed:
+            return max(0.0, self._since + self.debounce_s - now)
+        if not self._times:
+            return 1.0
+        return max(0.0, self._times[0] - now)
+
+
 def knob_colour(value: int) -> int:
     """Feedback value 0..127 -> LCXL colour code. 0 is dark, the top is green."""
     v = max(0, min(127, int(value)))
@@ -441,14 +539,7 @@ class Bridge:
             return
         key, out = result
         with self.lock:
-            if key[0] == "note" and key[2] == BLACKOUT_NOTE:
-                vel = out[2]
-                if vel in (0, OFF, QLC_OFF):
-                    return
-                prev = self.cache.get(key)
-                lit = prev is not None and prev[2] not in (0, OFF)
-                out = [out[0], out[1], OFF if lit else RED]
-            elif key[0] == "note" and key[2] == STOP_NOTE:
+            if key[0] == "note" and key[2] == STOP_NOTE:
                 vel = out[2]
                 out = [out[0], out[1], OFF if vel not in (0, OFF, QLC_OFF) else RED]
             changed = self.cache.get(key) != out
@@ -493,6 +584,7 @@ def main() -> int:
     signal.signal(signal.SIGTERM, stop)
 
     bridge = Bridge()
+    tapper = TempoTapper()
     feedback_in = rtmidi.MidiIn()
     feedback_in.open_virtual_port(VIRTUAL_PORT)
     feedback_in.ignore_types(sysex=True, timing=True, active_sense=True)
@@ -516,6 +608,8 @@ def main() -> int:
         status, data1, data2 = raw[0] & 0xF0, raw[1] & 0x7F, raw[2] & 0x7F
         if status == 0xB0 and data1 in KNOB_LED_INDEX:
             bridge.on_feedback((raw, 0))
+            if data1 == TEMPO_CC:
+                tapper.on_cc(data2, time.monotonic())
         elif status in (0x90, 0x80) and data1 == STOP_NOTE:
             vel = data2 if status == 0x90 else 0
             bridge.on_feedback(([0x90 | (raw[0] & 0x0F), STOP_NOTE, vel], 0))
@@ -524,6 +618,28 @@ def main() -> int:
     scanner = rtmidi.MidiIn()
     knob_in = None
     knob_in_name = None
+
+    def send_tap(message: list[int]) -> None:
+        try:
+            qlc_out.send_message(message)
+        except Exception as exc:
+            print(f"[LCXL] tempo tap failed: {exc!r}", flush=True)
+
+    tempo_stop = threading.Event()
+
+    def serve_tempo() -> None:
+        while not tempo_stop.is_set():
+            now = time.monotonic()
+            messages = tapper.poll(now)
+            for message in messages:
+                send_tap(message)
+                print(f"[LCXL] tempo tap {message}", flush=True)
+            if tempo_stop.is_set():
+                return
+            tapper.wait_until_due(time.monotonic())
+
+    tempo_thread = threading.Thread(target=serve_tempo, name="lcxl-tempo", daemon=True)
+    tempo_thread.start()
     while running:
         found = physical_rawmidi_port()
         try:
@@ -566,6 +682,10 @@ def main() -> int:
                 print(f"[LCXL] knob tap: {tap_name}", flush=True)
         time.sleep(POLL_INTERVAL)
 
+    tempo_stop.set()
+    with tapper._cv:
+        tapper._cv.notify()
+    tempo_thread.join(timeout=1.0)
     with bridge.lock:
         bridge.send(reset_leds(MIDI_CHANNEL))
         bridge.close_out()

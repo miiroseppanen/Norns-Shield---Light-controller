@@ -74,7 +74,7 @@ def test_stop_all_is_red_idle_and_dark_while_pressed():
     assert sent[-1] == [0x90, 84, L.RED]
 
 
-def test_blackout_latches_red_and_ignores_note_off():
+def test_blackout_follows_qlc_feedback_without_a_local_toggle():
     bridge = L.Bridge()
     sent = []
 
@@ -83,15 +83,14 @@ def test_blackout_latches_red_and_ignores_note_off():
             sent.append(list(m))
 
     bridge.out = Out()
-    bridge.on_feedback(([0x90, 48, 63], 0))
-    assert sent[-1] == [0x90, 48, L.RED]
-    n = len(sent)
-    bridge.on_feedback(([0x90, 48, 12], 0))
-    assert len(sent) == n
+    bridge.on_feedback(([0x90, 48, 30], 0))
+    assert sent[-1] == [0x90, 48, 30]
     bridge.on_feedback(([0x90, 48, 24], 0))
-    assert len(sent) == n
-    bridge.on_feedback(([0x90, 48, 63], 0))
-    assert sent[-1] == [0x90, 48, L.OFF]
+    assert sent[-1] == [0x90, 48, 24]
+    bridge.on_feedback(([0x90, 48, 30], 0))
+    assert sent[-1] == [0x90, 48, 30]
+    bridge.on_feedback(([0x80, 48, 0], 0))
+    assert sent[-1] == [0x90, 48, 0]
 
 
 def test_amidi_list_picks_midi1_not_hui():
@@ -252,3 +251,34 @@ def test_cache_keeps_last_value_per_led():
     assert sent[0] == L.reset_leds(1)
     assert len(sent) == 1 + len(bridge.cache)
     assert [0x90, 84, L.RED] in sent
+
+
+def test_tempo_center_is_120_and_ends_are_quarter_and_double():
+    assert L.tempo_bpm(64) == 120
+    assert L.tempo_bpm(0) == 30
+    assert L.tempo_bpm(127) == 240
+    assert L.tempo_bpm(-5) == 30
+    assert L.tempo_bpm(200) == 240
+
+
+def test_tempo_waits_for_debounce_then_spaces_taps():
+    tapper = L.TempoTapper()
+    tapper.on_cc(64, now=0.0)
+    assert tapper.poll(0.149) == []
+    assert tapper.poll(0.150) == L.tempo_tap_pair()
+    assert tapper.poll(0.649) == []
+    assert tapper.poll(0.650) == L.tempo_tap_pair()
+    assert tapper.poll(1.150) == L.tempo_tap_pair()
+    assert tapper.poll(1.650) == L.tempo_tap_pair()
+    assert tapper.poll(2.0) == []
+
+
+def test_tempo_change_cancels_the_series_and_reschedules():
+    tapper = L.TempoTapper()
+    tapper.on_cc(64, now=0.0)
+    assert tapper.poll(0.150) == L.tempo_tap_pair()
+    tapper.on_cc(0, now=0.200)
+    assert tapper.poll(0.349) == []
+    assert tapper.poll(0.350) == L.tempo_tap_pair()
+    assert tapper.poll(0.650) == []
+    assert tapper.seconds_until(0.350) == 2.0
