@@ -38,7 +38,7 @@ Use **User template 1**, MIDI channel 1.
 <Feedback Plugin="MIDI" Name="LCXL LEDs" UID="" Line="3" Profile="Novation Launch Control XL"/>
 ```
 
-`lcxl-led-bridge.service` starts at boot (Before=`qlcplus.service`, Wants= from `qlcplus`) when the unit is enabled. Until then, `packaging/start-lcxl-led-bridge.sh` has a user `@reboot` cron fallback. `midi_wait` only **waits** for both virtual ports — systemd kills ExecStartPre forks. The bridge forwards physical notes/CCs to `LCXL QLC`, drives LEDs over raw MIDI, and replays the cache on reconnect. STOP is seeded red; BLACKOUT stays dark until latched.
+`lcxl-led-bridge.service` starts at boot (Before=`qlcplus.service`, Wants= from `qlcplus`). `midi_wait` only **waits** for both virtual ports — systemd kills ExecStartPre forks. The bridge forwards physical notes/CCs to `LCXL QLC`, drives LEDs over raw MIDI, and replays the cache on reconnect. STOP is seeded red; BLACKOUT stays dark until latched.
 
 | Env | Default | Meaning |
 |---|---|---|

@@ -1,7 +1,7 @@
 #!/bin/bash
 # Install LCXL LED bridge: apt python3-rtmidi + systemd unit + qlcplus Wants=.
 # Enables the unit at boot (Before=qlcplus). Does not rewrite master.qxw,
-# restart QLC, enable wizbridge, or remove the user @reboot cron fallback.
+# restart QLC, or enable wizbridge.
 # Run on the Shield: sudo bash packaging/install-lcxl-led-bridge.sh
 set -euo pipefail
 
@@ -61,4 +61,4 @@ systemctl is-enabled lcxl-led-bridge.service
 systemctl is-active lcxl-led-bridge.service
 echo "python3-rtmidi via apt or vendor extract; ports LCXL LEDs + LCXL QLC"
 echo "updated qlcplus.service Wants=/After=lcxl-led-bridge; did not restart QLC"
-echo "did not modify workspace files or wizbridge; left @reboot cron in place"
+echo "did not modify workspace files or wizbridge"

@@ -214,8 +214,8 @@ def test_start_script_vendors_rtmidi_and_does_not_pkill():
     assert "lcxl_led_bridge.py" in text
     assert "pkill" not in text
     assert "flock -n" in text
-    assert "@reboot" in text
-    assert "crontab" in text
+    assert "@reboot" not in text
+    assert "crontab" not in text
 
 
 def test_replay_keeps_stop_red_and_does_not_light_blackout():
