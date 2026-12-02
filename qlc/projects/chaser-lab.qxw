@@ -683,30 +683,30 @@ Oloaxolx</Manufacturer>
    <FixtureVal ID="19">0,0,1,0,2,0,3,255,4,0,5,0</FixtureVal>
   </Function>
   <Function ID="31" Type="Chaser" Name="WiZ kierto" Path="Testi">
-   <Speed FadeIn="0" FadeOut="0" Duration="300"/>
+   <Speed FadeIn="0" FadeOut="1400" Duration="550"/>
    <Direction>Forward</Direction>
    <RunOrder>Loop</RunOrder>
    <SpeedModes FadeIn="Common" FadeOut="Common" Duration="Common"/>
-   <Step Number="0" FadeIn="0" Hold="300" FadeOut="0">11</Step>
-   <Step Number="1" FadeIn="0" Hold="300" FadeOut="0">12</Step>
-   <Step Number="2" FadeIn="0" Hold="300" FadeOut="0">13</Step>
-   <Step Number="3" FadeIn="0" Hold="300" FadeOut="0">14</Step>
-   <Step Number="4" FadeIn="0" Hold="300" FadeOut="0">15</Step>
-   <Step Number="5" FadeIn="0" Hold="300" FadeOut="0">16</Step>
-   <Step Number="6" FadeIn="0" Hold="300" FadeOut="0">17</Step>
-   <Step Number="7" FadeIn="0" Hold="300" FadeOut="0">18</Step>
-   <Step Number="8" FadeIn="0" Hold="300" FadeOut="0">19</Step>
-   <Step Number="9" FadeIn="0" Hold="300" FadeOut="0">20</Step>
-   <Step Number="10" FadeIn="0" Hold="300" FadeOut="0">21</Step>
-   <Step Number="11" FadeIn="0" Hold="300" FadeOut="0">22</Step>
-   <Step Number="12" FadeIn="0" Hold="300" FadeOut="0">23</Step>
-   <Step Number="13" FadeIn="0" Hold="300" FadeOut="0">24</Step>
-   <Step Number="14" FadeIn="0" Hold="300" FadeOut="0">25</Step>
-   <Step Number="15" FadeIn="0" Hold="300" FadeOut="0">26</Step>
-   <Step Number="16" FadeIn="0" Hold="300" FadeOut="0">27</Step>
-   <Step Number="17" FadeIn="0" Hold="300" FadeOut="0">28</Step>
-   <Step Number="18" FadeIn="0" Hold="300" FadeOut="0">29</Step>
-   <Step Number="19" FadeIn="0" Hold="300" FadeOut="0">30</Step>
+   <Step Number="0" FadeIn="0" Hold="550" FadeOut="1400">11</Step>
+   <Step Number="1" FadeIn="0" Hold="550" FadeOut="1400">12</Step>
+   <Step Number="2" FadeIn="0" Hold="550" FadeOut="1400">13</Step>
+   <Step Number="3" FadeIn="0" Hold="550" FadeOut="1400">14</Step>
+   <Step Number="4" FadeIn="0" Hold="550" FadeOut="1400">15</Step>
+   <Step Number="5" FadeIn="0" Hold="550" FadeOut="1400">16</Step>
+   <Step Number="6" FadeIn="0" Hold="550" FadeOut="1400">17</Step>
+   <Step Number="7" FadeIn="0" Hold="550" FadeOut="1400">18</Step>
+   <Step Number="8" FadeIn="0" Hold="550" FadeOut="1400">19</Step>
+   <Step Number="9" FadeIn="0" Hold="550" FadeOut="1400">20</Step>
+   <Step Number="10" FadeIn="0" Hold="550" FadeOut="1400">21</Step>
+   <Step Number="11" FadeIn="0" Hold="550" FadeOut="1400">22</Step>
+   <Step Number="12" FadeIn="0" Hold="550" FadeOut="1400">23</Step>
+   <Step Number="13" FadeIn="0" Hold="550" FadeOut="1400">24</Step>
+   <Step Number="14" FadeIn="0" Hold="550" FadeOut="1400">25</Step>
+   <Step Number="15" FadeIn="0" Hold="550" FadeOut="1400">26</Step>
+   <Step Number="16" FadeIn="0" Hold="550" FadeOut="1400">27</Step>
+   <Step Number="17" FadeIn="0" Hold="550" FadeOut="1400">28</Step>
+   <Step Number="18" FadeIn="0" Hold="550" FadeOut="1400">29</Step>
+   <Step Number="19" FadeIn="0" Hold="550" FadeOut="1400">30</Step>
   </Function>
   <Function ID="32" Type="Scene" Name="PAR 1 valkoinen" Path="Testi/yksittäiset">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
@@ -733,51 +733,66 @@ Oloaxolx</Manufacturer>
    <FixtureVal ID="26">0,0,1,0,2,0,3,255,4,0,5,0</FixtureVal>
   </Function>
   <Function ID="38" Type="Chaser" Name="PAR+Varytec kierto" Path="Testi">
-   <Speed FadeIn="0" FadeOut="0" Duration="400"/>
+   <Speed FadeIn="0" FadeOut="1800" Duration="800"/>
    <Direction>Forward</Direction>
    <RunOrder>Loop</RunOrder>
    <SpeedModes FadeIn="Common" FadeOut="Common" Duration="Common"/>
-   <Step Number="0" FadeIn="0" Hold="400" FadeOut="0">32</Step>
-   <Step Number="1" FadeIn="0" Hold="400" FadeOut="0">33</Step>
-   <Step Number="2" FadeIn="0" Hold="400" FadeOut="0">34</Step>
-   <Step Number="3" FadeIn="0" Hold="400" FadeOut="0">35</Step>
-   <Step Number="4" FadeIn="0" Hold="400" FadeOut="0">36</Step>
-   <Step Number="5" FadeIn="0" Hold="400" FadeOut="0">37</Step>
+   <Step Number="0" FadeIn="0" Hold="800" FadeOut="1800">32</Step>
+   <Step Number="1" FadeIn="0" Hold="800" FadeOut="1800">33</Step>
+   <Step Number="2" FadeIn="0" Hold="800" FadeOut="1800">34</Step>
+   <Step Number="3" FadeIn="0" Hold="800" FadeOut="1800">35</Step>
+   <Step Number="4" FadeIn="0" Hold="800" FadeOut="1800">36</Step>
+   <Step Number="5" FadeIn="0" Hold="800" FadeOut="1800">37</Step>
   </Function>
-  <Function ID="39" Type="Chaser" Name="Värikierto" Path="Testi">
-   <Speed FadeIn="2000" FadeOut="0" Duration="2000"/>
+  <Function ID="39" Type="Chaser" Name="Lämmin hengitys" Path="Tunnelma">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
-   <RunOrder>Loop</RunOrder>
-   <SpeedModes FadeIn="Common" FadeOut="Common" Duration="Common"/>
-   <Step Number="0" FadeIn="2000" Hold="2000" FadeOut="0">1</Step>
-   <Step Number="1" FadeIn="2000" Hold="2000" FadeOut="0">2</Step>
-   <Step Number="2" FadeIn="2000" Hold="2000" FadeOut="0">3</Step>
-   <Step Number="3" FadeIn="2000" Hold="2000" FadeOut="0">4</Step>
-   <Step Number="4" FadeIn="2000" Hold="2000" FadeOut="0">5</Step>
-   <Step Number="5" FadeIn="2000" Hold="2000" FadeOut="0">6</Step>
-   <Step Number="6" FadeIn="2000" Hold="2000" FadeOut="0">7</Step>
+   <RunOrder>Random</RunOrder>
+   <SpeedModes FadeIn="PerStep" FadeOut="PerStep" Duration="PerStep"/>
+   <Step Number="0" FadeIn="5500" Hold="2500" FadeOut="0">328</Step>
+   <Step Number="1" FadeIn="6000" Hold="3500" FadeOut="0">329</Step>
+   <Step Number="2" FadeIn="4250" Hold="3500" FadeOut="0">330</Step>
+   <Step Number="3" FadeIn="4000" Hold="750" FadeOut="0">331</Step>
+   <Step Number="4" FadeIn="6500" Hold="3250" FadeOut="0">332</Step>
+   <Step Number="5" FadeIn="4750" Hold="2000" FadeOut="0">333</Step>
+   <Step Number="6" FadeIn="3500" Hold="2000" FadeOut="0">334</Step>
+   <Step Number="7" FadeIn="5500" Hold="2000" FadeOut="0">335</Step>
+   <Step Number="8" FadeIn="4250" Hold="3000" FadeOut="0">336</Step>
+   <Step Number="9" FadeIn="4000" Hold="3500" FadeOut="0">337</Step>
+   <Step Number="10" FadeIn="4250" Hold="3000" FadeOut="0">338</Step>
+   <Step Number="11" FadeIn="3000" Hold="750" FadeOut="0">339</Step>
+   <Step Number="12" FadeIn="4250" Hold="1750" FadeOut="0">340</Step>
+   <Step Number="13" FadeIn="6750" Hold="2250" FadeOut="0">341</Step>
+   <Step Number="14" FadeIn="6000" Hold="750" FadeOut="0">342</Step>
+   <Step Number="15" FadeIn="4000" Hold="2250" FadeOut="0">343</Step>
+   <Step Number="16" FadeIn="300" Hold="3000" FadeOut="0">352</Step>
+   <Step Number="17" FadeIn="300" Hold="3000" FadeOut="0">352</Step>
+   <Step Number="18" FadeIn="300" Hold="7000" FadeOut="0">352</Step>
   </Function>
   <Function ID="40" Type="Chaser" Name="Sininen hengitys" Path="Tunnelma">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>Random</RunOrder>
    <SpeedModes FadeIn="PerStep" FadeOut="PerStep" Duration="PerStep"/>
-   <Step Number="0" FadeIn="13000" Hold="6000" FadeOut="0">302</Step>
-   <Step Number="1" FadeIn="8500" Hold="2000" FadeOut="0">303</Step>
-   <Step Number="2" FadeIn="9500" Hold="2000" FadeOut="0">304</Step>
-   <Step Number="3" FadeIn="9000" Hold="5000" FadeOut="0">305</Step>
-   <Step Number="4" FadeIn="11000" Hold="4000" FadeOut="0">306</Step>
-   <Step Number="5" FadeIn="10000" Hold="6000" FadeOut="0">307</Step>
-   <Step Number="6" FadeIn="8500" Hold="4500" FadeOut="0">308</Step>
-   <Step Number="7" FadeIn="7000" Hold="1000" FadeOut="0">309</Step>
-   <Step Number="8" FadeIn="11500" Hold="1500" FadeOut="0">310</Step>
-   <Step Number="9" FadeIn="8000" Hold="5500" FadeOut="0">311</Step>
-   <Step Number="10" FadeIn="14000" Hold="7000" FadeOut="0">312</Step>
-   <Step Number="11" FadeIn="9500" Hold="4500" FadeOut="0">313</Step>
-   <Step Number="12" FadeIn="8000" Hold="6000" FadeOut="0">314</Step>
-   <Step Number="13" FadeIn="11000" Hold="2000" FadeOut="0">315</Step>
-   <Step Number="14" FadeIn="13500" Hold="5000" FadeOut="0">316</Step>
-   <Step Number="15" FadeIn="7500" Hold="2000" FadeOut="0">317</Step>
+   <Step Number="0" FadeIn="5250" Hold="500" FadeOut="0">312</Step>
+   <Step Number="1" FadeIn="3500" Hold="2000" FadeOut="0">313</Step>
+   <Step Number="2" FadeIn="5750" Hold="3250" FadeOut="0">314</Step>
+   <Step Number="3" FadeIn="5250" Hold="3250" FadeOut="0">315</Step>
+   <Step Number="4" FadeIn="3000" Hold="1500" FadeOut="0">316</Step>
+   <Step Number="5" FadeIn="4500" Hold="3250" FadeOut="0">317</Step>
+   <Step Number="6" FadeIn="4500" Hold="1750" FadeOut="0">318</Step>
+   <Step Number="7" FadeIn="6500" Hold="3500" FadeOut="0">319</Step>
+   <Step Number="8" FadeIn="6500" Hold="1000" FadeOut="0">320</Step>
+   <Step Number="9" FadeIn="6250" Hold="750" FadeOut="0">321</Step>
+   <Step Number="10" FadeIn="3250" Hold="2250" FadeOut="0">322</Step>
+   <Step Number="11" FadeIn="4750" Hold="2750" FadeOut="0">323</Step>
+   <Step Number="12" FadeIn="4500" Hold="1500" FadeOut="0">324</Step>
+   <Step Number="13" FadeIn="4500" Hold="3000" FadeOut="0">325</Step>
+   <Step Number="14" FadeIn="6500" Hold="1000" FadeOut="0">326</Step>
+   <Step Number="15" FadeIn="3750" Hold="1750" FadeOut="0">327</Step>
+   <Step Number="16" FadeIn="300" Hold="3500" FadeOut="0">132</Step>
+   <Step Number="17" FadeIn="300" Hold="4000" FadeOut="0">132</Step>
+   <Step Number="18" FadeIn="300" Hold="4500" FadeOut="0">132</Step>
   </Function>
   <Function ID="41" Type="Chaser" Name="startup" Path="Perus">
    <Speed FadeIn="5000" FadeOut="0" Duration="6000"/>
@@ -792,7 +807,10 @@ Oloaxolx</Manufacturer>
    <Step Number="5" FadeIn="5000" Hold="6000" FadeOut="0">6</Step>
    <Step Number="6" FadeIn="5000" Hold="6000" FadeOut="0">7</Step>
   </Function>
-  <Function ID="42" Type="Scene" Name="Tähtitaivas pohja (himmeä sininen)" Path="Tunnelma/osat">
+  <Function ID="42" Type="Scene" Name="Tyhjä tauko" Path="Tunnelma/osat">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+  </Function>
+  <Function ID="43" Type="Scene" Name="Tähtitaivas pohja (himmeä sininen)" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="0">0,0,1,0,2,25,3,0,4,0,5,0</FixtureVal>
    <FixtureVal ID="1">0,0,1,0,2,25,3,0,4,0,5,0</FixtureVal>
@@ -815,1387 +833,1668 @@ Oloaxolx</Manufacturer>
    <FixtureVal ID="18">0,0,1,0,2,25,3,0,4,0,5,0</FixtureVal>
    <FixtureVal ID="19">0,0,1,0,2,25,3,0,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="43" Type="Scene" Name="Tähti WiZ 01 B70" Path="Tunnelma/osat">
+  <Function ID="44" Type="Scene" Name="Tähti WiZ 01 B70" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="0">0,0,1,0,2,70,3,0,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="44" Type="Scene" Name="Tähti WiZ 01 B110" Path="Tunnelma/osat">
+  <Function ID="45" Type="Scene" Name="Tähti WiZ 01 B110" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="0">0,0,1,0,2,110,3,0,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="45" Type="Scene" Name="Tähti WiZ 01 B150" Path="Tunnelma/osat">
+  <Function ID="46" Type="Scene" Name="Tähti WiZ 01 B150" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="0">0,0,1,0,2,150,3,0,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="46" Type="Scene" Name="Tähti WiZ 01 B120 violetti" Path="Tunnelma/osat">
+  <Function ID="47" Type="Scene" Name="Tähti WiZ 01 B120 violetti" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="0">0,12,1,0,2,120,3,0,4,0,5,12</FixtureVal>
   </Function>
-  <Function ID="47" Type="Scene" Name="Tähti WiZ 02 B70" Path="Tunnelma/osat">
+  <Function ID="48" Type="Scene" Name="Tähti WiZ 02 B70" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="1">0,0,1,0,2,70,3,0,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="48" Type="Scene" Name="Tähti WiZ 02 B110" Path="Tunnelma/osat">
+  <Function ID="49" Type="Scene" Name="Tähti WiZ 02 B110" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="1">0,0,1,0,2,110,3,0,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="49" Type="Scene" Name="Tähti WiZ 02 B150" Path="Tunnelma/osat">
+  <Function ID="50" Type="Scene" Name="Tähti WiZ 02 B150" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="1">0,0,1,0,2,150,3,0,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="50" Type="Scene" Name="Tähti WiZ 02 B120 violetti" Path="Tunnelma/osat">
+  <Function ID="51" Type="Scene" Name="Tähti WiZ 02 B120 violetti" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="1">0,12,1,0,2,120,3,0,4,0,5,12</FixtureVal>
   </Function>
-  <Function ID="51" Type="Scene" Name="Tähti WiZ 03 B70" Path="Tunnelma/osat">
+  <Function ID="52" Type="Scene" Name="Tähti WiZ 03 B70" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="2">0,0,1,0,2,70,3,0,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="52" Type="Scene" Name="Tähti WiZ 03 B110" Path="Tunnelma/osat">
+  <Function ID="53" Type="Scene" Name="Tähti WiZ 03 B110" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="2">0,0,1,0,2,110,3,0,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="53" Type="Scene" Name="Tähti WiZ 03 B150" Path="Tunnelma/osat">
+  <Function ID="54" Type="Scene" Name="Tähti WiZ 03 B150" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="2">0,0,1,0,2,150,3,0,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="54" Type="Scene" Name="Tähti WiZ 03 B120 violetti" Path="Tunnelma/osat">
+  <Function ID="55" Type="Scene" Name="Tähti WiZ 03 B120 violetti" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="2">0,12,1,0,2,120,3,0,4,0,5,12</FixtureVal>
   </Function>
-  <Function ID="55" Type="Scene" Name="Tähti WiZ 04 B70" Path="Tunnelma/osat">
+  <Function ID="56" Type="Scene" Name="Tähti WiZ 04 B70" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="3">0,0,1,0,2,70,3,0,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="56" Type="Scene" Name="Tähti WiZ 04 B110" Path="Tunnelma/osat">
+  <Function ID="57" Type="Scene" Name="Tähti WiZ 04 B110" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="3">0,0,1,0,2,110,3,0,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="57" Type="Scene" Name="Tähti WiZ 04 B150" Path="Tunnelma/osat">
+  <Function ID="58" Type="Scene" Name="Tähti WiZ 04 B150" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="3">0,0,1,0,2,150,3,0,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="58" Type="Scene" Name="Tähti WiZ 04 B120 violetti" Path="Tunnelma/osat">
+  <Function ID="59" Type="Scene" Name="Tähti WiZ 04 B120 violetti" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="3">0,12,1,0,2,120,3,0,4,0,5,12</FixtureVal>
   </Function>
-  <Function ID="59" Type="Scene" Name="Tähti WiZ 05 B70" Path="Tunnelma/osat">
+  <Function ID="60" Type="Scene" Name="Tähti WiZ 05 B70" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="4">0,0,1,0,2,70,3,0,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="60" Type="Scene" Name="Tähti WiZ 05 B110" Path="Tunnelma/osat">
+  <Function ID="61" Type="Scene" Name="Tähti WiZ 05 B110" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="4">0,0,1,0,2,110,3,0,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="61" Type="Scene" Name="Tähti WiZ 05 B150" Path="Tunnelma/osat">
+  <Function ID="62" Type="Scene" Name="Tähti WiZ 05 B150" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="4">0,0,1,0,2,150,3,0,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="62" Type="Scene" Name="Tähti WiZ 05 B120 violetti" Path="Tunnelma/osat">
+  <Function ID="63" Type="Scene" Name="Tähti WiZ 05 B120 violetti" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="4">0,12,1,0,2,120,3,0,4,0,5,12</FixtureVal>
   </Function>
-  <Function ID="63" Type="Scene" Name="Tähti WiZ 06 B70" Path="Tunnelma/osat">
+  <Function ID="64" Type="Scene" Name="Tähti WiZ 06 B70" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="5">0,0,1,0,2,70,3,0,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="64" Type="Scene" Name="Tähti WiZ 06 B110" Path="Tunnelma/osat">
+  <Function ID="65" Type="Scene" Name="Tähti WiZ 06 B110" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="5">0,0,1,0,2,110,3,0,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="65" Type="Scene" Name="Tähti WiZ 06 B150" Path="Tunnelma/osat">
+  <Function ID="66" Type="Scene" Name="Tähti WiZ 06 B150" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="5">0,0,1,0,2,150,3,0,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="66" Type="Scene" Name="Tähti WiZ 06 B120 violetti" Path="Tunnelma/osat">
+  <Function ID="67" Type="Scene" Name="Tähti WiZ 06 B120 violetti" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="5">0,12,1,0,2,120,3,0,4,0,5,12</FixtureVal>
   </Function>
-  <Function ID="67" Type="Scene" Name="Tähti WiZ 07 B70" Path="Tunnelma/osat">
+  <Function ID="68" Type="Scene" Name="Tähti WiZ 07 B70" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="6">0,0,1,0,2,70,3,0,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="68" Type="Scene" Name="Tähti WiZ 07 B110" Path="Tunnelma/osat">
+  <Function ID="69" Type="Scene" Name="Tähti WiZ 07 B110" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="6">0,0,1,0,2,110,3,0,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="69" Type="Scene" Name="Tähti WiZ 07 B150" Path="Tunnelma/osat">
+  <Function ID="70" Type="Scene" Name="Tähti WiZ 07 B150" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="6">0,0,1,0,2,150,3,0,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="70" Type="Scene" Name="Tähti WiZ 07 B120 violetti" Path="Tunnelma/osat">
+  <Function ID="71" Type="Scene" Name="Tähti WiZ 07 B120 violetti" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="6">0,12,1,0,2,120,3,0,4,0,5,12</FixtureVal>
   </Function>
-  <Function ID="71" Type="Scene" Name="Tähti WiZ 08 B70" Path="Tunnelma/osat">
+  <Function ID="72" Type="Scene" Name="Tähti WiZ 08 B70" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="7">0,0,1,0,2,70,3,0,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="72" Type="Scene" Name="Tähti WiZ 08 B110" Path="Tunnelma/osat">
+  <Function ID="73" Type="Scene" Name="Tähti WiZ 08 B110" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="7">0,0,1,0,2,110,3,0,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="73" Type="Scene" Name="Tähti WiZ 08 B150" Path="Tunnelma/osat">
+  <Function ID="74" Type="Scene" Name="Tähti WiZ 08 B150" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="7">0,0,1,0,2,150,3,0,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="74" Type="Scene" Name="Tähti WiZ 08 B120 violetti" Path="Tunnelma/osat">
+  <Function ID="75" Type="Scene" Name="Tähti WiZ 08 B120 violetti" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="7">0,12,1,0,2,120,3,0,4,0,5,12</FixtureVal>
   </Function>
-  <Function ID="75" Type="Scene" Name="Tähti WiZ 09 B70" Path="Tunnelma/osat">
+  <Function ID="76" Type="Scene" Name="Tähti WiZ 09 B70" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="8">0,0,1,0,2,70,3,0,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="76" Type="Scene" Name="Tähti WiZ 09 B110" Path="Tunnelma/osat">
+  <Function ID="77" Type="Scene" Name="Tähti WiZ 09 B110" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="8">0,0,1,0,2,110,3,0,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="77" Type="Scene" Name="Tähti WiZ 09 B150" Path="Tunnelma/osat">
+  <Function ID="78" Type="Scene" Name="Tähti WiZ 09 B150" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="8">0,0,1,0,2,150,3,0,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="78" Type="Scene" Name="Tähti WiZ 09 B120 violetti" Path="Tunnelma/osat">
+  <Function ID="79" Type="Scene" Name="Tähti WiZ 09 B120 violetti" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="8">0,12,1,0,2,120,3,0,4,0,5,12</FixtureVal>
   </Function>
-  <Function ID="79" Type="Scene" Name="Tähti WiZ 10 B70" Path="Tunnelma/osat">
+  <Function ID="80" Type="Scene" Name="Tähti WiZ 10 B70" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="9">0,0,1,0,2,70,3,0,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="80" Type="Scene" Name="Tähti WiZ 10 B110" Path="Tunnelma/osat">
+  <Function ID="81" Type="Scene" Name="Tähti WiZ 10 B110" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="9">0,0,1,0,2,110,3,0,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="81" Type="Scene" Name="Tähti WiZ 10 B150" Path="Tunnelma/osat">
+  <Function ID="82" Type="Scene" Name="Tähti WiZ 10 B150" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="9">0,0,1,0,2,150,3,0,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="82" Type="Scene" Name="Tähti WiZ 10 B120 violetti" Path="Tunnelma/osat">
+  <Function ID="83" Type="Scene" Name="Tähti WiZ 10 B120 violetti" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="9">0,12,1,0,2,120,3,0,4,0,5,12</FixtureVal>
   </Function>
-  <Function ID="83" Type="Scene" Name="Tähti WiZ 11 B70" Path="Tunnelma/osat">
+  <Function ID="84" Type="Scene" Name="Tähti WiZ 11 B70" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="10">0,0,1,0,2,70,3,0,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="84" Type="Scene" Name="Tähti WiZ 11 B110" Path="Tunnelma/osat">
+  <Function ID="85" Type="Scene" Name="Tähti WiZ 11 B110" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="10">0,0,1,0,2,110,3,0,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="85" Type="Scene" Name="Tähti WiZ 11 B150" Path="Tunnelma/osat">
+  <Function ID="86" Type="Scene" Name="Tähti WiZ 11 B150" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="10">0,0,1,0,2,150,3,0,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="86" Type="Scene" Name="Tähti WiZ 11 B120 violetti" Path="Tunnelma/osat">
+  <Function ID="87" Type="Scene" Name="Tähti WiZ 11 B120 violetti" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="10">0,12,1,0,2,120,3,0,4,0,5,12</FixtureVal>
   </Function>
-  <Function ID="87" Type="Scene" Name="Tähti WiZ 12 B70" Path="Tunnelma/osat">
+  <Function ID="88" Type="Scene" Name="Tähti WiZ 12 B70" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="11">0,0,1,0,2,70,3,0,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="88" Type="Scene" Name="Tähti WiZ 12 B110" Path="Tunnelma/osat">
+  <Function ID="89" Type="Scene" Name="Tähti WiZ 12 B110" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="11">0,0,1,0,2,110,3,0,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="89" Type="Scene" Name="Tähti WiZ 12 B150" Path="Tunnelma/osat">
+  <Function ID="90" Type="Scene" Name="Tähti WiZ 12 B150" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="11">0,0,1,0,2,150,3,0,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="90" Type="Scene" Name="Tähti WiZ 12 B120 violetti" Path="Tunnelma/osat">
+  <Function ID="91" Type="Scene" Name="Tähti WiZ 12 B120 violetti" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="11">0,12,1,0,2,120,3,0,4,0,5,12</FixtureVal>
   </Function>
-  <Function ID="91" Type="Scene" Name="Tähti WiZ 13 B70" Path="Tunnelma/osat">
+  <Function ID="92" Type="Scene" Name="Tähti WiZ 13 B70" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="12">0,0,1,0,2,70,3,0,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="92" Type="Scene" Name="Tähti WiZ 13 B110" Path="Tunnelma/osat">
+  <Function ID="93" Type="Scene" Name="Tähti WiZ 13 B110" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="12">0,0,1,0,2,110,3,0,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="93" Type="Scene" Name="Tähti WiZ 13 B150" Path="Tunnelma/osat">
+  <Function ID="94" Type="Scene" Name="Tähti WiZ 13 B150" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="12">0,0,1,0,2,150,3,0,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="94" Type="Scene" Name="Tähti WiZ 13 B120 violetti" Path="Tunnelma/osat">
+  <Function ID="95" Type="Scene" Name="Tähti WiZ 13 B120 violetti" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="12">0,12,1,0,2,120,3,0,4,0,5,12</FixtureVal>
   </Function>
-  <Function ID="95" Type="Scene" Name="Tähti WiZ 14 B70" Path="Tunnelma/osat">
+  <Function ID="96" Type="Scene" Name="Tähti WiZ 14 B70" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="13">0,0,1,0,2,70,3,0,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="96" Type="Scene" Name="Tähti WiZ 14 B110" Path="Tunnelma/osat">
+  <Function ID="97" Type="Scene" Name="Tähti WiZ 14 B110" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="13">0,0,1,0,2,110,3,0,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="97" Type="Scene" Name="Tähti WiZ 14 B150" Path="Tunnelma/osat">
+  <Function ID="98" Type="Scene" Name="Tähti WiZ 14 B150" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="13">0,0,1,0,2,150,3,0,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="98" Type="Scene" Name="Tähti WiZ 14 B120 violetti" Path="Tunnelma/osat">
+  <Function ID="99" Type="Scene" Name="Tähti WiZ 14 B120 violetti" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="13">0,12,1,0,2,120,3,0,4,0,5,12</FixtureVal>
   </Function>
-  <Function ID="99" Type="Scene" Name="Tähti WiZ 15 B70" Path="Tunnelma/osat">
+  <Function ID="100" Type="Scene" Name="Tähti WiZ 15 B70" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="14">0,0,1,0,2,70,3,0,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="100" Type="Scene" Name="Tähti WiZ 15 B110" Path="Tunnelma/osat">
+  <Function ID="101" Type="Scene" Name="Tähti WiZ 15 B110" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="14">0,0,1,0,2,110,3,0,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="101" Type="Scene" Name="Tähti WiZ 15 B150" Path="Tunnelma/osat">
+  <Function ID="102" Type="Scene" Name="Tähti WiZ 15 B150" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="14">0,0,1,0,2,150,3,0,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="102" Type="Scene" Name="Tähti WiZ 15 B120 violetti" Path="Tunnelma/osat">
+  <Function ID="103" Type="Scene" Name="Tähti WiZ 15 B120 violetti" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="14">0,12,1,0,2,120,3,0,4,0,5,12</FixtureVal>
   </Function>
-  <Function ID="103" Type="Scene" Name="Tähti WiZ 16 B70" Path="Tunnelma/osat">
+  <Function ID="104" Type="Scene" Name="Tähti WiZ 16 B70" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="15">0,0,1,0,2,70,3,0,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="104" Type="Scene" Name="Tähti WiZ 16 B110" Path="Tunnelma/osat">
+  <Function ID="105" Type="Scene" Name="Tähti WiZ 16 B110" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="15">0,0,1,0,2,110,3,0,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="105" Type="Scene" Name="Tähti WiZ 16 B150" Path="Tunnelma/osat">
+  <Function ID="106" Type="Scene" Name="Tähti WiZ 16 B150" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="15">0,0,1,0,2,150,3,0,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="106" Type="Scene" Name="Tähti WiZ 16 B120 violetti" Path="Tunnelma/osat">
+  <Function ID="107" Type="Scene" Name="Tähti WiZ 16 B120 violetti" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="15">0,12,1,0,2,120,3,0,4,0,5,12</FixtureVal>
   </Function>
-  <Function ID="107" Type="Scene" Name="Tähti WiZ 17 B70" Path="Tunnelma/osat">
+  <Function ID="108" Type="Scene" Name="Tähti WiZ 17 B70" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="16">0,0,1,0,2,70,3,0,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="108" Type="Scene" Name="Tähti WiZ 17 B110" Path="Tunnelma/osat">
+  <Function ID="109" Type="Scene" Name="Tähti WiZ 17 B110" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="16">0,0,1,0,2,110,3,0,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="109" Type="Scene" Name="Tähti WiZ 17 B150" Path="Tunnelma/osat">
+  <Function ID="110" Type="Scene" Name="Tähti WiZ 17 B150" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="16">0,0,1,0,2,150,3,0,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="110" Type="Scene" Name="Tähti WiZ 17 B120 violetti" Path="Tunnelma/osat">
+  <Function ID="111" Type="Scene" Name="Tähti WiZ 17 B120 violetti" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="16">0,12,1,0,2,120,3,0,4,0,5,12</FixtureVal>
   </Function>
-  <Function ID="111" Type="Scene" Name="Tähti WiZ 18 B70" Path="Tunnelma/osat">
+  <Function ID="112" Type="Scene" Name="Tähti WiZ 18 B70" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="17">0,0,1,0,2,70,3,0,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="112" Type="Scene" Name="Tähti WiZ 18 B110" Path="Tunnelma/osat">
+  <Function ID="113" Type="Scene" Name="Tähti WiZ 18 B110" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="17">0,0,1,0,2,110,3,0,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="113" Type="Scene" Name="Tähti WiZ 18 B150" Path="Tunnelma/osat">
+  <Function ID="114" Type="Scene" Name="Tähti WiZ 18 B150" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="17">0,0,1,0,2,150,3,0,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="114" Type="Scene" Name="Tähti WiZ 18 B120 violetti" Path="Tunnelma/osat">
+  <Function ID="115" Type="Scene" Name="Tähti WiZ 18 B120 violetti" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="17">0,12,1,0,2,120,3,0,4,0,5,12</FixtureVal>
   </Function>
-  <Function ID="115" Type="Scene" Name="Tähti WiZ 19 B70" Path="Tunnelma/osat">
+  <Function ID="116" Type="Scene" Name="Tähti WiZ 19 B70" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="18">0,0,1,0,2,70,3,0,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="116" Type="Scene" Name="Tähti WiZ 19 B110" Path="Tunnelma/osat">
+  <Function ID="117" Type="Scene" Name="Tähti WiZ 19 B110" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="18">0,0,1,0,2,110,3,0,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="117" Type="Scene" Name="Tähti WiZ 19 B150" Path="Tunnelma/osat">
+  <Function ID="118" Type="Scene" Name="Tähti WiZ 19 B150" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="18">0,0,1,0,2,150,3,0,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="118" Type="Scene" Name="Tähti WiZ 19 B120 violetti" Path="Tunnelma/osat">
+  <Function ID="119" Type="Scene" Name="Tähti WiZ 19 B120 violetti" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="18">0,12,1,0,2,120,3,0,4,0,5,12</FixtureVal>
   </Function>
-  <Function ID="119" Type="Scene" Name="Tähti WiZ 20 B70" Path="Tunnelma/osat">
+  <Function ID="120" Type="Scene" Name="Tähti WiZ 20 B70" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="19">0,0,1,0,2,70,3,0,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="120" Type="Scene" Name="Tähti WiZ 20 B110" Path="Tunnelma/osat">
+  <Function ID="121" Type="Scene" Name="Tähti WiZ 20 B110" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="19">0,0,1,0,2,110,3,0,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="121" Type="Scene" Name="Tähti WiZ 20 B150" Path="Tunnelma/osat">
+  <Function ID="122" Type="Scene" Name="Tähti WiZ 20 B150" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="19">0,0,1,0,2,150,3,0,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="122" Type="Scene" Name="Tähti WiZ 20 B120 violetti" Path="Tunnelma/osat">
+  <Function ID="123" Type="Scene" Name="Tähti WiZ 20 B120 violetti" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="19">0,12,1,0,2,120,3,0,4,0,5,12</FixtureVal>
   </Function>
-  <Function ID="123" Type="Chaser" Name="Tähdet A" Path="Tunnelma/osat">
+  <Function ID="124" Type="Scene" Name="Värinä sininen kenttä 01" Path="Tunnelma/osat">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="0">0,0,1,0,2,10,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="1">0,0,1,0,2,35,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="2">0,0,1,0,2,140,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="3">0,0,1,0,2,140,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="4">0,0,1,0,2,60,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="5">0,0,1,0,2,60,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="6">0,0,1,0,2,140,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="7">0,0,1,0,2,140,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="8">0,0,1,0,2,90,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="9">0,0,1,0,2,10,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="10">0,0,1,0,2,20,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="11">0,0,1,0,2,90,3,0,4,0,5,15</FixtureVal>
+   <FixtureVal ID="12">0,0,1,0,2,10,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="13">0,0,1,0,2,60,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="14">0,0,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="15">0,0,1,0,2,60,3,0,4,0,5,15</FixtureVal>
+   <FixtureVal ID="16">0,0,1,0,2,140,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="17">0,0,1,0,2,35,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="18">0,0,1,0,2,35,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="19">0,0,1,0,2,140,3,0,4,0,5,0</FixtureVal>
+  </Function>
+  <Function ID="125" Type="Scene" Name="Värinä sininen kenttä 02" Path="Tunnelma/osat">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="0">0,0,1,0,2,90,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="1">0,0,1,0,2,35,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="2">0,0,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="3">0,0,1,0,2,60,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="4">0,0,1,0,2,35,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="5">0,0,1,0,2,20,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="6">0,0,1,0,2,60,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="7">0,0,1,0,2,10,3,0,4,0,5,15</FixtureVal>
+   <FixtureVal ID="8">0,0,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="9">0,0,1,0,2,35,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="10">0,0,1,0,2,20,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="11">0,0,1,0,2,20,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="12">0,0,1,0,2,140,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="13">0,0,1,0,2,10,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="14">0,0,1,0,2,60,3,0,4,0,5,15</FixtureVal>
+   <FixtureVal ID="15">0,0,1,0,2,35,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="16">0,0,1,0,2,35,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="17">0,0,1,0,2,35,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="18">0,0,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="19">0,0,1,0,2,90,3,0,4,0,5,0</FixtureVal>
+  </Function>
+  <Function ID="126" Type="Scene" Name="Värinä sininen kenttä 03" Path="Tunnelma/osat">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="0">0,0,1,0,2,140,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="1">0,0,1,0,2,10,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="2">0,0,1,0,2,140,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="3">0,0,1,0,2,140,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="4">0,0,1,0,2,90,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="5">0,0,1,0,2,140,3,0,4,0,5,15</FixtureVal>
+   <FixtureVal ID="6">0,0,1,0,2,60,3,0,4,0,5,15</FixtureVal>
+   <FixtureVal ID="7">0,0,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="8">0,0,1,0,2,10,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="9">0,0,1,0,2,140,3,0,4,0,5,15</FixtureVal>
+   <FixtureVal ID="10">0,0,1,0,2,10,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="11">0,0,1,0,2,35,3,0,4,0,5,15</FixtureVal>
+   <FixtureVal ID="12">0,0,1,0,2,35,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="13">0,0,1,0,2,140,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="14">0,0,1,0,2,60,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="15">0,0,1,0,2,10,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="16">0,0,1,0,2,20,3,0,4,0,5,15</FixtureVal>
+   <FixtureVal ID="17">0,0,1,0,2,140,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="18">0,0,1,0,2,35,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="19">0,0,1,0,2,60,3,0,4,0,5,0</FixtureVal>
+  </Function>
+  <Function ID="127" Type="Scene" Name="Värinä sininen kenttä 04" Path="Tunnelma/osat">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="0">0,0,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="1">0,0,1,0,2,10,3,0,4,0,5,15</FixtureVal>
+   <FixtureVal ID="2">0,0,1,0,2,90,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="3">0,0,1,0,2,35,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="4">0,0,1,0,2,20,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="5">0,0,1,0,2,0,3,0,4,0,5,15</FixtureVal>
+   <FixtureVal ID="6">0,0,1,0,2,10,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="7">0,0,1,0,2,35,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="8">0,0,1,0,2,20,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="9">0,0,1,0,2,10,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="10">0,0,1,0,2,140,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="11">0,0,1,0,2,10,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="12">0,0,1,0,2,35,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="13">0,0,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="14">0,0,1,0,2,60,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="15">0,0,1,0,2,140,3,0,4,0,5,15</FixtureVal>
+   <FixtureVal ID="16">0,0,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="17">0,0,1,0,2,60,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="18">0,0,1,0,2,140,3,0,4,0,5,15</FixtureVal>
+   <FixtureVal ID="19">0,0,1,0,2,10,3,0,4,0,5,15</FixtureVal>
+  </Function>
+  <Function ID="128" Type="Scene" Name="Värinä sininen kenttä 05" Path="Tunnelma/osat">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="0">0,0,1,0,2,140,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="1">0,0,1,0,2,90,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="2">0,0,1,0,2,140,3,0,4,0,5,15</FixtureVal>
+   <FixtureVal ID="3">0,0,1,0,2,35,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="4">0,0,1,0,2,20,3,0,4,0,5,15</FixtureVal>
+   <FixtureVal ID="5">0,0,1,0,2,20,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="6">0,0,1,0,2,10,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="7">0,0,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="8">0,0,1,0,2,90,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="9">0,0,1,0,2,0,3,0,4,0,5,15</FixtureVal>
+   <FixtureVal ID="10">0,0,1,0,2,20,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="11">0,0,1,0,2,10,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="12">0,0,1,0,2,35,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="13">0,0,1,0,2,60,3,0,4,0,5,15</FixtureVal>
+   <FixtureVal ID="14">0,0,1,0,2,140,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="15">0,0,1,0,2,60,3,0,4,0,5,15</FixtureVal>
+   <FixtureVal ID="16">0,0,1,0,2,20,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="17">0,0,1,0,2,20,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="18">0,0,1,0,2,20,3,0,4,0,5,15</FixtureVal>
+   <FixtureVal ID="19">0,0,1,0,2,90,3,0,4,0,5,0</FixtureVal>
+  </Function>
+  <Function ID="129" Type="Scene" Name="Värinä sininen kenttä 06" Path="Tunnelma/osat">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="0">0,0,1,0,2,140,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="1">0,0,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="2">0,0,1,0,2,20,3,0,4,0,5,15</FixtureVal>
+   <FixtureVal ID="3">0,0,1,0,2,35,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="4">0,0,1,0,2,10,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="5">0,0,1,0,2,35,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="6">0,0,1,0,2,140,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="7">0,0,1,0,2,35,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="8">0,0,1,0,2,20,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="9">0,0,1,0,2,60,3,0,4,0,5,15</FixtureVal>
+   <FixtureVal ID="10">0,0,1,0,2,60,3,0,4,0,5,15</FixtureVal>
+   <FixtureVal ID="11">0,0,1,0,2,20,3,0,4,0,5,15</FixtureVal>
+   <FixtureVal ID="12">0,0,1,0,2,60,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="13">0,0,1,0,2,0,3,0,4,0,5,15</FixtureVal>
+   <FixtureVal ID="14">0,0,1,0,2,20,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="15">0,0,1,0,2,35,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="16">0,0,1,0,2,60,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="17">0,0,1,0,2,60,3,0,4,0,5,15</FixtureVal>
+   <FixtureVal ID="18">0,0,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="19">0,0,1,0,2,35,3,0,4,0,5,0</FixtureVal>
+  </Function>
+  <Function ID="130" Type="Scene" Name="Värinä sininen kenttä 07" Path="Tunnelma/osat">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="0">0,0,1,0,2,60,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="1">0,0,1,0,2,90,3,0,4,0,5,15</FixtureVal>
+   <FixtureVal ID="2">0,0,1,0,2,0,3,0,4,0,5,15</FixtureVal>
+   <FixtureVal ID="3">0,0,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="4">0,0,1,0,2,20,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="5">0,0,1,0,2,10,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="6">0,0,1,0,2,10,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="7">0,0,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="8">0,0,1,0,2,35,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="9">0,0,1,0,2,35,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="10">0,0,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="11">0,0,1,0,2,60,3,0,4,0,5,15</FixtureVal>
+   <FixtureVal ID="12">0,0,1,0,2,60,3,0,4,0,5,15</FixtureVal>
+   <FixtureVal ID="13">0,0,1,0,2,10,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="14">0,0,1,0,2,10,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="15">0,0,1,0,2,60,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="16">0,0,1,0,2,140,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="17">0,0,1,0,2,10,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="18">0,0,1,0,2,60,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="19">0,0,1,0,2,90,3,0,4,0,5,15</FixtureVal>
+  </Function>
+  <Function ID="131" Type="Scene" Name="Värinä sininen kenttä 08" Path="Tunnelma/osat">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="0">0,0,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="1">0,0,1,0,2,60,3,0,4,0,5,15</FixtureVal>
+   <FixtureVal ID="2">0,0,1,0,2,90,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="3">0,0,1,0,2,60,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="4">0,0,1,0,2,0,3,0,4,0,5,15</FixtureVal>
+   <FixtureVal ID="5">0,0,1,0,2,35,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="6">0,0,1,0,2,90,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="7">0,0,1,0,2,20,3,0,4,0,5,15</FixtureVal>
+   <FixtureVal ID="8">0,0,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="9">0,0,1,0,2,90,3,0,4,0,5,15</FixtureVal>
+   <FixtureVal ID="10">0,0,1,0,2,20,3,0,4,0,5,15</FixtureVal>
+   <FixtureVal ID="11">0,0,1,0,2,35,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="12">0,0,1,0,2,60,3,0,4,0,5,15</FixtureVal>
+   <FixtureVal ID="13">0,0,1,0,2,20,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="14">0,0,1,0,2,35,3,0,4,0,5,15</FixtureVal>
+   <FixtureVal ID="15">0,0,1,0,2,0,3,0,4,0,5,15</FixtureVal>
+   <FixtureVal ID="16">0,0,1,0,2,60,3,0,4,0,5,15</FixtureVal>
+   <FixtureVal ID="17">0,0,1,0,2,0,3,0,4,0,5,15</FixtureVal>
+   <FixtureVal ID="18">0,0,1,0,2,35,3,0,4,0,5,15</FixtureVal>
+   <FixtureVal ID="19">0,0,1,0,2,60,3,0,4,0,5,0</FixtureVal>
+  </Function>
+  <Function ID="132" Type="Chaser" Name="Värinä sininen" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>Random</RunOrder>
    <SpeedModes FadeIn="PerStep" FadeOut="PerStep" Duration="PerStep"/>
-   <Step Number="0" FadeIn="3750" Hold="2500" FadeOut="7500">58</Step>
-   <Step Number="1" FadeIn="6000" Hold="1250" FadeOut="7750">56</Step>
-   <Step Number="2" FadeIn="5500" Hold="2750" FadeOut="7750">96</Step>
-   <Step Number="3" FadeIn="5500" Hold="3500" FadeOut="8000">105</Step>
-   <Step Number="4" FadeIn="3250" Hold="500" FadeOut="4000">99</Step>
-   <Step Number="5" FadeIn="3500" Hold="750" FadeOut="7000">57</Step>
-   <Step Number="6" FadeIn="5750" Hold="3000" FadeOut="7250">44</Step>
-   <Step Number="7" FadeIn="3250" Hold="2000" FadeOut="5500">83</Step>
-   <Step Number="8" FadeIn="6000" Hold="1750" FadeOut="6500">87</Step>
-   <Step Number="9" FadeIn="5000" Hold="750" FadeOut="6000">108</Step>
-   <Step Number="10" FadeIn="4500" Hold="2500" FadeOut="5750">54</Step>
-   <Step Number="11" FadeIn="4250" Hold="1000" FadeOut="8000">79</Step>
-   <Step Number="12" FadeIn="2500" Hold="3250" FadeOut="6250">82</Step>
-   <Step Number="13" FadeIn="4250" Hold="2000" FadeOut="4000">89</Step>
-   <Step Number="14" FadeIn="6000" Hold="2750" FadeOut="7750">94</Step>
-   <Step Number="15" FadeIn="5750" Hold="750" FadeOut="6750">106</Step>
-   <Step Number="16" FadeIn="5500" Hold="3500" FadeOut="7250">107</Step>
-   <Step Number="17" FadeIn="6000" Hold="2500" FadeOut="5500">93</Step>
-   <Step Number="18" FadeIn="4750" Hold="2250" FadeOut="7500">96</Step>
-   <Step Number="19" FadeIn="5500" Hold="500" FadeOut="8000">109</Step>
-   <Step Number="20" FadeIn="5500" Hold="1000" FadeOut="3750">71</Step>
-   <Step Number="21" FadeIn="6000" Hold="3000" FadeOut="4250">109</Step>
-   <Step Number="22" FadeIn="4000" Hold="2250" FadeOut="4500">122</Step>
-   <Step Number="23" FadeIn="6000" Hold="1250" FadeOut="4250">104</Step>
-   <Step Number="24" FadeIn="5000" Hold="2250" FadeOut="7750">101</Step>
-   <Step Number="25" FadeIn="4500" Hold="2000" FadeOut="5750">75</Step>
-   <Step Number="26" FadeIn="5500" Hold="3000" FadeOut="7500">113</Step>
-   <Step Number="27" FadeIn="5500" Hold="2000" FadeOut="6750">104</Step>
-   <Step Number="28" FadeIn="3500" Hold="1500" FadeOut="3500">68</Step>
-   <Step Number="29" FadeIn="3000" Hold="3000" FadeOut="7000">47</Step>
-   <Step Number="30" FadeIn="6000" Hold="2250" FadeOut="6250">109</Step>
-   <Step Number="31" FadeIn="3500" Hold="3250" FadeOut="7250">68</Step>
-   <Step Number="32" FadeIn="4500" Hold="3500" FadeOut="7250">102</Step>
-   <Step Number="33" FadeIn="4500" Hold="3000" FadeOut="3750">98</Step>
-   <Step Number="34" FadeIn="3750" Hold="2250" FadeOut="4250">80</Step>
-   <Step Number="35" FadeIn="5250" Hold="3250" FadeOut="7500">99</Step>
-   <Step Number="36" FadeIn="4250" Hold="1000" FadeOut="6750">76</Step>
-   <Step Number="37" FadeIn="2750" Hold="3000" FadeOut="5500">104</Step>
-   <Step Number="38" FadeIn="3750" Hold="750" FadeOut="5000">106</Step>
-   <Step Number="39" FadeIn="3000" Hold="2250" FadeOut="3500">95</Step>
-   <Step Number="40" FadeIn="2500" Hold="2250" FadeOut="8000">54</Step>
-   <Step Number="41" FadeIn="6000" Hold="750" FadeOut="5000">112</Step>
-   <Step Number="42" FadeIn="2750" Hold="2750" FadeOut="3750">74</Step>
-   <Step Number="43" FadeIn="3500" Hold="3000" FadeOut="6250">112</Step>
-   <Step Number="44" FadeIn="2500" Hold="1750" FadeOut="8000">62</Step>
-   <Step Number="45" FadeIn="5500" Hold="2250" FadeOut="4500">116</Step>
-   <Step Number="46" FadeIn="3250" Hold="2250" FadeOut="8000">112</Step>
-   <Step Number="47" FadeIn="4750" Hold="3250" FadeOut="7500">59</Step>
-   <Step Number="48" FadeIn="2750" Hold="2000" FadeOut="4750">80</Step>
-   <Step Number="49" FadeIn="5500" Hold="3500" FadeOut="8000">60</Step>
-   <Step Number="50" FadeIn="4500" Hold="2000" FadeOut="6500">82</Step>
-   <Step Number="51" FadeIn="4500" Hold="3500" FadeOut="5000">62</Step>
-   <Step Number="52" FadeIn="2500" Hold="750" FadeOut="6500">91</Step>
-   <Step Number="53" FadeIn="2500" Hold="1750" FadeOut="6250">52</Step>
-   <Step Number="54" FadeIn="2500" Hold="2500" FadeOut="7250">46</Step>
-   <Step Number="55" FadeIn="5000" Hold="1500" FadeOut="7000">84</Step>
-   <Step Number="56" FadeIn="6000" Hold="750" FadeOut="7250">84</Step>
-   <Step Number="57" FadeIn="4750" Hold="2750" FadeOut="4750">102</Step>
-   <Step Number="58" FadeIn="4750" Hold="2500" FadeOut="5000">62</Step>
-   <Step Number="59" FadeIn="4750" Hold="1750" FadeOut="7000">98</Step>
-   <Step Number="60" FadeIn="3250" Hold="3000" FadeOut="4000">119</Step>
-   <Step Number="61" FadeIn="4000" Hold="500" FadeOut="5000">113</Step>
-   <Step Number="62" FadeIn="2500" Hold="3000" FadeOut="7750">65</Step>
-   <Step Number="63" FadeIn="4250" Hold="3500" FadeOut="5000">49</Step>
-   <Step Number="64" FadeIn="5250" Hold="3000" FadeOut="3500">104</Step>
-   <Step Number="65" FadeIn="5000" Hold="2500" FadeOut="5000">59</Step>
-   <Step Number="66" FadeIn="6000" Hold="1000" FadeOut="4750">109</Step>
+   <Step Number="0" FadeIn="110" Hold="250" FadeOut="0">127</Step>
+   <Step Number="1" FadeIn="210" Hold="600" FadeOut="0">127</Step>
+   <Step Number="2" FadeIn="160" Hold="350" FadeOut="0">129</Step>
+   <Step Number="3" FadeIn="110" Hold="300" FadeOut="0">125</Step>
+   <Step Number="4" FadeIn="110" Hold="700" FadeOut="0">125</Step>
+   <Step Number="5" FadeIn="60" Hold="350" FadeOut="0">124</Step>
+   <Step Number="6" FadeIn="210" Hold="400" FadeOut="0">126</Step>
+   <Step Number="7" FadeIn="110" Hold="400" FadeOut="0">128</Step>
+   <Step Number="8" FadeIn="160" Hold="700" FadeOut="0">131</Step>
+   <Step Number="9" FadeIn="160" Hold="700" FadeOut="0">128</Step>
+   <Step Number="10" FadeIn="160" Hold="850" FadeOut="0">129</Step>
+   <Step Number="11" FadeIn="60" Hold="850" FadeOut="0">126</Step>
+   <Step Number="12" FadeIn="60" Hold="700" FadeOut="0">126</Step>
+   <Step Number="13" FadeIn="110" Hold="450" FadeOut="0">130</Step>
+   <Step Number="14" FadeIn="160" Hold="400" FadeOut="0">125</Step>
+   <Step Number="15" FadeIn="110" Hold="400" FadeOut="0">126</Step>
+   <Step Number="16" FadeIn="60" Hold="450" FadeOut="0">130</Step>
+   <Step Number="17" FadeIn="210" Hold="650" FadeOut="0">129</Step>
+   <Step Number="18" FadeIn="110" Hold="300" FadeOut="0">129</Step>
+   <Step Number="19" FadeIn="110" Hold="600" FadeOut="0">131</Step>
+   <Step Number="20" FadeIn="160" Hold="850" FadeOut="0">127</Step>
+   <Step Number="21" FadeIn="110" Hold="500" FadeOut="0">126</Step>
+   <Step Number="22" FadeIn="210" Hold="800" FadeOut="0">125</Step>
+   <Step Number="23" FadeIn="110" Hold="250" FadeOut="0">131</Step>
   </Function>
-  <Function ID="124" Type="Chaser" Name="Tähdet B" Path="Tunnelma/osat">
+  <Function ID="133" Type="Chaser" Name="Tähdet A" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>Random</RunOrder>
    <SpeedModes FadeIn="PerStep" FadeOut="PerStep" Duration="PerStep"/>
-   <Step Number="0" FadeIn="6500" Hold="3000" FadeOut="8250">66</Step>
-   <Step Number="1" FadeIn="6750" Hold="1500" FadeOut="8000">111</Step>
-   <Step Number="2" FadeIn="4750" Hold="3750" FadeOut="6250">82</Step>
-   <Step Number="3" FadeIn="7000" Hold="4750" FadeOut="8250">76</Step>
-   <Step Number="4" FadeIn="7000" Hold="2250" FadeOut="7500">79</Step>
-   <Step Number="5" FadeIn="7250" Hold="4500" FadeOut="5750">109</Step>
-   <Step Number="6" FadeIn="7500" Hold="3000" FadeOut="5750">110</Step>
-   <Step Number="7" FadeIn="5250" Hold="1000" FadeOut="5500">70</Step>
-   <Step Number="8" FadeIn="6000" Hold="4250" FadeOut="9250">101</Step>
-   <Step Number="9" FadeIn="3500" Hold="3750" FadeOut="6250">66</Step>
-   <Step Number="10" FadeIn="7750" Hold="2500" FadeOut="5750">88</Step>
-   <Step Number="11" FadeIn="5500" Hold="2500" FadeOut="9500">122</Step>
-   <Step Number="12" FadeIn="8000" Hold="3000" FadeOut="9250">80</Step>
-   <Step Number="13" FadeIn="4250" Hold="3000" FadeOut="5750">59</Step>
-   <Step Number="14" FadeIn="4750" Hold="1750" FadeOut="5250">98</Step>
-   <Step Number="15" FadeIn="4750" Hold="1750" FadeOut="9000">88</Step>
-   <Step Number="16" FadeIn="5500" Hold="1500" FadeOut="7250">83</Step>
-   <Step Number="17" FadeIn="4750" Hold="3000" FadeOut="7000">83</Step>
-   <Step Number="18" FadeIn="3500" Hold="4250" FadeOut="7000">51</Step>
-   <Step Number="19" FadeIn="3500" Hold="1250" FadeOut="5750">96</Step>
-   <Step Number="20" FadeIn="3500" Hold="3250" FadeOut="5750">73</Step>
-   <Step Number="21" FadeIn="7750" Hold="3750" FadeOut="7500">55</Step>
-   <Step Number="22" FadeIn="3750" Hold="4000" FadeOut="7500">101</Step>
-   <Step Number="23" FadeIn="5000" Hold="4500" FadeOut="8250">120</Step>
-   <Step Number="24" FadeIn="6250" Hold="5000" FadeOut="7000">58</Step>
-   <Step Number="25" FadeIn="5750" Hold="3750" FadeOut="5250">92</Step>
-   <Step Number="26" FadeIn="3500" Hold="3250" FadeOut="7500">98</Step>
-   <Step Number="27" FadeIn="4250" Hold="3250" FadeOut="8250">80</Step>
-   <Step Number="28" FadeIn="8000" Hold="1000" FadeOut="9250">83</Step>
-   <Step Number="29" FadeIn="5000" Hold="1250" FadeOut="5750">86</Step>
-   <Step Number="30" FadeIn="4250" Hold="1750" FadeOut="5250">63</Step>
-   <Step Number="31" FadeIn="7500" Hold="3750" FadeOut="9750">59</Step>
-   <Step Number="32" FadeIn="3500" Hold="4250" FadeOut="9500">81</Step>
-   <Step Number="33" FadeIn="6250" Hold="4250" FadeOut="8000">59</Step>
-   <Step Number="34" FadeIn="5250" Hold="4250" FadeOut="6750">91</Step>
-   <Step Number="35" FadeIn="4750" Hold="1000" FadeOut="9250">59</Step>
-   <Step Number="36" FadeIn="6500" Hold="3000" FadeOut="6000">114</Step>
-   <Step Number="37" FadeIn="3500" Hold="1000" FadeOut="7000">72</Step>
-   <Step Number="38" FadeIn="7250" Hold="4250" FadeOut="7000">112</Step>
-   <Step Number="39" FadeIn="4500" Hold="1500" FadeOut="6250">83</Step>
-   <Step Number="40" FadeIn="3750" Hold="5000" FadeOut="7000">113</Step>
-   <Step Number="41" FadeIn="7500" Hold="3500" FadeOut="5250">86</Step>
-   <Step Number="42" FadeIn="5250" Hold="4750" FadeOut="5250">44</Step>
-   <Step Number="43" FadeIn="7500" Hold="2000" FadeOut="8000">71</Step>
-   <Step Number="44" FadeIn="5250" Hold="3000" FadeOut="7500">89</Step>
-   <Step Number="45" FadeIn="6250" Hold="3750" FadeOut="8500">68</Step>
-   <Step Number="46" FadeIn="7750" Hold="4750" FadeOut="9500">101</Step>
-   <Step Number="47" FadeIn="5000" Hold="2250" FadeOut="10000">82</Step>
-   <Step Number="48" FadeIn="4500" Hold="4750" FadeOut="5000">95</Step>
-   <Step Number="49" FadeIn="7500" Hold="4250" FadeOut="5250">88</Step>
-   <Step Number="50" FadeIn="4000" Hold="3250" FadeOut="7750">65</Step>
-   <Step Number="51" FadeIn="5500" Hold="2000" FadeOut="5750">112</Step>
-   <Step Number="52" FadeIn="7750" Hold="2500" FadeOut="9500">45</Step>
+   <Step Number="0" FadeIn="2900" Hold="1650" FadeOut="2700">80</Step>
+   <Step Number="1" FadeIn="3200" Hold="1250" FadeOut="4500">54</Step>
+   <Step Number="2" FadeIn="3300" Hold="450" FadeOut="3150">69</Step>
+   <Step Number="3" FadeIn="2850" Hold="1950" FadeOut="2300">109</Step>
+   <Step Number="4" FadeIn="1900" Hold="1600" FadeOut="3850">45</Step>
+   <Step Number="5" FadeIn="2350" Hold="1050" FadeOut="2600">106</Step>
+   <Step Number="6" FadeIn="1550" Hold="1350" FadeOut="1800">115</Step>
+   <Step Number="7" FadeIn="3100" Hold="550" FadeOut="2450">89</Step>
+   <Step Number="8" FadeIn="1550" Hold="1550" FadeOut="2700">91</Step>
+   <Step Number="9" FadeIn="1900" Hold="1050" FadeOut="1850">89</Step>
+   <Step Number="10" FadeIn="1500" Hold="1150" FadeOut="3450">55</Step>
+   <Step Number="11" FadeIn="2650" Hold="950" FadeOut="2200">70</Step>
+   <Step Number="12" FadeIn="2850" Hold="1550" FadeOut="1650">91</Step>
+   <Step Number="13" FadeIn="1850" Hold="500" FadeOut="1800">93</Step>
+   <Step Number="14" FadeIn="2250" Hold="600" FadeOut="1700">70</Step>
+   <Step Number="15" FadeIn="1300" Hold="700" FadeOut="1550">90</Step>
+   <Step Number="16" FadeIn="1550" Hold="1200" FadeOut="4200">118</Step>
+   <Step Number="17" FadeIn="2850" Hold="1750" FadeOut="4450">93</Step>
+   <Step Number="18" FadeIn="2950" Hold="1550" FadeOut="4200">112</Step>
+   <Step Number="19" FadeIn="1900" Hold="1050" FadeOut="1950">98</Step>
+   <Step Number="20" FadeIn="3100" Hold="1500" FadeOut="3150">79</Step>
+   <Step Number="21" FadeIn="2300" Hold="450" FadeOut="2050">73</Step>
+   <Step Number="22" FadeIn="1700" Hold="1850" FadeOut="2850">93</Step>
+   <Step Number="23" FadeIn="2400" Hold="1350" FadeOut="2100">51</Step>
+   <Step Number="24" FadeIn="3000" Hold="1750" FadeOut="3050">96</Step>
+   <Step Number="25" FadeIn="3150" Hold="400" FadeOut="2400">107</Step>
+   <Step Number="26" FadeIn="2350" Hold="1300" FadeOut="3850">55</Step>
+   <Step Number="27" FadeIn="2600" Hold="1100" FadeOut="2500">52</Step>
+   <Step Number="28" FadeIn="2450" Hold="1400" FadeOut="2100">72</Step>
+   <Step Number="29" FadeIn="2950" Hold="850" FadeOut="2850">119</Step>
+   <Step Number="30" FadeIn="2750" Hold="800" FadeOut="3450">72</Step>
+   <Step Number="31" FadeIn="2250" Hold="1650" FadeOut="1550">51</Step>
+   <Step Number="32" FadeIn="2900" Hold="1050" FadeOut="3050">99</Step>
+   <Step Number="33" FadeIn="2800" Hold="300" FadeOut="3500">82</Step>
+   <Step Number="34" FadeIn="1850" Hold="1500" FadeOut="2000">60</Step>
+   <Step Number="35" FadeIn="1850" Hold="1600" FadeOut="2450">92</Step>
+   <Step Number="36" FadeIn="2650" Hold="1200" FadeOut="3550">113</Step>
+   <Step Number="37" FadeIn="1600" Hold="600" FadeOut="3450">71</Step>
+   <Step Number="38" FadeIn="2450" Hold="400" FadeOut="2350">104</Step>
+   <Step Number="39" FadeIn="1300" Hold="1300" FadeOut="2300">87</Step>
+   <Step Number="40" FadeIn="3450" Hold="650" FadeOut="2800">44</Step>
+   <Step Number="41" FadeIn="2500" Hold="1800" FadeOut="1650">111</Step>
+   <Step Number="42" FadeIn="2300" Hold="950" FadeOut="4350">60</Step>
+   <Step Number="43" FadeIn="1350" Hold="2000" FadeOut="1700">80</Step>
+   <Step Number="44" FadeIn="2700" Hold="750" FadeOut="3450">94</Step>
+   <Step Number="45" FadeIn="3350" Hold="1550" FadeOut="2850">108</Step>
+   <Step Number="46" FadeIn="1850" Hold="950" FadeOut="3450">53</Step>
+   <Step Number="47" FadeIn="1600" Hold="1600" FadeOut="2350">59</Step>
+   <Step Number="48" FadeIn="1300" Hold="1750" FadeOut="2100">53</Step>
+   <Step Number="49" FadeIn="3150" Hold="1350" FadeOut="1500">45</Step>
+   <Step Number="50" FadeIn="2250" Hold="1250" FadeOut="1900">48</Step>
+   <Step Number="51" FadeIn="3450" Hold="1200" FadeOut="3150">93</Step>
+   <Step Number="52" FadeIn="1800" Hold="1200" FadeOut="3600">114</Step>
+   <Step Number="53" FadeIn="3150" Hold="550" FadeOut="1750">89</Step>
+   <Step Number="54" FadeIn="1550" Hold="1550" FadeOut="3850">89</Step>
+   <Step Number="55" FadeIn="1400" Hold="300" FadeOut="4150">90</Step>
+   <Step Number="56" FadeIn="2650" Hold="1850" FadeOut="4200">79</Step>
+   <Step Number="57" FadeIn="3000" Hold="1850" FadeOut="3450">100</Step>
+   <Step Number="58" FadeIn="2250" Hold="1050" FadeOut="2600">70</Step>
+   <Step Number="59" FadeIn="3400" Hold="850" FadeOut="4400">46</Step>
+   <Step Number="60" FadeIn="3350" Hold="450" FadeOut="3500">92</Step>
+   <Step Number="61" FadeIn="2200" Hold="750" FadeOut="4500">96</Step>
+   <Step Number="62" FadeIn="3450" Hold="700" FadeOut="2050">69</Step>
+   <Step Number="63" FadeIn="2050" Hold="650" FadeOut="1850">102</Step>
+   <Step Number="64" FadeIn="2650" Hold="400" FadeOut="2350">59</Step>
+   <Step Number="65" FadeIn="3450" Hold="1100" FadeOut="3850">47</Step>
+   <Step Number="66" FadeIn="3200" Hold="900" FadeOut="3850">57</Step>
   </Function>
-  <Function ID="125" Type="Chaser" Name="Tähdet C (harva)" Path="Tunnelma/osat">
+  <Function ID="134" Type="Chaser" Name="Tähdet B" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>Random</RunOrder>
    <SpeedModes FadeIn="PerStep" FadeOut="PerStep" Duration="PerStep"/>
-   <Step Number="0" FadeIn="9500" Hold="2250" FadeOut="9000">82</Step>
-   <Step Number="1" FadeIn="9250" Hold="6000" FadeOut="11000">91</Step>
-   <Step Number="2" FadeIn="9000" Hold="2750" FadeOut="6500">63</Step>
-   <Step Number="3" FadeIn="8000" Hold="4500" FadeOut="10250">61</Step>
-   <Step Number="4" FadeIn="7250" Hold="2250" FadeOut="11750">76</Step>
-   <Step Number="5" FadeIn="6500" Hold="3250" FadeOut="8250">118</Step>
-   <Step Number="6" FadeIn="9250" Hold="4250" FadeOut="8750">80</Step>
-   <Step Number="7" FadeIn="8000" Hold="3500" FadeOut="11750">60</Step>
-   <Step Number="8" FadeIn="9750" Hold="5750" FadeOut="9250">44</Step>
-   <Step Number="9" FadeIn="9250" Hold="3250" FadeOut="11750">88</Step>
-   <Step Number="10" FadeIn="5000" Hold="3250" FadeOut="8500">109</Step>
-   <Step Number="11" FadeIn="6000" Hold="3250" FadeOut="6000">112</Step>
-   <Step Number="12" FadeIn="9000" Hold="2000" FadeOut="8750">57</Step>
-   <Step Number="13" FadeIn="7750" Hold="4250" FadeOut="7500">51</Step>
-   <Step Number="14" FadeIn="6000" Hold="3750" FadeOut="7000">111</Step>
-   <Step Number="15" FadeIn="7500" Hold="5750" FadeOut="6750">56</Step>
-   <Step Number="16" FadeIn="8000" Hold="4000" FadeOut="10750">52</Step>
-   <Step Number="17" FadeIn="10000" Hold="2750" FadeOut="8750">81</Step>
-   <Step Number="18" FadeIn="8750" Hold="2750" FadeOut="10250">103</Step>
-   <Step Number="19" FadeIn="6750" Hold="4750" FadeOut="11250">109</Step>
-   <Step Number="20" FadeIn="9500" Hold="4750" FadeOut="6500">101</Step>
-   <Step Number="21" FadeIn="5500" Hold="5750" FadeOut="12000">51</Step>
-   <Step Number="22" FadeIn="7000" Hold="3750" FadeOut="7250">82</Step>
-   <Step Number="23" FadeIn="8250" Hold="6000" FadeOut="10250">84</Step>
-   <Step Number="24" FadeIn="7500" Hold="5750" FadeOut="9000">85</Step>
-   <Step Number="25" FadeIn="6250" Hold="3500" FadeOut="9500">83</Step>
-   <Step Number="26" FadeIn="7750" Hold="4750" FadeOut="9250">71</Step>
-   <Step Number="27" FadeIn="8000" Hold="3500" FadeOut="7000">118</Step>
-   <Step Number="28" FadeIn="9500" Hold="3000" FadeOut="9250">99</Step>
-   <Step Number="29" FadeIn="7500" Hold="2750" FadeOut="8500">77</Step>
-   <Step Number="30" FadeIn="8500" Hold="4000" FadeOut="7000">77</Step>
-   <Step Number="31" FadeIn="10000" Hold="4000" FadeOut="7750">112</Step>
-   <Step Number="32" FadeIn="6000" Hold="2750" FadeOut="8000">85</Step>
-   <Step Number="33" FadeIn="9500" Hold="5500" FadeOut="11000">80</Step>
-   <Step Number="34" FadeIn="8000" Hold="2000" FadeOut="10250">94</Step>
-   <Step Number="35" FadeIn="8250" Hold="4500" FadeOut="6750">85</Step>
-   <Step Number="36" FadeIn="10000" Hold="6000" FadeOut="7500">106</Step>
-   <Step Number="37" FadeIn="7750" Hold="4500" FadeOut="6250">97</Step>
-   <Step Number="38" FadeIn="6250" Hold="2000" FadeOut="8000">94</Step>
-   <Step Number="39" FadeIn="7000" Hold="3000" FadeOut="8500">114</Step>
-   <Step Number="40" FadeIn="10000" Hold="5250" FadeOut="12000">117</Step>
+   <Step Number="0" FadeIn="2550" Hold="1200" FadeOut="2500">122</Step>
+   <Step Number="1" FadeIn="3050" Hold="2250" FadeOut="4600">111</Step>
+   <Step Number="2" FadeIn="3400" Hold="1450" FadeOut="5050">80</Step>
+   <Step Number="3" FadeIn="4450" Hold="2400" FadeOut="5350">50</Step>
+   <Step Number="4" FadeIn="3500" Hold="2500" FadeOut="4050">102</Step>
+   <Step Number="5" FadeIn="3250" Hold="1400" FadeOut="2750">96</Step>
+   <Step Number="6" FadeIn="1850" Hold="950" FadeOut="3300">67</Step>
+   <Step Number="7" FadeIn="3850" Hold="1950" FadeOut="2200">45</Step>
+   <Step Number="8" FadeIn="4050" Hold="1000" FadeOut="3750">59</Step>
+   <Step Number="9" FadeIn="2200" Hold="500" FadeOut="4950">77</Step>
+   <Step Number="10" FadeIn="2800" Hold="1900" FadeOut="5400">102</Step>
+   <Step Number="11" FadeIn="2950" Hold="1300" FadeOut="2200">52</Step>
+   <Step Number="12" FadeIn="4250" Hold="2500" FadeOut="3550">90</Step>
+   <Step Number="13" FadeIn="4300" Hold="2450" FadeOut="2000">96</Step>
+   <Step Number="14" FadeIn="2050" Hold="850" FadeOut="5200">111</Step>
+   <Step Number="15" FadeIn="2850" Hold="1700" FadeOut="2050">95</Step>
+   <Step Number="16" FadeIn="2550" Hold="1900" FadeOut="2800">61</Step>
+   <Step Number="17" FadeIn="2150" Hold="1200" FadeOut="3050">105</Step>
+   <Step Number="18" FadeIn="3750" Hold="1800" FadeOut="5100">112</Step>
+   <Step Number="19" FadeIn="4450" Hold="2200" FadeOut="5200">48</Step>
+   <Step Number="20" FadeIn="1900" Hold="600" FadeOut="3150">53</Step>
+   <Step Number="21" FadeIn="3150" Hold="1550" FadeOut="5250">66</Step>
+   <Step Number="22" FadeIn="3650" Hold="2450" FadeOut="2400">98</Step>
+   <Step Number="23" FadeIn="3050" Hold="2150" FadeOut="3750">79</Step>
+   <Step Number="24" FadeIn="4200" Hold="750" FadeOut="4100">52</Step>
+   <Step Number="25" FadeIn="3000" Hold="2450" FadeOut="3750">84</Step>
+   <Step Number="26" FadeIn="2500" Hold="1150" FadeOut="5500">117</Step>
+   <Step Number="27" FadeIn="3200" Hold="1200" FadeOut="3500">49</Step>
+   <Step Number="28" FadeIn="3200" Hold="1000" FadeOut="3200">69</Step>
+   <Step Number="29" FadeIn="2300" Hold="2350" FadeOut="5100">58</Step>
+   <Step Number="30" FadeIn="2100" Hold="1450" FadeOut="4600">95</Step>
+   <Step Number="31" FadeIn="4500" Hold="1900" FadeOut="4300">51</Step>
+   <Step Number="32" FadeIn="3200" Hold="1900" FadeOut="3700">74</Step>
+   <Step Number="33" FadeIn="4450" Hold="2200" FadeOut="3850">52</Step>
+   <Step Number="34" FadeIn="3100" Hold="2250" FadeOut="4400">91</Step>
+   <Step Number="35" FadeIn="4450" Hold="1050" FadeOut="3100">68</Step>
+   <Step Number="36" FadeIn="3750" Hold="1400" FadeOut="5200">58</Step>
+   <Step Number="37" FadeIn="4100" Hold="1450" FadeOut="4800">106</Step>
+   <Step Number="38" FadeIn="2450" Hold="1800" FadeOut="4550">83</Step>
+   <Step Number="39" FadeIn="3450" Hold="1550" FadeOut="4150">114</Step>
+   <Step Number="40" FadeIn="1950" Hold="2150" FadeOut="4700">103</Step>
+   <Step Number="41" FadeIn="3200" Hold="1500" FadeOut="4550">106</Step>
+   <Step Number="42" FadeIn="3750" Hold="2250" FadeOut="2050">122</Step>
+   <Step Number="43" FadeIn="4500" Hold="1350" FadeOut="3350">62</Step>
+   <Step Number="44" FadeIn="2400" Hold="750" FadeOut="3550">73</Step>
+   <Step Number="45" FadeIn="3100" Hold="2350" FadeOut="4450">70</Step>
+   <Step Number="46" FadeIn="3050" Hold="1150" FadeOut="4050">92</Step>
+   <Step Number="47" FadeIn="3000" Hold="600" FadeOut="3650">68</Step>
+   <Step Number="48" FadeIn="4500" Hold="2150" FadeOut="2850">67</Step>
+   <Step Number="49" FadeIn="3800" Hold="700" FadeOut="2850">99</Step>
+   <Step Number="50" FadeIn="2250" Hold="650" FadeOut="3950">61</Step>
+   <Step Number="51" FadeIn="4000" Hold="1350" FadeOut="3550">88</Step>
+   <Step Number="52" FadeIn="2300" Hold="2450" FadeOut="4500">66</Step>
   </Function>
-  <Function ID="126" Type="Collection" Name="Sininen tähtitaivas" Path="Tunnelma">
-   <Step Number="0">42</Step>
-   <Step Number="1">123</Step>
-   <Step Number="2">124</Step>
-   <Step Number="3">125</Step>
-  </Function>
-  <Function ID="127" Type="Scene" Name="Tyhjä tauko" Path="Tunnelma/osat">
+  <Function ID="135" Type="Chaser" Name="Tähdet C (harva)" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <Direction>Forward</Direction>
+   <RunOrder>Random</RunOrder>
+   <SpeedModes FadeIn="PerStep" FadeOut="PerStep" Duration="PerStep"/>
+   <Step Number="0" FadeIn="3650" Hold="2900" FadeOut="6300">59</Step>
+   <Step Number="1" FadeIn="4800" Hold="2450" FadeOut="5250">86</Step>
+   <Step Number="2" FadeIn="5700" Hold="1100" FadeOut="4000">113</Step>
+   <Step Number="3" FadeIn="3800" Hold="1150" FadeOut="6250">112</Step>
+   <Step Number="4" FadeIn="3200" Hold="1550" FadeOut="4400">109</Step>
+   <Step Number="5" FadeIn="3100" Hold="1650" FadeOut="5250">103</Step>
+   <Step Number="6" FadeIn="2500" Hold="2450" FadeOut="5700">75</Step>
+   <Step Number="7" FadeIn="4650" Hold="2550" FadeOut="6550">84</Step>
+   <Step Number="8" FadeIn="5600" Hold="1950" FadeOut="6000">102</Step>
+   <Step Number="9" FadeIn="5400" Hold="2150" FadeOut="4050">44</Step>
+   <Step Number="10" FadeIn="5700" Hold="2950" FadeOut="5300">105</Step>
+   <Step Number="11" FadeIn="3600" Hold="1000" FadeOut="4600">83</Step>
+   <Step Number="12" FadeIn="3700" Hold="2250" FadeOut="4700">66</Step>
+   <Step Number="13" FadeIn="4450" Hold="2600" FadeOut="4050">90</Step>
+   <Step Number="14" FadeIn="2650" Hold="1850" FadeOut="5050">56</Step>
+   <Step Number="15" FadeIn="2750" Hold="1800" FadeOut="4150">63</Step>
+   <Step Number="16" FadeIn="5100" Hold="2350" FadeOut="5450">119</Step>
+   <Step Number="17" FadeIn="2900" Hold="2750" FadeOut="4100">88</Step>
+   <Step Number="18" FadeIn="4700" Hold="1100" FadeOut="6200">51</Step>
+   <Step Number="19" FadeIn="4450" Hold="1100" FadeOut="5700">54</Step>
+   <Step Number="20" FadeIn="5200" Hold="2800" FadeOut="6800">100</Step>
+   <Step Number="21" FadeIn="5550" Hold="2100" FadeOut="3300">72</Step>
+   <Step Number="22" FadeIn="2650" Hold="2900" FadeOut="7000">105</Step>
+   <Step Number="23" FadeIn="3700" Hold="2950" FadeOut="4050">86</Step>
+   <Step Number="24" FadeIn="5550" Hold="1900" FadeOut="4000">102</Step>
+   <Step Number="25" FadeIn="5500" Hold="2550" FadeOut="3100">82</Step>
+   <Step Number="26" FadeIn="3700" Hold="1550" FadeOut="5500">53</Step>
+   <Step Number="27" FadeIn="5550" Hold="1750" FadeOut="6450">61</Step>
+   <Step Number="28" FadeIn="5250" Hold="1150" FadeOut="5850">96</Step>
+   <Step Number="29" FadeIn="5300" Hold="2350" FadeOut="4850">73</Step>
+   <Step Number="30" FadeIn="2650" Hold="2250" FadeOut="3400">56</Step>
+   <Step Number="31" FadeIn="2800" Hold="1200" FadeOut="4300">94</Step>
+   <Step Number="32" FadeIn="4850" Hold="1800" FadeOut="3700">58</Step>
+   <Step Number="33" FadeIn="3150" Hold="2250" FadeOut="6700">112</Step>
+   <Step Number="34" FadeIn="3200" Hold="2350" FadeOut="6950">97</Step>
+   <Step Number="35" FadeIn="3250" Hold="1950" FadeOut="6100">103</Step>
+   <Step Number="36" FadeIn="3300" Hold="2500" FadeOut="3700">44</Step>
+   <Step Number="37" FadeIn="4750" Hold="1750" FadeOut="5200">120</Step>
+   <Step Number="38" FadeIn="4450" Hold="2450" FadeOut="5100">76</Step>
+   <Step Number="39" FadeIn="2800" Hold="2400" FadeOut="6700">63</Step>
+   <Step Number="40" FadeIn="3950" Hold="2100" FadeOut="6500">122</Step>
   </Function>
-  <Function ID="129" Type="Scene" Name="Oranssi WiZ 01 amber matala" Path="Tunnelma/osat">
+  <Function ID="136" Type="Chaser" Name="Kipinät ja värinä" Path="Tunnelma/osat">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <Direction>Forward</Direction>
+   <RunOrder>Random</RunOrder>
+   <SpeedModes FadeIn="PerStep" FadeOut="PerStep" Duration="PerStep"/>
+   <Step Number="0" FadeIn="80" Hold="100" FadeOut="950">54</Step>
+   <Step Number="1" FadeIn="80" Hold="250" FadeOut="850">98</Step>
+   <Step Number="2" FadeIn="130" Hold="350" FadeOut="600">78</Step>
+   <Step Number="3" FadeIn="130" Hold="400" FadeOut="1200">90</Step>
+   <Step Number="4" FadeIn="80" Hold="400" FadeOut="1150">78</Step>
+   <Step Number="5" FadeIn="180" Hold="350" FadeOut="950">114</Step>
+   <Step Number="6" FadeIn="80" Hold="350" FadeOut="600">70</Step>
+   <Step Number="7" FadeIn="80" Hold="300" FadeOut="1000">50</Step>
+   <Step Number="8" FadeIn="130" Hold="300" FadeOut="550">86</Step>
+   <Step Number="9" FadeIn="80" Hold="250" FadeOut="1050">54</Step>
+   <Step Number="10" FadeIn="80" Hold="400" FadeOut="1200">74</Step>
+   <Step Number="11" FadeIn="180" Hold="150" FadeOut="750">46</Step>
+   <Step Number="12" FadeIn="80" Hold="200" FadeOut="850">50</Step>
+   <Step Number="13" FadeIn="180" Hold="200" FadeOut="650">94</Step>
+   <Step Number="14" FadeIn="80" Hold="150" FadeOut="750">114</Step>
+   <Step Number="15" FadeIn="80" Hold="100" FadeOut="1050">46</Step>
+   <Step Number="16" FadeIn="180" Hold="150" FadeOut="1050">50</Step>
+   <Step Number="17" FadeIn="180" Hold="100" FadeOut="800">62</Step>
+   <Step Number="18" FadeIn="80" Hold="150" FadeOut="1150">90</Step>
+   <Step Number="19" FadeIn="80" Hold="100" FadeOut="1150">66</Step>
+   <Step Number="20" FadeIn="80" Hold="150" FadeOut="800">54</Step>
+   <Step Number="21" FadeIn="130" Hold="100" FadeOut="1000">86</Step>
+   <Step Number="22" FadeIn="180" Hold="200" FadeOut="500">58</Step>
+   <Step Number="23" FadeIn="80" Hold="350" FadeOut="550">50</Step>
+   <Step Number="24" FadeIn="180" Hold="300" FadeOut="1050">50</Step>
+   <Step Number="25" FadeIn="80" Hold="400" FadeOut="850">46</Step>
+   <Step Number="26" FadeIn="130" Hold="300" FadeOut="800">118</Step>
+   <Step Number="27" FadeIn="130" Hold="150" FadeOut="1100">86</Step>
+   <Step Number="28" FadeIn="80" Hold="200" FadeOut="1150">54</Step>
+   <Step Number="29" FadeIn="130" Hold="300" FadeOut="1050">62</Step>
+   <Step Number="30" FadeIn="0" Hold="7500" FadeOut="0">42</Step>
+   <Step Number="31" FadeIn="0" Hold="4000" FadeOut="0">42</Step>
+   <Step Number="32" FadeIn="0" Hold="3000" FadeOut="0">42</Step>
+   <Step Number="33" FadeIn="0" Hold="3000" FadeOut="0">42</Step>
+   <Step Number="34" FadeIn="0" Hold="3000" FadeOut="0">42</Step>
+   <Step Number="35" FadeIn="0" Hold="4500" FadeOut="0">42</Step>
+   <Step Number="36" FadeIn="0" Hold="8500" FadeOut="0">42</Step>
+   <Step Number="37" FadeIn="0" Hold="2000" FadeOut="0">42</Step>
+   <Step Number="38" FadeIn="0" Hold="4000" FadeOut="0">42</Step>
+   <Step Number="39" FadeIn="0" Hold="8000" FadeOut="0">42</Step>
+   <Step Number="40" FadeIn="0" Hold="8000" FadeOut="0">42</Step>
+   <Step Number="41" FadeIn="0" Hold="8000" FadeOut="0">42</Step>
+   <Step Number="42" FadeIn="0" Hold="4000" FadeOut="0">42</Step>
+   <Step Number="43" FadeIn="0" Hold="5500" FadeOut="0">42</Step>
+   <Step Number="44" FadeIn="0" Hold="4000" FadeOut="0">42</Step>
+   <Step Number="45" FadeIn="0" Hold="5500" FadeOut="0">42</Step>
+   <Step Number="46" FadeIn="0" Hold="7500" FadeOut="0">42</Step>
+   <Step Number="47" FadeIn="0" Hold="3500" FadeOut="0">42</Step>
+   <Step Number="48" FadeIn="0" Hold="3000" FadeOut="0">42</Step>
+   <Step Number="49" FadeIn="0" Hold="4500" FadeOut="0">42</Step>
+   <Step Number="50" FadeIn="0" Hold="5500" FadeOut="0">42</Step>
+   <Step Number="51" FadeIn="0" Hold="2500" FadeOut="0">42</Step>
+   <Step Number="52" FadeIn="0" Hold="7000" FadeOut="0">42</Step>
+   <Step Number="53" FadeIn="0" Hold="7500" FadeOut="0">42</Step>
+   <Step Number="54" FadeIn="0" Hold="6000" FadeOut="0">42</Step>
+   <Step Number="55" FadeIn="0" Hold="3000" FadeOut="0">42</Step>
+   <Step Number="56" FadeIn="0" Hold="5500" FadeOut="0">42</Step>
+   <Step Number="57" FadeIn="0" Hold="3000" FadeOut="0">42</Step>
+   <Step Number="58" FadeIn="0" Hold="6000" FadeOut="0">42</Step>
+   <Step Number="59" FadeIn="0" Hold="7500" FadeOut="0">42</Step>
+   <Step Number="60" FadeIn="300" Hold="3000" FadeOut="800">132</Step>
+   <Step Number="61" FadeIn="300" Hold="3000" FadeOut="800">132</Step>
+   <Step Number="62" FadeIn="300" Hold="6000" FadeOut="800">132</Step>
+  </Function>
+  <Function ID="137" Type="Collection" Name="Sininen tähtitaivas" Path="Tunnelma">
+   <Step Number="0">43</Step>
+   <Step Number="1">133</Step>
+   <Step Number="2">134</Step>
+   <Step Number="3">135</Step>
+   <Step Number="4">136</Step>
+  </Function>
+  <Function ID="139" Type="Scene" Name="Oranssi WiZ 01 amber matala" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="0">0,0,1,0,2,0,3,0,4,90,5,0</FixtureVal>
   </Function>
-  <Function ID="130" Type="Scene" Name="Oranssi WiZ 01 amber" Path="Tunnelma/osat">
+  <Function ID="140" Type="Scene" Name="Oranssi WiZ 01 amber" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="0">0,0,1,0,2,0,3,0,4,150,5,0</FixtureVal>
   </Function>
-  <Function ID="131" Type="Scene" Name="Oranssi WiZ 01 lämmin" Path="Tunnelma/osat">
+  <Function ID="141" Type="Scene" Name="Oranssi WiZ 01 lämmin" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="0">0,60,1,0,2,0,3,0,4,120,5,0</FixtureVal>
   </Function>
-  <Function ID="132" Type="Scene" Name="Oranssi WiZ 01 kupari" Path="Tunnelma/osat">
+  <Function ID="142" Type="Scene" Name="Oranssi WiZ 01 kupari" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="0">0,110,1,0,2,0,3,0,4,90,5,0</FixtureVal>
   </Function>
-  <Function ID="133" Type="Scene" Name="Oranssi WiZ 02 amber matala" Path="Tunnelma/osat">
+  <Function ID="143" Type="Scene" Name="Oranssi WiZ 02 amber matala" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="1">0,0,1,0,2,0,3,0,4,90,5,0</FixtureVal>
   </Function>
-  <Function ID="134" Type="Scene" Name="Oranssi WiZ 02 amber" Path="Tunnelma/osat">
+  <Function ID="144" Type="Scene" Name="Oranssi WiZ 02 amber" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="1">0,0,1,0,2,0,3,0,4,150,5,0</FixtureVal>
   </Function>
-  <Function ID="135" Type="Scene" Name="Oranssi WiZ 02 lämmin" Path="Tunnelma/osat">
+  <Function ID="145" Type="Scene" Name="Oranssi WiZ 02 lämmin" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="1">0,60,1,0,2,0,3,0,4,120,5,0</FixtureVal>
   </Function>
-  <Function ID="136" Type="Scene" Name="Oranssi WiZ 02 kupari" Path="Tunnelma/osat">
+  <Function ID="146" Type="Scene" Name="Oranssi WiZ 02 kupari" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="1">0,110,1,0,2,0,3,0,4,90,5,0</FixtureVal>
   </Function>
-  <Function ID="137" Type="Scene" Name="Oranssi WiZ 03 amber matala" Path="Tunnelma/osat">
+  <Function ID="147" Type="Scene" Name="Oranssi WiZ 03 amber matala" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="2">0,0,1,0,2,0,3,0,4,90,5,0</FixtureVal>
   </Function>
-  <Function ID="138" Type="Scene" Name="Oranssi WiZ 03 amber" Path="Tunnelma/osat">
+  <Function ID="148" Type="Scene" Name="Oranssi WiZ 03 amber" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="2">0,0,1,0,2,0,3,0,4,150,5,0</FixtureVal>
   </Function>
-  <Function ID="139" Type="Scene" Name="Oranssi WiZ 03 lämmin" Path="Tunnelma/osat">
+  <Function ID="149" Type="Scene" Name="Oranssi WiZ 03 lämmin" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="2">0,60,1,0,2,0,3,0,4,120,5,0</FixtureVal>
   </Function>
-  <Function ID="140" Type="Scene" Name="Oranssi WiZ 03 kupari" Path="Tunnelma/osat">
+  <Function ID="150" Type="Scene" Name="Oranssi WiZ 03 kupari" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="2">0,110,1,0,2,0,3,0,4,90,5,0</FixtureVal>
   </Function>
-  <Function ID="141" Type="Scene" Name="Oranssi WiZ 04 amber matala" Path="Tunnelma/osat">
+  <Function ID="151" Type="Scene" Name="Oranssi WiZ 04 amber matala" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="3">0,0,1,0,2,0,3,0,4,90,5,0</FixtureVal>
   </Function>
-  <Function ID="142" Type="Scene" Name="Oranssi WiZ 04 amber" Path="Tunnelma/osat">
+  <Function ID="152" Type="Scene" Name="Oranssi WiZ 04 amber" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="3">0,0,1,0,2,0,3,0,4,150,5,0</FixtureVal>
   </Function>
-  <Function ID="143" Type="Scene" Name="Oranssi WiZ 04 lämmin" Path="Tunnelma/osat">
+  <Function ID="153" Type="Scene" Name="Oranssi WiZ 04 lämmin" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="3">0,60,1,0,2,0,3,0,4,120,5,0</FixtureVal>
   </Function>
-  <Function ID="144" Type="Scene" Name="Oranssi WiZ 04 kupari" Path="Tunnelma/osat">
+  <Function ID="154" Type="Scene" Name="Oranssi WiZ 04 kupari" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="3">0,110,1,0,2,0,3,0,4,90,5,0</FixtureVal>
   </Function>
-  <Function ID="145" Type="Scene" Name="Oranssi WiZ 05 amber matala" Path="Tunnelma/osat">
+  <Function ID="155" Type="Scene" Name="Oranssi WiZ 05 amber matala" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="4">0,0,1,0,2,0,3,0,4,90,5,0</FixtureVal>
   </Function>
-  <Function ID="146" Type="Scene" Name="Oranssi WiZ 05 amber" Path="Tunnelma/osat">
+  <Function ID="156" Type="Scene" Name="Oranssi WiZ 05 amber" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="4">0,0,1,0,2,0,3,0,4,150,5,0</FixtureVal>
   </Function>
-  <Function ID="147" Type="Scene" Name="Oranssi WiZ 05 lämmin" Path="Tunnelma/osat">
+  <Function ID="157" Type="Scene" Name="Oranssi WiZ 05 lämmin" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="4">0,60,1,0,2,0,3,0,4,120,5,0</FixtureVal>
   </Function>
-  <Function ID="148" Type="Scene" Name="Oranssi WiZ 05 kupari" Path="Tunnelma/osat">
+  <Function ID="158" Type="Scene" Name="Oranssi WiZ 05 kupari" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="4">0,110,1,0,2,0,3,0,4,90,5,0</FixtureVal>
   </Function>
-  <Function ID="149" Type="Scene" Name="Oranssi WiZ 06 amber matala" Path="Tunnelma/osat">
+  <Function ID="159" Type="Scene" Name="Oranssi WiZ 06 amber matala" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="5">0,0,1,0,2,0,3,0,4,90,5,0</FixtureVal>
   </Function>
-  <Function ID="150" Type="Scene" Name="Oranssi WiZ 06 amber" Path="Tunnelma/osat">
+  <Function ID="160" Type="Scene" Name="Oranssi WiZ 06 amber" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="5">0,0,1,0,2,0,3,0,4,150,5,0</FixtureVal>
   </Function>
-  <Function ID="151" Type="Scene" Name="Oranssi WiZ 06 lämmin" Path="Tunnelma/osat">
+  <Function ID="161" Type="Scene" Name="Oranssi WiZ 06 lämmin" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="5">0,60,1,0,2,0,3,0,4,120,5,0</FixtureVal>
   </Function>
-  <Function ID="152" Type="Scene" Name="Oranssi WiZ 06 kupari" Path="Tunnelma/osat">
+  <Function ID="162" Type="Scene" Name="Oranssi WiZ 06 kupari" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="5">0,110,1,0,2,0,3,0,4,90,5,0</FixtureVal>
   </Function>
-  <Function ID="153" Type="Scene" Name="Oranssi WiZ 07 amber matala" Path="Tunnelma/osat">
+  <Function ID="163" Type="Scene" Name="Oranssi WiZ 07 amber matala" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="6">0,0,1,0,2,0,3,0,4,90,5,0</FixtureVal>
   </Function>
-  <Function ID="154" Type="Scene" Name="Oranssi WiZ 07 amber" Path="Tunnelma/osat">
+  <Function ID="164" Type="Scene" Name="Oranssi WiZ 07 amber" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="6">0,0,1,0,2,0,3,0,4,150,5,0</FixtureVal>
   </Function>
-  <Function ID="155" Type="Scene" Name="Oranssi WiZ 07 lämmin" Path="Tunnelma/osat">
+  <Function ID="165" Type="Scene" Name="Oranssi WiZ 07 lämmin" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="6">0,60,1,0,2,0,3,0,4,120,5,0</FixtureVal>
   </Function>
-  <Function ID="156" Type="Scene" Name="Oranssi WiZ 07 kupari" Path="Tunnelma/osat">
+  <Function ID="166" Type="Scene" Name="Oranssi WiZ 07 kupari" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="6">0,110,1,0,2,0,3,0,4,90,5,0</FixtureVal>
   </Function>
-  <Function ID="157" Type="Scene" Name="Oranssi WiZ 08 amber matala" Path="Tunnelma/osat">
+  <Function ID="167" Type="Scene" Name="Oranssi WiZ 08 amber matala" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="7">0,0,1,0,2,0,3,0,4,90,5,0</FixtureVal>
   </Function>
-  <Function ID="158" Type="Scene" Name="Oranssi WiZ 08 amber" Path="Tunnelma/osat">
+  <Function ID="168" Type="Scene" Name="Oranssi WiZ 08 amber" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="7">0,0,1,0,2,0,3,0,4,150,5,0</FixtureVal>
   </Function>
-  <Function ID="159" Type="Scene" Name="Oranssi WiZ 08 lämmin" Path="Tunnelma/osat">
+  <Function ID="169" Type="Scene" Name="Oranssi WiZ 08 lämmin" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="7">0,60,1,0,2,0,3,0,4,120,5,0</FixtureVal>
   </Function>
-  <Function ID="160" Type="Scene" Name="Oranssi WiZ 08 kupari" Path="Tunnelma/osat">
+  <Function ID="170" Type="Scene" Name="Oranssi WiZ 08 kupari" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="7">0,110,1,0,2,0,3,0,4,90,5,0</FixtureVal>
   </Function>
-  <Function ID="161" Type="Scene" Name="Oranssi WiZ 09 amber matala" Path="Tunnelma/osat">
+  <Function ID="171" Type="Scene" Name="Oranssi WiZ 09 amber matala" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="8">0,0,1,0,2,0,3,0,4,90,5,0</FixtureVal>
   </Function>
-  <Function ID="162" Type="Scene" Name="Oranssi WiZ 09 amber" Path="Tunnelma/osat">
+  <Function ID="172" Type="Scene" Name="Oranssi WiZ 09 amber" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="8">0,0,1,0,2,0,3,0,4,150,5,0</FixtureVal>
   </Function>
-  <Function ID="163" Type="Scene" Name="Oranssi WiZ 09 lämmin" Path="Tunnelma/osat">
+  <Function ID="173" Type="Scene" Name="Oranssi WiZ 09 lämmin" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="8">0,60,1,0,2,0,3,0,4,120,5,0</FixtureVal>
   </Function>
-  <Function ID="164" Type="Scene" Name="Oranssi WiZ 09 kupari" Path="Tunnelma/osat">
+  <Function ID="174" Type="Scene" Name="Oranssi WiZ 09 kupari" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="8">0,110,1,0,2,0,3,0,4,90,5,0</FixtureVal>
   </Function>
-  <Function ID="165" Type="Scene" Name="Oranssi WiZ 10 amber matala" Path="Tunnelma/osat">
+  <Function ID="175" Type="Scene" Name="Oranssi WiZ 10 amber matala" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="9">0,0,1,0,2,0,3,0,4,90,5,0</FixtureVal>
   </Function>
-  <Function ID="166" Type="Scene" Name="Oranssi WiZ 10 amber" Path="Tunnelma/osat">
+  <Function ID="176" Type="Scene" Name="Oranssi WiZ 10 amber" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="9">0,0,1,0,2,0,3,0,4,150,5,0</FixtureVal>
   </Function>
-  <Function ID="167" Type="Scene" Name="Oranssi WiZ 10 lämmin" Path="Tunnelma/osat">
+  <Function ID="177" Type="Scene" Name="Oranssi WiZ 10 lämmin" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="9">0,60,1,0,2,0,3,0,4,120,5,0</FixtureVal>
   </Function>
-  <Function ID="168" Type="Scene" Name="Oranssi WiZ 10 kupari" Path="Tunnelma/osat">
+  <Function ID="178" Type="Scene" Name="Oranssi WiZ 10 kupari" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="9">0,110,1,0,2,0,3,0,4,90,5,0</FixtureVal>
   </Function>
-  <Function ID="169" Type="Scene" Name="Oranssi WiZ 11 amber matala" Path="Tunnelma/osat">
+  <Function ID="179" Type="Scene" Name="Oranssi WiZ 11 amber matala" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="10">0,0,1,0,2,0,3,0,4,90,5,0</FixtureVal>
   </Function>
-  <Function ID="170" Type="Scene" Name="Oranssi WiZ 11 amber" Path="Tunnelma/osat">
+  <Function ID="180" Type="Scene" Name="Oranssi WiZ 11 amber" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="10">0,0,1,0,2,0,3,0,4,150,5,0</FixtureVal>
   </Function>
-  <Function ID="171" Type="Scene" Name="Oranssi WiZ 11 lämmin" Path="Tunnelma/osat">
+  <Function ID="181" Type="Scene" Name="Oranssi WiZ 11 lämmin" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="10">0,60,1,0,2,0,3,0,4,120,5,0</FixtureVal>
   </Function>
-  <Function ID="172" Type="Scene" Name="Oranssi WiZ 11 kupari" Path="Tunnelma/osat">
+  <Function ID="182" Type="Scene" Name="Oranssi WiZ 11 kupari" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="10">0,110,1,0,2,0,3,0,4,90,5,0</FixtureVal>
   </Function>
-  <Function ID="173" Type="Scene" Name="Oranssi WiZ 12 amber matala" Path="Tunnelma/osat">
+  <Function ID="183" Type="Scene" Name="Oranssi WiZ 12 amber matala" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="11">0,0,1,0,2,0,3,0,4,90,5,0</FixtureVal>
   </Function>
-  <Function ID="174" Type="Scene" Name="Oranssi WiZ 12 amber" Path="Tunnelma/osat">
+  <Function ID="184" Type="Scene" Name="Oranssi WiZ 12 amber" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="11">0,0,1,0,2,0,3,0,4,150,5,0</FixtureVal>
   </Function>
-  <Function ID="175" Type="Scene" Name="Oranssi WiZ 12 lämmin" Path="Tunnelma/osat">
+  <Function ID="185" Type="Scene" Name="Oranssi WiZ 12 lämmin" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="11">0,60,1,0,2,0,3,0,4,120,5,0</FixtureVal>
   </Function>
-  <Function ID="176" Type="Scene" Name="Oranssi WiZ 12 kupari" Path="Tunnelma/osat">
+  <Function ID="186" Type="Scene" Name="Oranssi WiZ 12 kupari" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="11">0,110,1,0,2,0,3,0,4,90,5,0</FixtureVal>
   </Function>
-  <Function ID="177" Type="Scene" Name="Oranssi WiZ 13 amber matala" Path="Tunnelma/osat">
+  <Function ID="187" Type="Scene" Name="Oranssi WiZ 13 amber matala" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="12">0,0,1,0,2,0,3,0,4,90,5,0</FixtureVal>
   </Function>
-  <Function ID="178" Type="Scene" Name="Oranssi WiZ 13 amber" Path="Tunnelma/osat">
+  <Function ID="188" Type="Scene" Name="Oranssi WiZ 13 amber" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="12">0,0,1,0,2,0,3,0,4,150,5,0</FixtureVal>
   </Function>
-  <Function ID="179" Type="Scene" Name="Oranssi WiZ 13 lämmin" Path="Tunnelma/osat">
+  <Function ID="189" Type="Scene" Name="Oranssi WiZ 13 lämmin" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="12">0,60,1,0,2,0,3,0,4,120,5,0</FixtureVal>
   </Function>
-  <Function ID="180" Type="Scene" Name="Oranssi WiZ 13 kupari" Path="Tunnelma/osat">
+  <Function ID="190" Type="Scene" Name="Oranssi WiZ 13 kupari" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="12">0,110,1,0,2,0,3,0,4,90,5,0</FixtureVal>
   </Function>
-  <Function ID="181" Type="Scene" Name="Oranssi WiZ 14 amber matala" Path="Tunnelma/osat">
+  <Function ID="191" Type="Scene" Name="Oranssi WiZ 14 amber matala" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="13">0,0,1,0,2,0,3,0,4,90,5,0</FixtureVal>
   </Function>
-  <Function ID="182" Type="Scene" Name="Oranssi WiZ 14 amber" Path="Tunnelma/osat">
+  <Function ID="192" Type="Scene" Name="Oranssi WiZ 14 amber" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="13">0,0,1,0,2,0,3,0,4,150,5,0</FixtureVal>
   </Function>
-  <Function ID="183" Type="Scene" Name="Oranssi WiZ 14 lämmin" Path="Tunnelma/osat">
+  <Function ID="193" Type="Scene" Name="Oranssi WiZ 14 lämmin" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="13">0,60,1,0,2,0,3,0,4,120,5,0</FixtureVal>
   </Function>
-  <Function ID="184" Type="Scene" Name="Oranssi WiZ 14 kupari" Path="Tunnelma/osat">
+  <Function ID="194" Type="Scene" Name="Oranssi WiZ 14 kupari" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="13">0,110,1,0,2,0,3,0,4,90,5,0</FixtureVal>
   </Function>
-  <Function ID="185" Type="Scene" Name="Oranssi WiZ 15 amber matala" Path="Tunnelma/osat">
+  <Function ID="195" Type="Scene" Name="Oranssi WiZ 15 amber matala" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="14">0,0,1,0,2,0,3,0,4,90,5,0</FixtureVal>
   </Function>
-  <Function ID="186" Type="Scene" Name="Oranssi WiZ 15 amber" Path="Tunnelma/osat">
+  <Function ID="196" Type="Scene" Name="Oranssi WiZ 15 amber" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="14">0,0,1,0,2,0,3,0,4,150,5,0</FixtureVal>
   </Function>
-  <Function ID="187" Type="Scene" Name="Oranssi WiZ 15 lämmin" Path="Tunnelma/osat">
+  <Function ID="197" Type="Scene" Name="Oranssi WiZ 15 lämmin" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="14">0,60,1,0,2,0,3,0,4,120,5,0</FixtureVal>
   </Function>
-  <Function ID="188" Type="Scene" Name="Oranssi WiZ 15 kupari" Path="Tunnelma/osat">
+  <Function ID="198" Type="Scene" Name="Oranssi WiZ 15 kupari" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="14">0,110,1,0,2,0,3,0,4,90,5,0</FixtureVal>
   </Function>
-  <Function ID="189" Type="Scene" Name="Oranssi WiZ 16 amber matala" Path="Tunnelma/osat">
+  <Function ID="199" Type="Scene" Name="Oranssi WiZ 16 amber matala" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="15">0,0,1,0,2,0,3,0,4,90,5,0</FixtureVal>
   </Function>
-  <Function ID="190" Type="Scene" Name="Oranssi WiZ 16 amber" Path="Tunnelma/osat">
+  <Function ID="200" Type="Scene" Name="Oranssi WiZ 16 amber" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="15">0,0,1,0,2,0,3,0,4,150,5,0</FixtureVal>
   </Function>
-  <Function ID="191" Type="Scene" Name="Oranssi WiZ 16 lämmin" Path="Tunnelma/osat">
+  <Function ID="201" Type="Scene" Name="Oranssi WiZ 16 lämmin" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="15">0,60,1,0,2,0,3,0,4,120,5,0</FixtureVal>
   </Function>
-  <Function ID="192" Type="Scene" Name="Oranssi WiZ 16 kupari" Path="Tunnelma/osat">
+  <Function ID="202" Type="Scene" Name="Oranssi WiZ 16 kupari" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="15">0,110,1,0,2,0,3,0,4,90,5,0</FixtureVal>
   </Function>
-  <Function ID="193" Type="Scene" Name="Oranssi WiZ 17 amber matala" Path="Tunnelma/osat">
+  <Function ID="203" Type="Scene" Name="Oranssi WiZ 17 amber matala" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="16">0,0,1,0,2,0,3,0,4,90,5,0</FixtureVal>
   </Function>
-  <Function ID="194" Type="Scene" Name="Oranssi WiZ 17 amber" Path="Tunnelma/osat">
+  <Function ID="204" Type="Scene" Name="Oranssi WiZ 17 amber" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="16">0,0,1,0,2,0,3,0,4,150,5,0</FixtureVal>
   </Function>
-  <Function ID="195" Type="Scene" Name="Oranssi WiZ 17 lämmin" Path="Tunnelma/osat">
+  <Function ID="205" Type="Scene" Name="Oranssi WiZ 17 lämmin" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="16">0,60,1,0,2,0,3,0,4,120,5,0</FixtureVal>
   </Function>
-  <Function ID="196" Type="Scene" Name="Oranssi WiZ 17 kupari" Path="Tunnelma/osat">
+  <Function ID="206" Type="Scene" Name="Oranssi WiZ 17 kupari" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="16">0,110,1,0,2,0,3,0,4,90,5,0</FixtureVal>
   </Function>
-  <Function ID="197" Type="Scene" Name="Oranssi WiZ 18 amber matala" Path="Tunnelma/osat">
+  <Function ID="207" Type="Scene" Name="Oranssi WiZ 18 amber matala" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="17">0,0,1,0,2,0,3,0,4,90,5,0</FixtureVal>
   </Function>
-  <Function ID="198" Type="Scene" Name="Oranssi WiZ 18 amber" Path="Tunnelma/osat">
+  <Function ID="208" Type="Scene" Name="Oranssi WiZ 18 amber" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="17">0,0,1,0,2,0,3,0,4,150,5,0</FixtureVal>
   </Function>
-  <Function ID="199" Type="Scene" Name="Oranssi WiZ 18 lämmin" Path="Tunnelma/osat">
+  <Function ID="209" Type="Scene" Name="Oranssi WiZ 18 lämmin" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="17">0,60,1,0,2,0,3,0,4,120,5,0</FixtureVal>
   </Function>
-  <Function ID="200" Type="Scene" Name="Oranssi WiZ 18 kupari" Path="Tunnelma/osat">
+  <Function ID="210" Type="Scene" Name="Oranssi WiZ 18 kupari" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="17">0,110,1,0,2,0,3,0,4,90,5,0</FixtureVal>
   </Function>
-  <Function ID="201" Type="Scene" Name="Oranssi WiZ 19 amber matala" Path="Tunnelma/osat">
+  <Function ID="211" Type="Scene" Name="Oranssi WiZ 19 amber matala" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="18">0,0,1,0,2,0,3,0,4,90,5,0</FixtureVal>
   </Function>
-  <Function ID="202" Type="Scene" Name="Oranssi WiZ 19 amber" Path="Tunnelma/osat">
+  <Function ID="212" Type="Scene" Name="Oranssi WiZ 19 amber" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="18">0,0,1,0,2,0,3,0,4,150,5,0</FixtureVal>
   </Function>
-  <Function ID="203" Type="Scene" Name="Oranssi WiZ 19 lämmin" Path="Tunnelma/osat">
+  <Function ID="213" Type="Scene" Name="Oranssi WiZ 19 lämmin" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="18">0,60,1,0,2,0,3,0,4,120,5,0</FixtureVal>
   </Function>
-  <Function ID="204" Type="Scene" Name="Oranssi WiZ 19 kupari" Path="Tunnelma/osat">
+  <Function ID="214" Type="Scene" Name="Oranssi WiZ 19 kupari" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="18">0,110,1,0,2,0,3,0,4,90,5,0</FixtureVal>
   </Function>
-  <Function ID="205" Type="Scene" Name="Oranssi WiZ 20 amber matala" Path="Tunnelma/osat">
+  <Function ID="215" Type="Scene" Name="Oranssi WiZ 20 amber matala" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="19">0,0,1,0,2,0,3,0,4,90,5,0</FixtureVal>
   </Function>
-  <Function ID="206" Type="Scene" Name="Oranssi WiZ 20 amber" Path="Tunnelma/osat">
+  <Function ID="216" Type="Scene" Name="Oranssi WiZ 20 amber" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="19">0,0,1,0,2,0,3,0,4,150,5,0</FixtureVal>
   </Function>
-  <Function ID="207" Type="Scene" Name="Oranssi WiZ 20 lämmin" Path="Tunnelma/osat">
+  <Function ID="217" Type="Scene" Name="Oranssi WiZ 20 lämmin" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="19">0,60,1,0,2,0,3,0,4,120,5,0</FixtureVal>
   </Function>
-  <Function ID="208" Type="Scene" Name="Oranssi WiZ 20 kupari" Path="Tunnelma/osat">
+  <Function ID="218" Type="Scene" Name="Oranssi WiZ 20 kupari" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="19">0,110,1,0,2,0,3,0,4,90,5,0</FixtureVal>
   </Function>
-  <Function ID="209" Type="Scene" Name="Oranssi pari 16+20 lämmin" Path="Tunnelma/osat">
+  <Function ID="219" Type="Scene" Name="Oranssi pari 18+09 kupari" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
-   <FixtureVal ID="15">0,60,1,0,2,0,3,0,4,120,5,0</FixtureVal>
+   <FixtureVal ID="17">0,110,1,0,2,0,3,0,4,90,5,0</FixtureVal>
+   <FixtureVal ID="8">0,110,1,0,2,0,3,0,4,90,5,0</FixtureVal>
+  </Function>
+  <Function ID="220" Type="Scene" Name="Oranssi pari 02+09 lämmin" Path="Tunnelma/osat">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="1">0,60,1,0,2,0,3,0,4,120,5,0</FixtureVal>
+   <FixtureVal ID="8">0,60,1,0,2,0,3,0,4,120,5,0</FixtureVal>
+  </Function>
+  <Function ID="221" Type="Scene" Name="Oranssi pari 20+04 lämmin" Path="Tunnelma/osat">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="19">0,60,1,0,2,0,3,0,4,120,5,0</FixtureVal>
-  </Function>
-  <Function ID="210" Type="Scene" Name="Oranssi pari 01+02 amber" Path="Tunnelma/osat">
-   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
-   <FixtureVal ID="0">0,0,1,0,2,0,3,0,4,150,5,0</FixtureVal>
-   <FixtureVal ID="1">0,0,1,0,2,0,3,0,4,150,5,0</FixtureVal>
-  </Function>
-  <Function ID="211" Type="Scene" Name="Oranssi pari 04+09 lämmin" Path="Tunnelma/osat">
-   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="3">0,60,1,0,2,0,3,0,4,120,5,0</FixtureVal>
-   <FixtureVal ID="8">0,60,1,0,2,0,3,0,4,120,5,0</FixtureVal>
   </Function>
-  <Function ID="212" Type="Scene" Name="Oranssi pari 01+07 kupari" Path="Tunnelma/osat">
+  <Function ID="222" Type="Scene" Name="Oranssi pari 02+06 amber matala" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
-   <FixtureVal ID="0">0,110,1,0,2,0,3,0,4,90,5,0</FixtureVal>
-   <FixtureVal ID="6">0,110,1,0,2,0,3,0,4,90,5,0</FixtureVal>
+   <FixtureVal ID="1">0,0,1,0,2,0,3,0,4,90,5,0</FixtureVal>
+   <FixtureVal ID="5">0,0,1,0,2,0,3,0,4,90,5,0</FixtureVal>
   </Function>
-  <Function ID="213" Type="Scene" Name="Oranssi pari 17+09 lämmin" Path="Tunnelma/osat">
+  <Function ID="223" Type="Scene" Name="Oranssi pari 20+07 lämmin" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
-   <FixtureVal ID="16">0,60,1,0,2,0,3,0,4,120,5,0</FixtureVal>
-   <FixtureVal ID="8">0,60,1,0,2,0,3,0,4,120,5,0</FixtureVal>
+   <FixtureVal ID="19">0,60,1,0,2,0,3,0,4,120,5,0</FixtureVal>
+   <FixtureVal ID="6">0,60,1,0,2,0,3,0,4,120,5,0</FixtureVal>
   </Function>
-  <Function ID="214" Type="Scene" Name="Oranssi pari 03+18 amber" Path="Tunnelma/osat">
+  <Function ID="224" Type="Scene" Name="Oranssi pari 06+19 amber" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
-   <FixtureVal ID="2">0,0,1,0,2,0,3,0,4,150,5,0</FixtureVal>
-   <FixtureVal ID="17">0,0,1,0,2,0,3,0,4,150,5,0</FixtureVal>
+   <FixtureVal ID="5">0,0,1,0,2,0,3,0,4,150,5,0</FixtureVal>
+   <FixtureVal ID="18">0,0,1,0,2,0,3,0,4,150,5,0</FixtureVal>
   </Function>
-  <Function ID="128" Type="Chaser" Name="Oranssit harvoin" Path="Tunnelma">
+  <Function ID="138" Type="Chaser" Name="Oranssit harvoin" Path="Tunnelma">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>Random</RunOrder>
    <SpeedModes FadeIn="PerStep" FadeOut="PerStep" Duration="PerStep"/>
-   <Step Number="0" FadeIn="4000" Hold="4500" FadeOut="6000">197</Step>
-   <Step Number="1" FadeIn="5500" Hold="10000" FadeOut="6500">171</Step>
-   <Step Number="2" FadeIn="9000" Hold="5500" FadeOut="10500">206</Step>
-   <Step Number="3" FadeIn="4500" Hold="12000" FadeOut="8000">168</Step>
-   <Step Number="4" FadeIn="9000" Hold="12000" FadeOut="9000">195</Step>
-   <Step Number="5" FadeIn="4500" Hold="3000" FadeOut="7000">146</Step>
-   <Step Number="6" FadeIn="4000" Hold="5500" FadeOut="9000">182</Step>
-   <Step Number="7" FadeIn="5500" Hold="10500" FadeOut="10000">194</Step>
-   <Step Number="8" FadeIn="6500" Hold="8500" FadeOut="7500">172</Step>
-   <Step Number="9" FadeIn="7500" Hold="7000" FadeOut="8500">206</Step>
-   <Step Number="10" FadeIn="6000" Hold="3500" FadeOut="10000">170</Step>
-   <Step Number="11" FadeIn="5000" Hold="3000" FadeOut="8500">191</Step>
-   <Step Number="12" FadeIn="6000" Hold="10000" FadeOut="6500">175</Step>
-   <Step Number="13" FadeIn="6000" Hold="11000" FadeOut="10500">176</Step>
-   <Step Number="14" FadeIn="6000" Hold="6000" FadeOut="9500">180</Step>
-   <Step Number="15" FadeIn="7000" Hold="4000" FadeOut="10500">135</Step>
-   <Step Number="16" FadeIn="9000" Hold="11500" FadeOut="11000">194</Step>
-   <Step Number="17" FadeIn="7500" Hold="4000" FadeOut="9000">167</Step>
-   <Step Number="18" FadeIn="8500" Hold="8000" FadeOut="8500">195</Step>
-   <Step Number="19" FadeIn="9000" Hold="8000" FadeOut="7500">169</Step>
-   <Step Number="20" FadeIn="4500" Hold="11500" FadeOut="11000">152</Step>
-   <Step Number="21" FadeIn="6000" Hold="11000" FadeOut="9000">151</Step>
-   <Step Number="22" FadeIn="9000" Hold="4500" FadeOut="9500">178</Step>
-   <Step Number="23" FadeIn="4000" Hold="10000" FadeOut="6500">156</Step>
-   <Step Number="24" FadeIn="7000" Hold="11000" FadeOut="9000">155</Step>
-   <Step Number="25" FadeIn="8000" Hold="6000" FadeOut="11000">145</Step>
-   <Step Number="26" FadeIn="7500" Hold="5000" FadeOut="9000">163</Step>
-   <Step Number="27" FadeIn="6500" Hold="9000" FadeOut="9000">170</Step>
-   <Step Number="28" FadeIn="8000" Hold="6000" FadeOut="6000">207</Step>
-   <Step Number="29" FadeIn="8000" Hold="5000" FadeOut="10500">206</Step>
-   <Step Number="30" FadeIn="5000" Hold="12000" FadeOut="5000">147</Step>
-   <Step Number="31" FadeIn="6000" Hold="7500" FadeOut="6000">133</Step>
-   <Step Number="32" FadeIn="6000" Hold="11500" FadeOut="10500">146</Step>
-   <Step Number="33" FadeIn="5000" Hold="10000" FadeOut="6000">174</Step>
-   <Step Number="34" FadeIn="7000" Hold="9500" FadeOut="7000">209</Step>
-   <Step Number="35" FadeIn="7000" Hold="9000" FadeOut="8000">210</Step>
-   <Step Number="36" FadeIn="9000" Hold="9000" FadeOut="11500">211</Step>
-   <Step Number="37" FadeIn="9500" Hold="8000" FadeOut="7000">212</Step>
-   <Step Number="38" FadeIn="8000" Hold="5500" FadeOut="11000">213</Step>
-   <Step Number="39" FadeIn="8500" Hold="8000" FadeOut="7500">214</Step>
-   <Step Number="40" FadeIn="0" Hold="37000" FadeOut="0">127</Step>
-   <Step Number="41" FadeIn="0" Hold="34000" FadeOut="0">127</Step>
-   <Step Number="42" FadeIn="0" Hold="17000" FadeOut="0">127</Step>
-   <Step Number="43" FadeIn="0" Hold="28000" FadeOut="0">127</Step>
-   <Step Number="44" FadeIn="0" Hold="17000" FadeOut="0">127</Step>
-   <Step Number="45" FadeIn="0" Hold="40000" FadeOut="0">127</Step>
-   <Step Number="46" FadeIn="0" Hold="10000" FadeOut="0">127</Step>
-   <Step Number="47" FadeIn="0" Hold="38000" FadeOut="0">127</Step>
-   <Step Number="48" FadeIn="0" Hold="8000" FadeOut="0">127</Step>
-   <Step Number="49" FadeIn="0" Hold="11000" FadeOut="0">127</Step>
-   <Step Number="50" FadeIn="0" Hold="14000" FadeOut="0">127</Step>
-   <Step Number="51" FadeIn="0" Hold="30000" FadeOut="0">127</Step>
-   <Step Number="52" FadeIn="0" Hold="45000" FadeOut="0">127</Step>
-   <Step Number="53" FadeIn="0" Hold="24000" FadeOut="0">127</Step>
-   <Step Number="54" FadeIn="0" Hold="29000" FadeOut="0">127</Step>
-   <Step Number="55" FadeIn="0" Hold="9000" FadeOut="0">127</Step>
-   <Step Number="56" FadeIn="0" Hold="18000" FadeOut="0">127</Step>
-   <Step Number="57" FadeIn="0" Hold="40000" FadeOut="0">127</Step>
-   <Step Number="58" FadeIn="0" Hold="20000" FadeOut="0">127</Step>
-   <Step Number="59" FadeIn="0" Hold="13000" FadeOut="0">127</Step>
-   <Step Number="60" FadeIn="0" Hold="35000" FadeOut="0">127</Step>
-   <Step Number="61" FadeIn="0" Hold="35000" FadeOut="0">127</Step>
-   <Step Number="62" FadeIn="0" Hold="20000" FadeOut="0">127</Step>
-   <Step Number="63" FadeIn="0" Hold="18000" FadeOut="0">127</Step>
-   <Step Number="64" FadeIn="0" Hold="23000" FadeOut="0">127</Step>
-   <Step Number="65" FadeIn="0" Hold="22000" FadeOut="0">127</Step>
-   <Step Number="66" FadeIn="0" Hold="39000" FadeOut="0">127</Step>
-   <Step Number="67" FadeIn="0" Hold="21000" FadeOut="0">127</Step>
-   <Step Number="68" FadeIn="0" Hold="31000" FadeOut="0">127</Step>
-   <Step Number="69" FadeIn="0" Hold="18000" FadeOut="0">127</Step>
-   <Step Number="70" FadeIn="0" Hold="42000" FadeOut="0">127</Step>
-   <Step Number="71" FadeIn="0" Hold="35000" FadeOut="0">127</Step>
-   <Step Number="72" FadeIn="0" Hold="35000" FadeOut="0">127</Step>
-   <Step Number="73" FadeIn="0" Hold="37000" FadeOut="0">127</Step>
-   <Step Number="74" FadeIn="0" Hold="31000" FadeOut="0">127</Step>
-   <Step Number="75" FadeIn="0" Hold="21000" FadeOut="0">127</Step>
-   <Step Number="76" FadeIn="0" Hold="27000" FadeOut="0">127</Step>
-   <Step Number="77" FadeIn="0" Hold="36000" FadeOut="0">127</Step>
-   <Step Number="78" FadeIn="0" Hold="43000" FadeOut="0">127</Step>
-   <Step Number="79" FadeIn="0" Hold="38000" FadeOut="0">127</Step>
+   <Step Number="0" FadeIn="5000" Hold="2500" FadeOut="4750">157</Step>
+   <Step Number="1" FadeIn="3750" Hold="2250" FadeOut="3000">143</Step>
+   <Step Number="2" FadeIn="4250" Hold="5250" FadeOut="6000">180</Step>
+   <Step Number="3" FadeIn="4250" Hold="4500" FadeOut="4250">166</Step>
+   <Step Number="4" FadeIn="5000" Hold="4250" FadeOut="4000">160</Step>
+   <Step Number="5" FadeIn="3750" Hold="3750" FadeOut="3750">180</Step>
+   <Step Number="6" FadeIn="4500" Hold="4000" FadeOut="4000">196</Step>
+   <Step Number="7" FadeIn="2750" Hold="6000" FadeOut="3000">186</Step>
+   <Step Number="8" FadeIn="4250" Hold="2250" FadeOut="5000">140</Step>
+   <Step Number="9" FadeIn="3750" Hold="2750" FadeOut="5500">162</Step>
+   <Step Number="10" FadeIn="4000" Hold="4250" FadeOut="4000">155</Step>
+   <Step Number="11" FadeIn="4250" Hold="4250" FadeOut="4500">148</Step>
+   <Step Number="12" FadeIn="4000" Hold="5000" FadeOut="3250">168</Step>
+   <Step Number="13" FadeIn="3500" Hold="2250" FadeOut="5000">169</Step>
+   <Step Number="14" FadeIn="2500" Hold="4250" FadeOut="5500">205</Step>
+   <Step Number="15" FadeIn="4000" Hold="3500" FadeOut="3500">190</Step>
+   <Step Number="16" FadeIn="2500" Hold="2750" FadeOut="5250">217</Step>
+   <Step Number="17" FadeIn="3250" Hold="3500" FadeOut="4250">160</Step>
+   <Step Number="18" FadeIn="4000" Hold="3500" FadeOut="5500">192</Step>
+   <Step Number="19" FadeIn="4250" Hold="2250" FadeOut="4000">213</Step>
+   <Step Number="20" FadeIn="4500" Hold="2000" FadeOut="4750">211</Step>
+   <Step Number="21" FadeIn="4500" Hold="4000" FadeOut="4250">150</Step>
+   <Step Number="22" FadeIn="2500" Hold="4250" FadeOut="5000">154</Step>
+   <Step Number="23" FadeIn="5000" Hold="4500" FadeOut="5750">187</Step>
+   <Step Number="24" FadeIn="2500" Hold="3750" FadeOut="5500">173</Step>
+   <Step Number="25" FadeIn="2750" Hold="2000" FadeOut="5000">182</Step>
+   <Step Number="26" FadeIn="4500" Hold="5000" FadeOut="3500">210</Step>
+   <Step Number="27" FadeIn="3000" Hold="3500" FadeOut="3000">159</Step>
+   <Step Number="28" FadeIn="4750" Hold="3250" FadeOut="3750">172</Step>
+   <Step Number="29" FadeIn="5000" Hold="3750" FadeOut="4500">151</Step>
+   <Step Number="30" FadeIn="4000" Hold="2500" FadeOut="6000">152</Step>
+   <Step Number="31" FadeIn="4250" Hold="4250" FadeOut="3250">195</Step>
+   <Step Number="32" FadeIn="4250" Hold="2750" FadeOut="3250">157</Step>
+   <Step Number="33" FadeIn="4500" Hold="2250" FadeOut="6000">175</Step>
+   <Step Number="34" FadeIn="3000" Hold="3000" FadeOut="4250">219</Step>
+   <Step Number="35" FadeIn="6000" Hold="2250" FadeOut="5250">220</Step>
+   <Step Number="36" FadeIn="3500" Hold="4750" FadeOut="7000">221</Step>
+   <Step Number="37" FadeIn="6000" Hold="3000" FadeOut="4750">222</Step>
+   <Step Number="38" FadeIn="5000" Hold="4500" FadeOut="4000">223</Step>
+   <Step Number="39" FadeIn="3250" Hold="3750" FadeOut="6250">224</Step>
+   <Step Number="40" FadeIn="0" Hold="17000" FadeOut="0">42</Step>
+   <Step Number="41" FadeIn="0" Hold="5000" FadeOut="0">42</Step>
+   <Step Number="42" FadeIn="0" Hold="14500" FadeOut="0">42</Step>
+   <Step Number="43" FadeIn="0" Hold="7500" FadeOut="0">42</Step>
+   <Step Number="44" FadeIn="0" Hold="12000" FadeOut="0">42</Step>
+   <Step Number="45" FadeIn="0" Hold="8000" FadeOut="0">42</Step>
+   <Step Number="46" FadeIn="0" Hold="14500" FadeOut="0">42</Step>
+   <Step Number="47" FadeIn="0" Hold="8000" FadeOut="0">42</Step>
+   <Step Number="48" FadeIn="0" Hold="10000" FadeOut="0">42</Step>
+   <Step Number="49" FadeIn="0" Hold="11000" FadeOut="0">42</Step>
+   <Step Number="50" FadeIn="0" Hold="9500" FadeOut="0">42</Step>
+   <Step Number="51" FadeIn="0" Hold="5500" FadeOut="0">42</Step>
+   <Step Number="52" FadeIn="0" Hold="6500" FadeOut="0">42</Step>
+   <Step Number="53" FadeIn="0" Hold="16000" FadeOut="0">42</Step>
+   <Step Number="54" FadeIn="0" Hold="16500" FadeOut="0">42</Step>
+   <Step Number="55" FadeIn="0" Hold="4500" FadeOut="0">42</Step>
+   <Step Number="56" FadeIn="0" Hold="13500" FadeOut="0">42</Step>
+   <Step Number="57" FadeIn="0" Hold="8000" FadeOut="0">42</Step>
+   <Step Number="58" FadeIn="0" Hold="14000" FadeOut="0">42</Step>
+   <Step Number="59" FadeIn="0" Hold="6000" FadeOut="0">42</Step>
+   <Step Number="60" FadeIn="0" Hold="11500" FadeOut="0">42</Step>
+   <Step Number="61" FadeIn="0" Hold="9500" FadeOut="0">42</Step>
+   <Step Number="62" FadeIn="0" Hold="5500" FadeOut="0">42</Step>
+   <Step Number="63" FadeIn="0" Hold="4000" FadeOut="0">42</Step>
+   <Step Number="64" FadeIn="0" Hold="12500" FadeOut="0">42</Step>
+   <Step Number="65" FadeIn="0" Hold="12000" FadeOut="0">42</Step>
+   <Step Number="66" FadeIn="0" Hold="5500" FadeOut="0">42</Step>
+   <Step Number="67" FadeIn="0" Hold="4500" FadeOut="0">42</Step>
+   <Step Number="68" FadeIn="0" Hold="6500" FadeOut="0">42</Step>
+   <Step Number="69" FadeIn="0" Hold="15000" FadeOut="0">42</Step>
+   <Step Number="70" FadeIn="0" Hold="8500" FadeOut="0">42</Step>
+   <Step Number="71" FadeIn="0" Hold="8500" FadeOut="0">42</Step>
+   <Step Number="72" FadeIn="0" Hold="13500" FadeOut="0">42</Step>
+   <Step Number="73" FadeIn="0" Hold="16500" FadeOut="0">42</Step>
+   <Step Number="74" FadeIn="0" Hold="9000" FadeOut="0">42</Step>
+   <Step Number="75" FadeIn="0" Hold="9000" FadeOut="0">42</Step>
+   <Step Number="76" FadeIn="0" Hold="13500" FadeOut="0">42</Step>
+   <Step Number="77" FadeIn="0" Hold="4500" FadeOut="0">42</Step>
+   <Step Number="78" FadeIn="0" Hold="8000" FadeOut="0">42</Step>
+   <Step Number="79" FadeIn="0" Hold="8500" FadeOut="0">42</Step>
   </Function>
-  <Function ID="216" Type="Scene" Name="Valkoinen WiZ 01 matala" Path="Tunnelma/osat">
+  <Function ID="226" Type="Scene" Name="Valkoinen WiZ 01 matala" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="0">0,0,1,0,2,0,3,70,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="217" Type="Scene" Name="Valkoinen WiZ 01 keski" Path="Tunnelma/osat">
+  <Function ID="227" Type="Scene" Name="Valkoinen WiZ 01 keski" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="0">0,0,1,0,2,0,3,120,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="218" Type="Scene" Name="Valkoinen WiZ 01 lämmin" Path="Tunnelma/osat">
+  <Function ID="228" Type="Scene" Name="Valkoinen WiZ 01 lämmin" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="0">0,0,1,0,2,0,3,90,4,30,5,0</FixtureVal>
   </Function>
-  <Function ID="219" Type="Scene" Name="Valkoinen WiZ 01 kuu" Path="Tunnelma/osat">
+  <Function ID="229" Type="Scene" Name="Valkoinen WiZ 01 kuu" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="0">0,0,1,0,2,20,3,80,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="220" Type="Scene" Name="Valkoinen WiZ 02 matala" Path="Tunnelma/osat">
+  <Function ID="230" Type="Scene" Name="Valkoinen WiZ 02 matala" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="1">0,0,1,0,2,0,3,70,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="221" Type="Scene" Name="Valkoinen WiZ 02 keski" Path="Tunnelma/osat">
+  <Function ID="231" Type="Scene" Name="Valkoinen WiZ 02 keski" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="1">0,0,1,0,2,0,3,120,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="222" Type="Scene" Name="Valkoinen WiZ 02 lämmin" Path="Tunnelma/osat">
+  <Function ID="232" Type="Scene" Name="Valkoinen WiZ 02 lämmin" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="1">0,0,1,0,2,0,3,90,4,30,5,0</FixtureVal>
   </Function>
-  <Function ID="223" Type="Scene" Name="Valkoinen WiZ 02 kuu" Path="Tunnelma/osat">
+  <Function ID="233" Type="Scene" Name="Valkoinen WiZ 02 kuu" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="1">0,0,1,0,2,20,3,80,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="224" Type="Scene" Name="Valkoinen WiZ 03 matala" Path="Tunnelma/osat">
+  <Function ID="234" Type="Scene" Name="Valkoinen WiZ 03 matala" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="2">0,0,1,0,2,0,3,70,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="225" Type="Scene" Name="Valkoinen WiZ 03 keski" Path="Tunnelma/osat">
+  <Function ID="235" Type="Scene" Name="Valkoinen WiZ 03 keski" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="2">0,0,1,0,2,0,3,120,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="226" Type="Scene" Name="Valkoinen WiZ 03 lämmin" Path="Tunnelma/osat">
+  <Function ID="236" Type="Scene" Name="Valkoinen WiZ 03 lämmin" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="2">0,0,1,0,2,0,3,90,4,30,5,0</FixtureVal>
   </Function>
-  <Function ID="227" Type="Scene" Name="Valkoinen WiZ 03 kuu" Path="Tunnelma/osat">
+  <Function ID="237" Type="Scene" Name="Valkoinen WiZ 03 kuu" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="2">0,0,1,0,2,20,3,80,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="228" Type="Scene" Name="Valkoinen WiZ 04 matala" Path="Tunnelma/osat">
+  <Function ID="238" Type="Scene" Name="Valkoinen WiZ 04 matala" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="3">0,0,1,0,2,0,3,70,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="229" Type="Scene" Name="Valkoinen WiZ 04 keski" Path="Tunnelma/osat">
+  <Function ID="239" Type="Scene" Name="Valkoinen WiZ 04 keski" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="3">0,0,1,0,2,0,3,120,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="230" Type="Scene" Name="Valkoinen WiZ 04 lämmin" Path="Tunnelma/osat">
+  <Function ID="240" Type="Scene" Name="Valkoinen WiZ 04 lämmin" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="3">0,0,1,0,2,0,3,90,4,30,5,0</FixtureVal>
   </Function>
-  <Function ID="231" Type="Scene" Name="Valkoinen WiZ 04 kuu" Path="Tunnelma/osat">
+  <Function ID="241" Type="Scene" Name="Valkoinen WiZ 04 kuu" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="3">0,0,1,0,2,20,3,80,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="232" Type="Scene" Name="Valkoinen WiZ 05 matala" Path="Tunnelma/osat">
+  <Function ID="242" Type="Scene" Name="Valkoinen WiZ 05 matala" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="4">0,0,1,0,2,0,3,70,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="233" Type="Scene" Name="Valkoinen WiZ 05 keski" Path="Tunnelma/osat">
+  <Function ID="243" Type="Scene" Name="Valkoinen WiZ 05 keski" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="4">0,0,1,0,2,0,3,120,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="234" Type="Scene" Name="Valkoinen WiZ 05 lämmin" Path="Tunnelma/osat">
+  <Function ID="244" Type="Scene" Name="Valkoinen WiZ 05 lämmin" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="4">0,0,1,0,2,0,3,90,4,30,5,0</FixtureVal>
   </Function>
-  <Function ID="235" Type="Scene" Name="Valkoinen WiZ 05 kuu" Path="Tunnelma/osat">
+  <Function ID="245" Type="Scene" Name="Valkoinen WiZ 05 kuu" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="4">0,0,1,0,2,20,3,80,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="236" Type="Scene" Name="Valkoinen WiZ 06 matala" Path="Tunnelma/osat">
+  <Function ID="246" Type="Scene" Name="Valkoinen WiZ 06 matala" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="5">0,0,1,0,2,0,3,70,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="237" Type="Scene" Name="Valkoinen WiZ 06 keski" Path="Tunnelma/osat">
+  <Function ID="247" Type="Scene" Name="Valkoinen WiZ 06 keski" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="5">0,0,1,0,2,0,3,120,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="238" Type="Scene" Name="Valkoinen WiZ 06 lämmin" Path="Tunnelma/osat">
+  <Function ID="248" Type="Scene" Name="Valkoinen WiZ 06 lämmin" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="5">0,0,1,0,2,0,3,90,4,30,5,0</FixtureVal>
   </Function>
-  <Function ID="239" Type="Scene" Name="Valkoinen WiZ 06 kuu" Path="Tunnelma/osat">
+  <Function ID="249" Type="Scene" Name="Valkoinen WiZ 06 kuu" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="5">0,0,1,0,2,20,3,80,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="240" Type="Scene" Name="Valkoinen WiZ 07 matala" Path="Tunnelma/osat">
+  <Function ID="250" Type="Scene" Name="Valkoinen WiZ 07 matala" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="6">0,0,1,0,2,0,3,70,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="241" Type="Scene" Name="Valkoinen WiZ 07 keski" Path="Tunnelma/osat">
+  <Function ID="251" Type="Scene" Name="Valkoinen WiZ 07 keski" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="6">0,0,1,0,2,0,3,120,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="242" Type="Scene" Name="Valkoinen WiZ 07 lämmin" Path="Tunnelma/osat">
+  <Function ID="252" Type="Scene" Name="Valkoinen WiZ 07 lämmin" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="6">0,0,1,0,2,0,3,90,4,30,5,0</FixtureVal>
   </Function>
-  <Function ID="243" Type="Scene" Name="Valkoinen WiZ 07 kuu" Path="Tunnelma/osat">
+  <Function ID="253" Type="Scene" Name="Valkoinen WiZ 07 kuu" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="6">0,0,1,0,2,20,3,80,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="244" Type="Scene" Name="Valkoinen WiZ 08 matala" Path="Tunnelma/osat">
+  <Function ID="254" Type="Scene" Name="Valkoinen WiZ 08 matala" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="7">0,0,1,0,2,0,3,70,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="245" Type="Scene" Name="Valkoinen WiZ 08 keski" Path="Tunnelma/osat">
+  <Function ID="255" Type="Scene" Name="Valkoinen WiZ 08 keski" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="7">0,0,1,0,2,0,3,120,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="246" Type="Scene" Name="Valkoinen WiZ 08 lämmin" Path="Tunnelma/osat">
+  <Function ID="256" Type="Scene" Name="Valkoinen WiZ 08 lämmin" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="7">0,0,1,0,2,0,3,90,4,30,5,0</FixtureVal>
   </Function>
-  <Function ID="247" Type="Scene" Name="Valkoinen WiZ 08 kuu" Path="Tunnelma/osat">
+  <Function ID="257" Type="Scene" Name="Valkoinen WiZ 08 kuu" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="7">0,0,1,0,2,20,3,80,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="248" Type="Scene" Name="Valkoinen WiZ 09 matala" Path="Tunnelma/osat">
+  <Function ID="258" Type="Scene" Name="Valkoinen WiZ 09 matala" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="8">0,0,1,0,2,0,3,70,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="249" Type="Scene" Name="Valkoinen WiZ 09 keski" Path="Tunnelma/osat">
+  <Function ID="259" Type="Scene" Name="Valkoinen WiZ 09 keski" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="8">0,0,1,0,2,0,3,120,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="250" Type="Scene" Name="Valkoinen WiZ 09 lämmin" Path="Tunnelma/osat">
+  <Function ID="260" Type="Scene" Name="Valkoinen WiZ 09 lämmin" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="8">0,0,1,0,2,0,3,90,4,30,5,0</FixtureVal>
   </Function>
-  <Function ID="251" Type="Scene" Name="Valkoinen WiZ 09 kuu" Path="Tunnelma/osat">
+  <Function ID="261" Type="Scene" Name="Valkoinen WiZ 09 kuu" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="8">0,0,1,0,2,20,3,80,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="252" Type="Scene" Name="Valkoinen WiZ 10 matala" Path="Tunnelma/osat">
+  <Function ID="262" Type="Scene" Name="Valkoinen WiZ 10 matala" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="9">0,0,1,0,2,0,3,70,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="253" Type="Scene" Name="Valkoinen WiZ 10 keski" Path="Tunnelma/osat">
+  <Function ID="263" Type="Scene" Name="Valkoinen WiZ 10 keski" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="9">0,0,1,0,2,0,3,120,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="254" Type="Scene" Name="Valkoinen WiZ 10 lämmin" Path="Tunnelma/osat">
+  <Function ID="264" Type="Scene" Name="Valkoinen WiZ 10 lämmin" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="9">0,0,1,0,2,0,3,90,4,30,5,0</FixtureVal>
   </Function>
-  <Function ID="255" Type="Scene" Name="Valkoinen WiZ 10 kuu" Path="Tunnelma/osat">
+  <Function ID="265" Type="Scene" Name="Valkoinen WiZ 10 kuu" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="9">0,0,1,0,2,20,3,80,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="256" Type="Scene" Name="Valkoinen WiZ 11 matala" Path="Tunnelma/osat">
+  <Function ID="266" Type="Scene" Name="Valkoinen WiZ 11 matala" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="10">0,0,1,0,2,0,3,70,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="257" Type="Scene" Name="Valkoinen WiZ 11 keski" Path="Tunnelma/osat">
+  <Function ID="267" Type="Scene" Name="Valkoinen WiZ 11 keski" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="10">0,0,1,0,2,0,3,120,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="258" Type="Scene" Name="Valkoinen WiZ 11 lämmin" Path="Tunnelma/osat">
+  <Function ID="268" Type="Scene" Name="Valkoinen WiZ 11 lämmin" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="10">0,0,1,0,2,0,3,90,4,30,5,0</FixtureVal>
   </Function>
-  <Function ID="259" Type="Scene" Name="Valkoinen WiZ 11 kuu" Path="Tunnelma/osat">
+  <Function ID="269" Type="Scene" Name="Valkoinen WiZ 11 kuu" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="10">0,0,1,0,2,20,3,80,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="260" Type="Scene" Name="Valkoinen WiZ 12 matala" Path="Tunnelma/osat">
+  <Function ID="270" Type="Scene" Name="Valkoinen WiZ 12 matala" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="11">0,0,1,0,2,0,3,70,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="261" Type="Scene" Name="Valkoinen WiZ 12 keski" Path="Tunnelma/osat">
+  <Function ID="271" Type="Scene" Name="Valkoinen WiZ 12 keski" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="11">0,0,1,0,2,0,3,120,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="262" Type="Scene" Name="Valkoinen WiZ 12 lämmin" Path="Tunnelma/osat">
+  <Function ID="272" Type="Scene" Name="Valkoinen WiZ 12 lämmin" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="11">0,0,1,0,2,0,3,90,4,30,5,0</FixtureVal>
   </Function>
-  <Function ID="263" Type="Scene" Name="Valkoinen WiZ 12 kuu" Path="Tunnelma/osat">
+  <Function ID="273" Type="Scene" Name="Valkoinen WiZ 12 kuu" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="11">0,0,1,0,2,20,3,80,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="264" Type="Scene" Name="Valkoinen WiZ 13 matala" Path="Tunnelma/osat">
+  <Function ID="274" Type="Scene" Name="Valkoinen WiZ 13 matala" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="12">0,0,1,0,2,0,3,70,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="265" Type="Scene" Name="Valkoinen WiZ 13 keski" Path="Tunnelma/osat">
+  <Function ID="275" Type="Scene" Name="Valkoinen WiZ 13 keski" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="12">0,0,1,0,2,0,3,120,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="266" Type="Scene" Name="Valkoinen WiZ 13 lämmin" Path="Tunnelma/osat">
+  <Function ID="276" Type="Scene" Name="Valkoinen WiZ 13 lämmin" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="12">0,0,1,0,2,0,3,90,4,30,5,0</FixtureVal>
   </Function>
-  <Function ID="267" Type="Scene" Name="Valkoinen WiZ 13 kuu" Path="Tunnelma/osat">
+  <Function ID="277" Type="Scene" Name="Valkoinen WiZ 13 kuu" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="12">0,0,1,0,2,20,3,80,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="268" Type="Scene" Name="Valkoinen WiZ 14 matala" Path="Tunnelma/osat">
+  <Function ID="278" Type="Scene" Name="Valkoinen WiZ 14 matala" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="13">0,0,1,0,2,0,3,70,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="269" Type="Scene" Name="Valkoinen WiZ 14 keski" Path="Tunnelma/osat">
+  <Function ID="279" Type="Scene" Name="Valkoinen WiZ 14 keski" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="13">0,0,1,0,2,0,3,120,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="270" Type="Scene" Name="Valkoinen WiZ 14 lämmin" Path="Tunnelma/osat">
+  <Function ID="280" Type="Scene" Name="Valkoinen WiZ 14 lämmin" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="13">0,0,1,0,2,0,3,90,4,30,5,0</FixtureVal>
   </Function>
-  <Function ID="271" Type="Scene" Name="Valkoinen WiZ 14 kuu" Path="Tunnelma/osat">
+  <Function ID="281" Type="Scene" Name="Valkoinen WiZ 14 kuu" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="13">0,0,1,0,2,20,3,80,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="272" Type="Scene" Name="Valkoinen WiZ 15 matala" Path="Tunnelma/osat">
+  <Function ID="282" Type="Scene" Name="Valkoinen WiZ 15 matala" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="14">0,0,1,0,2,0,3,70,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="273" Type="Scene" Name="Valkoinen WiZ 15 keski" Path="Tunnelma/osat">
+  <Function ID="283" Type="Scene" Name="Valkoinen WiZ 15 keski" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="14">0,0,1,0,2,0,3,120,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="274" Type="Scene" Name="Valkoinen WiZ 15 lämmin" Path="Tunnelma/osat">
+  <Function ID="284" Type="Scene" Name="Valkoinen WiZ 15 lämmin" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="14">0,0,1,0,2,0,3,90,4,30,5,0</FixtureVal>
   </Function>
-  <Function ID="275" Type="Scene" Name="Valkoinen WiZ 15 kuu" Path="Tunnelma/osat">
+  <Function ID="285" Type="Scene" Name="Valkoinen WiZ 15 kuu" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="14">0,0,1,0,2,20,3,80,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="276" Type="Scene" Name="Valkoinen WiZ 16 matala" Path="Tunnelma/osat">
+  <Function ID="286" Type="Scene" Name="Valkoinen WiZ 16 matala" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="15">0,0,1,0,2,0,3,70,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="277" Type="Scene" Name="Valkoinen WiZ 16 keski" Path="Tunnelma/osat">
+  <Function ID="287" Type="Scene" Name="Valkoinen WiZ 16 keski" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="15">0,0,1,0,2,0,3,120,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="278" Type="Scene" Name="Valkoinen WiZ 16 lämmin" Path="Tunnelma/osat">
+  <Function ID="288" Type="Scene" Name="Valkoinen WiZ 16 lämmin" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="15">0,0,1,0,2,0,3,90,4,30,5,0</FixtureVal>
   </Function>
-  <Function ID="279" Type="Scene" Name="Valkoinen WiZ 16 kuu" Path="Tunnelma/osat">
+  <Function ID="289" Type="Scene" Name="Valkoinen WiZ 16 kuu" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="15">0,0,1,0,2,20,3,80,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="280" Type="Scene" Name="Valkoinen WiZ 17 matala" Path="Tunnelma/osat">
+  <Function ID="290" Type="Scene" Name="Valkoinen WiZ 17 matala" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="16">0,0,1,0,2,0,3,70,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="281" Type="Scene" Name="Valkoinen WiZ 17 keski" Path="Tunnelma/osat">
+  <Function ID="291" Type="Scene" Name="Valkoinen WiZ 17 keski" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="16">0,0,1,0,2,0,3,120,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="282" Type="Scene" Name="Valkoinen WiZ 17 lämmin" Path="Tunnelma/osat">
+  <Function ID="292" Type="Scene" Name="Valkoinen WiZ 17 lämmin" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="16">0,0,1,0,2,0,3,90,4,30,5,0</FixtureVal>
   </Function>
-  <Function ID="283" Type="Scene" Name="Valkoinen WiZ 17 kuu" Path="Tunnelma/osat">
+  <Function ID="293" Type="Scene" Name="Valkoinen WiZ 17 kuu" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="16">0,0,1,0,2,20,3,80,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="284" Type="Scene" Name="Valkoinen WiZ 18 matala" Path="Tunnelma/osat">
+  <Function ID="294" Type="Scene" Name="Valkoinen WiZ 18 matala" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="17">0,0,1,0,2,0,3,70,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="285" Type="Scene" Name="Valkoinen WiZ 18 keski" Path="Tunnelma/osat">
+  <Function ID="295" Type="Scene" Name="Valkoinen WiZ 18 keski" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="17">0,0,1,0,2,0,3,120,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="286" Type="Scene" Name="Valkoinen WiZ 18 lämmin" Path="Tunnelma/osat">
+  <Function ID="296" Type="Scene" Name="Valkoinen WiZ 18 lämmin" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="17">0,0,1,0,2,0,3,90,4,30,5,0</FixtureVal>
   </Function>
-  <Function ID="287" Type="Scene" Name="Valkoinen WiZ 18 kuu" Path="Tunnelma/osat">
+  <Function ID="297" Type="Scene" Name="Valkoinen WiZ 18 kuu" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="17">0,0,1,0,2,20,3,80,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="288" Type="Scene" Name="Valkoinen WiZ 19 matala" Path="Tunnelma/osat">
+  <Function ID="298" Type="Scene" Name="Valkoinen WiZ 19 matala" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="18">0,0,1,0,2,0,3,70,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="289" Type="Scene" Name="Valkoinen WiZ 19 keski" Path="Tunnelma/osat">
+  <Function ID="299" Type="Scene" Name="Valkoinen WiZ 19 keski" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="18">0,0,1,0,2,0,3,120,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="290" Type="Scene" Name="Valkoinen WiZ 19 lämmin" Path="Tunnelma/osat">
+  <Function ID="300" Type="Scene" Name="Valkoinen WiZ 19 lämmin" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="18">0,0,1,0,2,0,3,90,4,30,5,0</FixtureVal>
   </Function>
-  <Function ID="291" Type="Scene" Name="Valkoinen WiZ 19 kuu" Path="Tunnelma/osat">
+  <Function ID="301" Type="Scene" Name="Valkoinen WiZ 19 kuu" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="18">0,0,1,0,2,20,3,80,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="292" Type="Scene" Name="Valkoinen WiZ 20 matala" Path="Tunnelma/osat">
+  <Function ID="302" Type="Scene" Name="Valkoinen WiZ 20 matala" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="19">0,0,1,0,2,0,3,70,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="293" Type="Scene" Name="Valkoinen WiZ 20 keski" Path="Tunnelma/osat">
+  <Function ID="303" Type="Scene" Name="Valkoinen WiZ 20 keski" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="19">0,0,1,0,2,0,3,120,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="294" Type="Scene" Name="Valkoinen WiZ 20 lämmin" Path="Tunnelma/osat">
+  <Function ID="304" Type="Scene" Name="Valkoinen WiZ 20 lämmin" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="19">0,0,1,0,2,0,3,90,4,30,5,0</FixtureVal>
   </Function>
-  <Function ID="295" Type="Scene" Name="Valkoinen WiZ 20 kuu" Path="Tunnelma/osat">
+  <Function ID="305" Type="Scene" Name="Valkoinen WiZ 20 kuu" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="19">0,0,1,0,2,20,3,80,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="296" Type="Scene" Name="Valkoinen pari 03+07 keski" Path="Tunnelma/osat">
+  <Function ID="306" Type="Scene" Name="Valkoinen pari 12+01 keski" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
-   <FixtureVal ID="2">0,0,1,0,2,0,3,120,4,0,5,0</FixtureVal>
-   <FixtureVal ID="6">0,0,1,0,2,0,3,120,4,0,5,0</FixtureVal>
+   <FixtureVal ID="11">0,0,1,0,2,0,3,120,4,0,5,0</FixtureVal>
+   <FixtureVal ID="0">0,0,1,0,2,0,3,120,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="297" Type="Scene" Name="Valkoinen pari 04+03 lämmin" Path="Tunnelma/osat">
+  <Function ID="307" Type="Scene" Name="Valkoinen pari 15+17 kuu" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
-   <FixtureVal ID="3">0,0,1,0,2,0,3,90,4,30,5,0</FixtureVal>
+   <FixtureVal ID="14">0,0,1,0,2,20,3,80,4,0,5,0</FixtureVal>
+   <FixtureVal ID="16">0,0,1,0,2,20,3,80,4,0,5,0</FixtureVal>
+  </Function>
+  <Function ID="308" Type="Scene" Name="Valkoinen pari 08+02 lämmin" Path="Tunnelma/osat">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="7">0,0,1,0,2,0,3,90,4,30,5,0</FixtureVal>
+   <FixtureVal ID="1">0,0,1,0,2,0,3,90,4,30,5,0</FixtureVal>
+  </Function>
+  <Function ID="309" Type="Scene" Name="Valkoinen pari 08+03 kuu" Path="Tunnelma/osat">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="7">0,0,1,0,2,20,3,80,4,0,5,0</FixtureVal>
+   <FixtureVal ID="2">0,0,1,0,2,20,3,80,4,0,5,0</FixtureVal>
+  </Function>
+  <Function ID="310" Type="Scene" Name="Valkoinen pari 16+03 lämmin" Path="Tunnelma/osat">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="15">0,0,1,0,2,0,3,90,4,30,5,0</FixtureVal>
    <FixtureVal ID="2">0,0,1,0,2,0,3,90,4,30,5,0</FixtureVal>
   </Function>
-  <Function ID="298" Type="Scene" Name="Valkoinen pari 20+06 matala" Path="Tunnelma/osat">
+  <Function ID="311" Type="Scene" Name="Valkoinen pari 16+13 kuu" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
-   <FixtureVal ID="19">0,0,1,0,2,0,3,70,4,0,5,0</FixtureVal>
-   <FixtureVal ID="5">0,0,1,0,2,0,3,70,4,0,5,0</FixtureVal>
+   <FixtureVal ID="15">0,0,1,0,2,20,3,80,4,0,5,0</FixtureVal>
+   <FixtureVal ID="12">0,0,1,0,2,20,3,80,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="299" Type="Scene" Name="Valkoinen pari 06+07 kuu" Path="Tunnelma/osat">
-   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
-   <FixtureVal ID="5">0,0,1,0,2,20,3,80,4,0,5,0</FixtureVal>
-   <FixtureVal ID="6">0,0,1,0,2,20,3,80,4,0,5,0</FixtureVal>
-  </Function>
-  <Function ID="300" Type="Scene" Name="Valkoinen pari 07+14 matala" Path="Tunnelma/osat">
-   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
-   <FixtureVal ID="6">0,0,1,0,2,0,3,70,4,0,5,0</FixtureVal>
-   <FixtureVal ID="13">0,0,1,0,2,0,3,70,4,0,5,0</FixtureVal>
-  </Function>
-  <Function ID="301" Type="Scene" Name="Valkoinen pari 18+05 lämmin" Path="Tunnelma/osat">
-   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
-   <FixtureVal ID="17">0,0,1,0,2,0,3,90,4,30,5,0</FixtureVal>
-   <FixtureVal ID="4">0,0,1,0,2,0,3,90,4,30,5,0</FixtureVal>
-  </Function>
-  <Function ID="215" Type="Chaser" Name="Valkoiset harvoin" Path="Tunnelma">
+  <Function ID="225" Type="Chaser" Name="Valkoiset harvoin" Path="Tunnelma">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <Direction>Forward</Direction>
    <RunOrder>Random</RunOrder>
    <SpeedModes FadeIn="PerStep" FadeOut="PerStep" Duration="PerStep"/>
-   <Step Number="0" FadeIn="6500" Hold="9000" FadeOut="5000">252</Step>
-   <Step Number="1" FadeIn="8000" Hold="10000" FadeOut="7000">277</Step>
-   <Step Number="2" FadeIn="7500" Hold="5000" FadeOut="5500">261</Step>
-   <Step Number="3" FadeIn="8000" Hold="6500" FadeOut="7500">234</Step>
-   <Step Number="4" FadeIn="7000" Hold="12000" FadeOut="5000">274</Step>
-   <Step Number="5" FadeIn="6500" Hold="7000" FadeOut="10000">287</Step>
-   <Step Number="6" FadeIn="7500" Hold="10000" FadeOut="7500">226</Step>
-   <Step Number="7" FadeIn="8000" Hold="11000" FadeOut="5500">285</Step>
-   <Step Number="8" FadeIn="6000" Hold="3500" FadeOut="5500">251</Step>
-   <Step Number="9" FadeIn="4000" Hold="4000" FadeOut="9000">291</Step>
-   <Step Number="10" FadeIn="8500" Hold="4500" FadeOut="8000">273</Step>
-   <Step Number="11" FadeIn="7500" Hold="10500" FadeOut="9000">289</Step>
-   <Step Number="12" FadeIn="5000" Hold="8000" FadeOut="6000">218</Step>
-   <Step Number="13" FadeIn="4500" Hold="9000" FadeOut="5500">219</Step>
-   <Step Number="14" FadeIn="8000" Hold="7000" FadeOut="5000">237</Step>
-   <Step Number="15" FadeIn="4500" Hold="11000" FadeOut="5500">221</Step>
-   <Step Number="16" FadeIn="5000" Hold="7500" FadeOut="8500">258</Step>
-   <Step Number="17" FadeIn="6500" Hold="10000" FadeOut="10500">246</Step>
-   <Step Number="18" FadeIn="7000" Hold="6500" FadeOut="9000">247</Step>
-   <Step Number="19" FadeIn="7000" Hold="3500" FadeOut="8500">256</Step>
-   <Step Number="20" FadeIn="8500" Hold="5500" FadeOut="8500">247</Step>
-   <Step Number="21" FadeIn="4500" Hold="12000" FadeOut="8500">240</Step>
-   <Step Number="22" FadeIn="7000" Hold="10500" FadeOut="9000">291</Step>
-   <Step Number="23" FadeIn="7500" Hold="6000" FadeOut="8000">218</Step>
-   <Step Number="24" FadeIn="8000" Hold="10000" FadeOut="11000">220</Step>
-   <Step Number="25" FadeIn="6000" Hold="6500" FadeOut="9000">233</Step>
-   <Step Number="26" FadeIn="6000" Hold="9500" FadeOut="10500">256</Step>
-   <Step Number="27" FadeIn="4000" Hold="8500" FadeOut="9500">290</Step>
-   <Step Number="28" FadeIn="5000" Hold="11000" FadeOut="5500">282</Step>
-   <Step Number="29" FadeIn="6500" Hold="6000" FadeOut="9500">288</Step>
-   <Step Number="30" FadeIn="8000" Hold="5500" FadeOut="8500">225</Step>
-   <Step Number="31" FadeIn="4500" Hold="4500" FadeOut="11000">267</Step>
-   <Step Number="32" FadeIn="7000" Hold="3000" FadeOut="6500">269</Step>
-   <Step Number="33" FadeIn="4000" Hold="7000" FadeOut="11000">241</Step>
-   <Step Number="34" FadeIn="7000" Hold="8000" FadeOut="9000">296</Step>
-   <Step Number="35" FadeIn="8500" Hold="4500" FadeOut="9000">297</Step>
-   <Step Number="36" FadeIn="7000" Hold="4000" FadeOut="8500">298</Step>
-   <Step Number="37" FadeIn="10000" Hold="4500" FadeOut="10500">299</Step>
-   <Step Number="38" FadeIn="10000" Hold="9000" FadeOut="7000">300</Step>
-   <Step Number="39" FadeIn="8500" Hold="9500" FadeOut="10500">301</Step>
-   <Step Number="40" FadeIn="0" Hold="40000" FadeOut="0">127</Step>
-   <Step Number="41" FadeIn="0" Hold="10000" FadeOut="0">127</Step>
-   <Step Number="42" FadeIn="0" Hold="20000" FadeOut="0">127</Step>
-   <Step Number="43" FadeIn="0" Hold="38000" FadeOut="0">127</Step>
-   <Step Number="44" FadeIn="0" Hold="11000" FadeOut="0">127</Step>
-   <Step Number="45" FadeIn="0" Hold="26000" FadeOut="0">127</Step>
-   <Step Number="46" FadeIn="0" Hold="13000" FadeOut="0">127</Step>
-   <Step Number="47" FadeIn="0" Hold="18000" FadeOut="0">127</Step>
-   <Step Number="48" FadeIn="0" Hold="12000" FadeOut="0">127</Step>
-   <Step Number="49" FadeIn="0" Hold="25000" FadeOut="0">127</Step>
-   <Step Number="50" FadeIn="0" Hold="21000" FadeOut="0">127</Step>
-   <Step Number="51" FadeIn="0" Hold="8000" FadeOut="0">127</Step>
-   <Step Number="52" FadeIn="0" Hold="26000" FadeOut="0">127</Step>
-   <Step Number="53" FadeIn="0" Hold="10000" FadeOut="0">127</Step>
-   <Step Number="54" FadeIn="0" Hold="38000" FadeOut="0">127</Step>
-   <Step Number="55" FadeIn="0" Hold="24000" FadeOut="0">127</Step>
-   <Step Number="56" FadeIn="0" Hold="12000" FadeOut="0">127</Step>
-   <Step Number="57" FadeIn="0" Hold="42000" FadeOut="0">127</Step>
-   <Step Number="58" FadeIn="0" Hold="18000" FadeOut="0">127</Step>
-   <Step Number="59" FadeIn="0" Hold="43000" FadeOut="0">127</Step>
-   <Step Number="60" FadeIn="0" Hold="41000" FadeOut="0">127</Step>
-   <Step Number="61" FadeIn="0" Hold="45000" FadeOut="0">127</Step>
-   <Step Number="62" FadeIn="0" Hold="42000" FadeOut="0">127</Step>
-   <Step Number="63" FadeIn="0" Hold="23000" FadeOut="0">127</Step>
-   <Step Number="64" FadeIn="0" Hold="39000" FadeOut="0">127</Step>
-   <Step Number="65" FadeIn="0" Hold="11000" FadeOut="0">127</Step>
-   <Step Number="66" FadeIn="0" Hold="42000" FadeOut="0">127</Step>
-   <Step Number="67" FadeIn="0" Hold="30000" FadeOut="0">127</Step>
-   <Step Number="68" FadeIn="0" Hold="22000" FadeOut="0">127</Step>
-   <Step Number="69" FadeIn="0" Hold="42000" FadeOut="0">127</Step>
-   <Step Number="70" FadeIn="0" Hold="33000" FadeOut="0">127</Step>
-   <Step Number="71" FadeIn="0" Hold="37000" FadeOut="0">127</Step>
-   <Step Number="72" FadeIn="0" Hold="13000" FadeOut="0">127</Step>
-   <Step Number="73" FadeIn="0" Hold="23000" FadeOut="0">127</Step>
-   <Step Number="74" FadeIn="0" Hold="10000" FadeOut="0">127</Step>
-   <Step Number="75" FadeIn="0" Hold="8000" FadeOut="0">127</Step>
-   <Step Number="76" FadeIn="0" Hold="34000" FadeOut="0">127</Step>
-   <Step Number="77" FadeIn="0" Hold="32000" FadeOut="0">127</Step>
-   <Step Number="78" FadeIn="0" Hold="43000" FadeOut="0">127</Step>
-   <Step Number="79" FadeIn="0" Hold="13000" FadeOut="0">127</Step>
+   <Step Number="0" FadeIn="3500" Hold="2250" FadeOut="3500">299</Step>
+   <Step Number="1" FadeIn="3250" Hold="4250" FadeOut="3750">301</Step>
+   <Step Number="2" FadeIn="3250" Hold="4250" FadeOut="4000">297</Step>
+   <Step Number="3" FadeIn="4500" Hold="3750" FadeOut="3750">233</Step>
+   <Step Number="4" FadeIn="3500" Hold="2500" FadeOut="5500">297</Step>
+   <Step Number="5" FadeIn="2750" Hold="2250" FadeOut="3500">301</Step>
+   <Step Number="6" FadeIn="5000" Hold="2250" FadeOut="4750">278</Step>
+   <Step Number="7" FadeIn="3250" Hold="4500" FadeOut="5500">289</Step>
+   <Step Number="8" FadeIn="3750" Hold="3750" FadeOut="4250">304</Step>
+   <Step Number="9" FadeIn="3500" Hold="6000" FadeOut="6000">237</Step>
+   <Step Number="10" FadeIn="3750" Hold="5250" FadeOut="4750">238</Step>
+   <Step Number="11" FadeIn="2500" Hold="4750" FadeOut="5000">245</Step>
+   <Step Number="12" FadeIn="2500" Hold="2250" FadeOut="4500">239</Step>
+   <Step Number="13" FadeIn="5000" Hold="5500" FadeOut="5000">268</Step>
+   <Step Number="14" FadeIn="4250" Hold="2000" FadeOut="3000">253</Step>
+   <Step Number="15" FadeIn="3750" Hold="4750" FadeOut="6000">244</Step>
+   <Step Number="16" FadeIn="2500" Hold="2250" FadeOut="5000">271</Step>
+   <Step Number="17" FadeIn="3500" Hold="2750" FadeOut="4000">231</Step>
+   <Step Number="18" FadeIn="4500" Hold="3250" FadeOut="3750">258</Step>
+   <Step Number="19" FadeIn="4250" Hold="5750" FadeOut="3750">291</Step>
+   <Step Number="20" FadeIn="5000" Hold="4750" FadeOut="4750">288</Step>
+   <Step Number="21" FadeIn="4500" Hold="5250" FadeOut="5750">227</Step>
+   <Step Number="22" FadeIn="4250" Hold="3500" FadeOut="3500">284</Step>
+   <Step Number="23" FadeIn="3500" Hold="2750" FadeOut="4250">279</Step>
+   <Step Number="24" FadeIn="2750" Hold="3500" FadeOut="4000">227</Step>
+   <Step Number="25" FadeIn="2750" Hold="4500" FadeOut="4000">243</Step>
+   <Step Number="26" FadeIn="4250" Hold="4750" FadeOut="3500">252</Step>
+   <Step Number="27" FadeIn="3000" Hold="5000" FadeOut="4750">297</Step>
+   <Step Number="28" FadeIn="4000" Hold="4750" FadeOut="4000">244</Step>
+   <Step Number="29" FadeIn="2500" Hold="4000" FadeOut="5250">288</Step>
+   <Step Number="30" FadeIn="3250" Hold="5250" FadeOut="4750">297</Step>
+   <Step Number="31" FadeIn="5000" Hold="2750" FadeOut="5500">252</Step>
+   <Step Number="32" FadeIn="2750" Hold="2500" FadeOut="3750">282</Step>
+   <Step Number="33" FadeIn="5000" Hold="5750" FadeOut="5750">290</Step>
+   <Step Number="34" FadeIn="3500" Hold="2750" FadeOut="5500">306</Step>
+   <Step Number="35" FadeIn="6000" Hold="4500" FadeOut="7000">307</Step>
+   <Step Number="36" FadeIn="5750" Hold="4250" FadeOut="7000">308</Step>
+   <Step Number="37" FadeIn="3500" Hold="3000" FadeOut="6250">309</Step>
+   <Step Number="38" FadeIn="4750" Hold="4750" FadeOut="4500">310</Step>
+   <Step Number="39" FadeIn="6000" Hold="2250" FadeOut="4250">311</Step>
+   <Step Number="40" FadeIn="0" Hold="15000" FadeOut="0">42</Step>
+   <Step Number="41" FadeIn="0" Hold="15000" FadeOut="0">42</Step>
+   <Step Number="42" FadeIn="0" Hold="6500" FadeOut="0">42</Step>
+   <Step Number="43" FadeIn="0" Hold="15000" FadeOut="0">42</Step>
+   <Step Number="44" FadeIn="0" Hold="5500" FadeOut="0">42</Step>
+   <Step Number="45" FadeIn="0" Hold="6500" FadeOut="0">42</Step>
+   <Step Number="46" FadeIn="0" Hold="8000" FadeOut="0">42</Step>
+   <Step Number="47" FadeIn="0" Hold="15000" FadeOut="0">42</Step>
+   <Step Number="48" FadeIn="0" Hold="17500" FadeOut="0">42</Step>
+   <Step Number="49" FadeIn="0" Hold="13000" FadeOut="0">42</Step>
+   <Step Number="50" FadeIn="0" Hold="5500" FadeOut="0">42</Step>
+   <Step Number="51" FadeIn="0" Hold="11000" FadeOut="0">42</Step>
+   <Step Number="52" FadeIn="0" Hold="8000" FadeOut="0">42</Step>
+   <Step Number="53" FadeIn="0" Hold="17000" FadeOut="0">42</Step>
+   <Step Number="54" FadeIn="0" Hold="8000" FadeOut="0">42</Step>
+   <Step Number="55" FadeIn="0" Hold="14500" FadeOut="0">42</Step>
+   <Step Number="56" FadeIn="0" Hold="4500" FadeOut="0">42</Step>
+   <Step Number="57" FadeIn="0" Hold="17000" FadeOut="0">42</Step>
+   <Step Number="58" FadeIn="0" Hold="10000" FadeOut="0">42</Step>
+   <Step Number="59" FadeIn="0" Hold="14000" FadeOut="0">42</Step>
+   <Step Number="60" FadeIn="0" Hold="12000" FadeOut="0">42</Step>
+   <Step Number="61" FadeIn="0" Hold="17000" FadeOut="0">42</Step>
+   <Step Number="62" FadeIn="0" Hold="15500" FadeOut="0">42</Step>
+   <Step Number="63" FadeIn="0" Hold="11500" FadeOut="0">42</Step>
+   <Step Number="64" FadeIn="0" Hold="8500" FadeOut="0">42</Step>
+   <Step Number="65" FadeIn="0" Hold="11000" FadeOut="0">42</Step>
+   <Step Number="66" FadeIn="0" Hold="5500" FadeOut="0">42</Step>
+   <Step Number="67" FadeIn="0" Hold="16500" FadeOut="0">42</Step>
+   <Step Number="68" FadeIn="0" Hold="6000" FadeOut="0">42</Step>
+   <Step Number="69" FadeIn="0" Hold="11000" FadeOut="0">42</Step>
+   <Step Number="70" FadeIn="0" Hold="15500" FadeOut="0">42</Step>
+   <Step Number="71" FadeIn="0" Hold="7500" FadeOut="0">42</Step>
+   <Step Number="72" FadeIn="0" Hold="5000" FadeOut="0">42</Step>
+   <Step Number="73" FadeIn="0" Hold="17500" FadeOut="0">42</Step>
+   <Step Number="74" FadeIn="0" Hold="17000" FadeOut="0">42</Step>
+   <Step Number="75" FadeIn="0" Hold="12500" FadeOut="0">42</Step>
+   <Step Number="76" FadeIn="0" Hold="6000" FadeOut="0">42</Step>
+   <Step Number="77" FadeIn="0" Hold="18000" FadeOut="0">42</Step>
+   <Step Number="78" FadeIn="0" Hold="14500" FadeOut="0">42</Step>
+   <Step Number="79" FadeIn="0" Hold="7000" FadeOut="0">42</Step>
   </Function>
-  <Function ID="302" Type="Scene" Name="Hengitys kenttä 01" Path="Tunnelma/osat">
+  <Function ID="312" Type="Scene" Name="Hengitys kenttä 01" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="0">0,0,1,0,2,74,3,0,4,0,5,20</FixtureVal>
    <FixtureVal ID="1">0,0,1,0,2,74,3,0,4,0,5,0</FixtureVal>
@@ -2218,7 +2517,7 @@ Oloaxolx</Manufacturer>
    <FixtureVal ID="18">0,0,1,0,2,15,3,0,4,0,5,0</FixtureVal>
    <FixtureVal ID="19">0,0,1,0,2,74,3,0,4,0,5,10</FixtureVal>
   </Function>
-  <Function ID="303" Type="Scene" Name="Hengitys kenttä 02" Path="Tunnelma/osat">
+  <Function ID="313" Type="Scene" Name="Hengitys kenttä 02" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="0">0,0,1,0,2,51,3,0,4,0,5,0</FixtureVal>
    <FixtureVal ID="1">0,0,1,0,2,45,3,0,4,0,5,0</FixtureVal>
@@ -2241,7 +2540,7 @@ Oloaxolx</Manufacturer>
    <FixtureVal ID="18">0,0,1,0,2,34,3,0,4,0,5,20</FixtureVal>
    <FixtureVal ID="19">0,0,1,0,2,19,3,0,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="304" Type="Scene" Name="Hengitys kenttä 03" Path="Tunnelma/osat">
+  <Function ID="314" Type="Scene" Name="Hengitys kenttä 03" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="0">0,0,1,0,2,79,3,0,4,0,5,0</FixtureVal>
    <FixtureVal ID="1">0,0,1,0,2,36,3,0,4,0,5,0</FixtureVal>
@@ -2264,7 +2563,7 @@ Oloaxolx</Manufacturer>
    <FixtureVal ID="18">0,0,1,0,2,34,3,0,4,0,5,20</FixtureVal>
    <FixtureVal ID="19">0,0,1,0,2,49,3,0,4,0,5,20</FixtureVal>
   </Function>
-  <Function ID="305" Type="Scene" Name="Hengitys kenttä 04" Path="Tunnelma/osat">
+  <Function ID="315" Type="Scene" Name="Hengitys kenttä 04" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="0">0,0,1,0,2,36,3,0,4,0,5,0</FixtureVal>
    <FixtureVal ID="1">0,0,1,0,2,60,3,0,4,0,5,0</FixtureVal>
@@ -2287,7 +2586,7 @@ Oloaxolx</Manufacturer>
    <FixtureVal ID="18">0,0,1,0,2,40,3,0,4,0,5,0</FixtureVal>
    <FixtureVal ID="19">0,0,1,0,2,61,3,0,4,0,5,10</FixtureVal>
   </Function>
-  <Function ID="306" Type="Scene" Name="Hengitys kenttä 05" Path="Tunnelma/osat">
+  <Function ID="316" Type="Scene" Name="Hengitys kenttä 05" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="0">0,0,1,0,2,74,3,0,4,0,5,20</FixtureVal>
    <FixtureVal ID="1">0,0,1,0,2,61,3,0,4,0,5,0</FixtureVal>
@@ -2310,7 +2609,7 @@ Oloaxolx</Manufacturer>
    <FixtureVal ID="18">0,0,1,0,2,73,3,0,4,0,5,0</FixtureVal>
    <FixtureVal ID="19">0,0,1,0,2,66,3,0,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="307" Type="Scene" Name="Hengitys kenttä 06" Path="Tunnelma/osat">
+  <Function ID="317" Type="Scene" Name="Hengitys kenttä 06" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="0">0,0,1,0,2,34,3,0,4,0,5,0</FixtureVal>
    <FixtureVal ID="1">0,0,1,0,2,53,3,0,4,0,5,0</FixtureVal>
@@ -2333,7 +2632,7 @@ Oloaxolx</Manufacturer>
    <FixtureVal ID="18">0,0,1,0,2,24,3,0,4,0,5,10</FixtureVal>
    <FixtureVal ID="19">0,0,1,0,2,69,3,0,4,0,5,10</FixtureVal>
   </Function>
-  <Function ID="308" Type="Scene" Name="Hengitys kenttä 07" Path="Tunnelma/osat">
+  <Function ID="318" Type="Scene" Name="Hengitys kenttä 07" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="0">0,0,1,0,2,77,3,0,4,0,5,0</FixtureVal>
    <FixtureVal ID="1">0,0,1,0,2,64,3,0,4,0,5,20</FixtureVal>
@@ -2356,7 +2655,7 @@ Oloaxolx</Manufacturer>
    <FixtureVal ID="18">0,0,1,0,2,70,3,0,4,0,5,0</FixtureVal>
    <FixtureVal ID="19">0,0,1,0,2,46,3,0,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="309" Type="Scene" Name="Hengitys kenttä 08" Path="Tunnelma/osat">
+  <Function ID="319" Type="Scene" Name="Hengitys kenttä 08" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="0">0,0,1,0,2,76,3,0,4,0,5,20</FixtureVal>
    <FixtureVal ID="1">0,0,1,0,2,33,3,0,4,0,5,10</FixtureVal>
@@ -2379,7 +2678,7 @@ Oloaxolx</Manufacturer>
    <FixtureVal ID="18">0,0,1,0,2,79,3,0,4,0,5,0</FixtureVal>
    <FixtureVal ID="19">0,0,1,0,2,17,3,0,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="310" Type="Scene" Name="Hengitys kenttä 09" Path="Tunnelma/osat">
+  <Function ID="320" Type="Scene" Name="Hengitys kenttä 09" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="0">0,0,1,0,2,68,3,0,4,0,5,10</FixtureVal>
    <FixtureVal ID="1">0,0,1,0,2,23,3,0,4,0,5,0</FixtureVal>
@@ -2402,7 +2701,7 @@ Oloaxolx</Manufacturer>
    <FixtureVal ID="18">0,0,1,0,2,61,3,0,4,0,5,0</FixtureVal>
    <FixtureVal ID="19">0,0,1,0,2,27,3,0,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="311" Type="Scene" Name="Hengitys kenttä 10" Path="Tunnelma/osat">
+  <Function ID="321" Type="Scene" Name="Hengitys kenttä 10" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="0">0,0,1,0,2,68,3,0,4,0,5,0</FixtureVal>
    <FixtureVal ID="1">0,0,1,0,2,36,3,0,4,0,5,0</FixtureVal>
@@ -2425,7 +2724,7 @@ Oloaxolx</Manufacturer>
    <FixtureVal ID="18">0,0,1,0,2,20,3,0,4,0,5,0</FixtureVal>
    <FixtureVal ID="19">0,0,1,0,2,42,3,0,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="312" Type="Scene" Name="Hengitys kenttä 11" Path="Tunnelma/osat">
+  <Function ID="322" Type="Scene" Name="Hengitys kenttä 11" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="0">0,0,1,0,2,51,3,0,4,0,5,10</FixtureVal>
    <FixtureVal ID="1">0,0,1,0,2,67,3,0,4,0,5,0</FixtureVal>
@@ -2448,7 +2747,7 @@ Oloaxolx</Manufacturer>
    <FixtureVal ID="18">0,0,1,0,2,38,3,0,4,0,5,0</FixtureVal>
    <FixtureVal ID="19">0,0,1,0,2,41,3,0,4,0,5,10</FixtureVal>
   </Function>
-  <Function ID="313" Type="Scene" Name="Hengitys kenttä 12" Path="Tunnelma/osat">
+  <Function ID="323" Type="Scene" Name="Hengitys kenttä 12" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="0">0,0,1,0,2,28,3,0,4,0,5,10</FixtureVal>
    <FixtureVal ID="1">0,0,1,0,2,30,3,0,4,0,5,0</FixtureVal>
@@ -2471,7 +2770,7 @@ Oloaxolx</Manufacturer>
    <FixtureVal ID="18">0,0,1,0,2,30,3,0,4,0,5,10</FixtureVal>
    <FixtureVal ID="19">0,0,1,0,2,60,3,0,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="314" Type="Scene" Name="Hengitys kenttä 13" Path="Tunnelma/osat">
+  <Function ID="324" Type="Scene" Name="Hengitys kenttä 13" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="0">0,0,1,0,2,17,3,0,4,0,5,10</FixtureVal>
    <FixtureVal ID="1">0,0,1,0,2,33,3,0,4,0,5,0</FixtureVal>
@@ -2494,7 +2793,7 @@ Oloaxolx</Manufacturer>
    <FixtureVal ID="18">0,0,1,0,2,40,3,0,4,0,5,20</FixtureVal>
    <FixtureVal ID="19">0,0,1,0,2,69,3,0,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="315" Type="Scene" Name="Hengitys kenttä 14" Path="Tunnelma/osat">
+  <Function ID="325" Type="Scene" Name="Hengitys kenttä 14" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="0">0,0,1,0,2,17,3,0,4,0,5,0</FixtureVal>
    <FixtureVal ID="1">0,0,1,0,2,31,3,0,4,0,5,20</FixtureVal>
@@ -2517,7 +2816,7 @@ Oloaxolx</Manufacturer>
    <FixtureVal ID="18">0,0,1,0,2,75,3,0,4,0,5,20</FixtureVal>
    <FixtureVal ID="19">0,0,1,0,2,46,3,0,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="316" Type="Scene" Name="Hengitys kenttä 15" Path="Tunnelma/osat">
+  <Function ID="326" Type="Scene" Name="Hengitys kenttä 15" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="0">0,0,1,0,2,60,3,0,4,0,5,0</FixtureVal>
    <FixtureVal ID="1">0,0,1,0,2,41,3,0,4,0,5,0</FixtureVal>
@@ -2540,7 +2839,7 @@ Oloaxolx</Manufacturer>
    <FixtureVal ID="18">0,0,1,0,2,38,3,0,4,0,5,0</FixtureVal>
    <FixtureVal ID="19">0,0,1,0,2,34,3,0,4,0,5,0</FixtureVal>
   </Function>
-  <Function ID="317" Type="Scene" Name="Hengitys kenttä 16" Path="Tunnelma/osat">
+  <Function ID="327" Type="Scene" Name="Hengitys kenttä 16" Path="Tunnelma/osat">
    <Speed FadeIn="0" FadeOut="0" Duration="0"/>
    <FixtureVal ID="0">0,0,1,0,2,36,3,0,4,0,5,0</FixtureVal>
    <FixtureVal ID="1">0,0,1,0,2,51,3,0,4,0,5,0</FixtureVal>
@@ -2562,6 +2861,588 @@ Oloaxolx</Manufacturer>
    <FixtureVal ID="17">0,0,1,0,2,45,3,0,4,0,5,0</FixtureVal>
    <FixtureVal ID="18">0,0,1,0,2,31,3,0,4,0,5,0</FixtureVal>
    <FixtureVal ID="19">0,0,1,0,2,38,3,0,4,0,5,20</FixtureVal>
+  </Function>
+  <Function ID="328" Type="Scene" Name="Lämmin kenttä 01" Path="Tunnelma/osat">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="0">0,44,1,0,2,0,3,0,4,26,5,0</FixtureVal>
+   <FixtureVal ID="1">0,8,1,0,2,0,3,0,4,27,5,0</FixtureVal>
+   <FixtureVal ID="2">0,14,1,0,2,0,3,0,4,46,5,0</FixtureVal>
+   <FixtureVal ID="3">0,21,1,0,2,0,3,0,4,3,5,0</FixtureVal>
+   <FixtureVal ID="4">0,43,1,0,2,0,3,0,4,26,5,0</FixtureVal>
+   <FixtureVal ID="5">0,15,1,0,2,0,3,0,4,51,5,0</FixtureVal>
+   <FixtureVal ID="6">0,45,1,0,2,0,3,0,4,27,5,0</FixtureVal>
+   <FixtureVal ID="7">0,73,1,0,2,0,3,0,4,44,5,0</FixtureVal>
+   <FixtureVal ID="8">0,59,1,0,2,0,3,0,4,9,5,0</FixtureVal>
+   <FixtureVal ID="9">0,41,1,0,2,0,3,0,4,6,5,0</FixtureVal>
+   <FixtureVal ID="10">0,76,1,0,2,0,3,0,4,11,5,0</FixtureVal>
+   <FixtureVal ID="11">0,39,1,0,2,0,3,0,4,6,5,0</FixtureVal>
+   <FixtureVal ID="12">0,71,1,0,2,0,3,0,4,43,5,0</FixtureVal>
+   <FixtureVal ID="13">0,19,1,0,2,0,3,0,4,64,5,0</FixtureVal>
+   <FixtureVal ID="14">0,29,1,0,2,0,3,0,4,17,5,0</FixtureVal>
+   <FixtureVal ID="15">0,28,1,0,2,0,3,0,4,17,5,0</FixtureVal>
+   <FixtureVal ID="16">0,77,1,0,2,0,3,0,4,12,5,0</FixtureVal>
+   <FixtureVal ID="17">0,17,1,0,2,0,3,0,4,58,5,0</FixtureVal>
+   <FixtureVal ID="18">0,21,1,0,2,0,3,0,4,3,5,0</FixtureVal>
+   <FixtureVal ID="19">0,13,1,0,2,0,3,0,4,42,5,0</FixtureVal>
+  </Function>
+  <Function ID="329" Type="Scene" Name="Lämmin kenttä 02" Path="Tunnelma/osat">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="0">0,21,1,0,2,0,3,0,4,70,5,0</FixtureVal>
+   <FixtureVal ID="1">0,29,1,0,2,0,3,0,4,17,5,0</FixtureVal>
+   <FixtureVal ID="2">0,32,1,12,2,0,3,0,4,64,5,0</FixtureVal>
+   <FixtureVal ID="3">0,77,1,0,2,0,3,0,4,12,5,0</FixtureVal>
+   <FixtureVal ID="4">0,17,1,0,2,0,3,0,4,56,5,0</FixtureVal>
+   <FixtureVal ID="5">0,77,1,0,2,0,3,0,4,46,5,0</FixtureVal>
+   <FixtureVal ID="6">0,67,1,0,2,0,3,0,4,40,5,0</FixtureVal>
+   <FixtureVal ID="7">0,23,1,0,2,0,3,0,4,14,5,0</FixtureVal>
+   <FixtureVal ID="8">0,29,1,0,2,0,3,0,4,17,5,0</FixtureVal>
+   <FixtureVal ID="9">0,8,1,0,2,0,3,0,4,28,5,0</FixtureVal>
+   <FixtureVal ID="10">0,8,1,0,2,0,3,0,4,28,5,0</FixtureVal>
+   <FixtureVal ID="11">0,20,1,0,2,0,3,0,4,67,5,0</FixtureVal>
+   <FixtureVal ID="12">0,76,1,0,2,0,3,0,4,46,5,0</FixtureVal>
+   <FixtureVal ID="13">0,26,1,10,2,0,3,0,4,53,5,0</FixtureVal>
+   <FixtureVal ID="14">0,53,1,0,2,0,3,0,4,32,5,0</FixtureVal>
+   <FixtureVal ID="15">0,63,1,0,2,0,3,0,4,38,5,0</FixtureVal>
+   <FixtureVal ID="16">0,36,1,0,2,0,3,0,4,5,5,0</FixtureVal>
+   <FixtureVal ID="17">0,20,1,0,2,0,3,0,4,12,5,0</FixtureVal>
+   <FixtureVal ID="18">0,44,1,0,2,0,3,0,4,7,5,0</FixtureVal>
+   <FixtureVal ID="19">0,31,1,11,2,0,3,0,4,62,5,0</FixtureVal>
+  </Function>
+  <Function ID="330" Type="Scene" Name="Lämmin kenttä 03" Path="Tunnelma/osat">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="0">0,15,1,0,2,0,3,0,4,49,5,0</FixtureVal>
+   <FixtureVal ID="1">0,66,1,0,2,0,3,0,4,40,5,0</FixtureVal>
+   <FixtureVal ID="2">0,10,1,0,2,0,3,0,4,33,5,0</FixtureVal>
+   <FixtureVal ID="3">0,20,1,7,2,0,3,0,4,40,5,0</FixtureVal>
+   <FixtureVal ID="4">0,34,1,0,2,0,3,0,4,20,5,0</FixtureVal>
+   <FixtureVal ID="5">0,58,1,0,2,0,3,0,4,35,5,0</FixtureVal>
+   <FixtureVal ID="6">0,74,1,0,2,0,3,0,4,11,5,0</FixtureVal>
+   <FixtureVal ID="7">0,36,1,0,2,0,3,0,4,5,5,0</FixtureVal>
+   <FixtureVal ID="8">0,26,1,10,2,0,3,0,4,53,5,0</FixtureVal>
+   <FixtureVal ID="9">0,70,1,0,2,0,3,0,4,10,5,0</FixtureVal>
+   <FixtureVal ID="10">0,41,1,0,2,0,3,0,4,25,5,0</FixtureVal>
+   <FixtureVal ID="11">0,54,1,0,2,0,3,0,4,8,5,0</FixtureVal>
+   <FixtureVal ID="12">0,22,1,0,2,0,3,0,4,13,5,0</FixtureVal>
+   <FixtureVal ID="13">0,10,1,0,2,0,3,0,4,35,5,0</FixtureVal>
+   <FixtureVal ID="14">0,68,1,0,2,0,3,0,4,41,5,0</FixtureVal>
+   <FixtureVal ID="15">0,33,1,0,2,0,3,0,4,20,5,0</FixtureVal>
+   <FixtureVal ID="16">0,18,1,0,2,0,3,0,4,60,5,0</FixtureVal>
+   <FixtureVal ID="17">0,40,1,0,2,0,3,0,4,24,5,0</FixtureVal>
+   <FixtureVal ID="18">0,48,1,0,2,0,3,0,4,7,5,0</FixtureVal>
+   <FixtureVal ID="19">0,62,1,0,2,0,3,0,4,9,5,0</FixtureVal>
+  </Function>
+  <Function ID="331" Type="Scene" Name="Lämmin kenttä 04" Path="Tunnelma/osat">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="0">0,6,1,0,2,0,3,0,4,20,5,0</FixtureVal>
+   <FixtureVal ID="1">0,25,1,0,2,0,3,0,4,15,5,0</FixtureVal>
+   <FixtureVal ID="2">0,38,1,0,2,0,3,0,4,23,5,0</FixtureVal>
+   <FixtureVal ID="3">0,39,1,0,2,0,3,0,4,23,5,0</FixtureVal>
+   <FixtureVal ID="4">0,25,1,0,2,0,3,0,4,15,5,0</FixtureVal>
+   <FixtureVal ID="5">0,47,1,0,2,0,3,0,4,28,5,0</FixtureVal>
+   <FixtureVal ID="6">0,61,1,0,2,0,3,0,4,9,5,0</FixtureVal>
+   <FixtureVal ID="7">0,19,1,0,2,0,3,0,4,62,5,0</FixtureVal>
+   <FixtureVal ID="8">0,53,1,0,2,0,3,0,4,32,5,0</FixtureVal>
+   <FixtureVal ID="9">0,7,1,0,2,0,3,0,4,22,5,0</FixtureVal>
+   <FixtureVal ID="10">0,49,1,0,2,0,3,0,4,7,5,0</FixtureVal>
+   <FixtureVal ID="11">0,65,1,0,2,0,3,0,4,39,5,0</FixtureVal>
+   <FixtureVal ID="12">0,20,1,0,2,0,3,0,4,65,5,0</FixtureVal>
+   <FixtureVal ID="13">0,16,1,6,2,0,3,0,4,32,5,0</FixtureVal>
+   <FixtureVal ID="14">0,18,1,0,2,0,3,0,4,59,5,0</FixtureVal>
+   <FixtureVal ID="15">0,69,1,0,2,0,3,0,4,41,5,0</FixtureVal>
+   <FixtureVal ID="16">0,21,1,0,2,0,3,0,4,70,5,0</FixtureVal>
+   <FixtureVal ID="17">0,22,1,8,2,0,3,0,4,45,5,0</FixtureVal>
+   <FixtureVal ID="18">0,10,1,3,2,0,3,0,4,19,5,0</FixtureVal>
+   <FixtureVal ID="19">0,20,1,0,2,0,3,0,4,65,5,0</FixtureVal>
+  </Function>
+  <Function ID="332" Type="Scene" Name="Lämmin kenttä 05" Path="Tunnelma/osat">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="0">0,51,1,0,2,0,3,0,4,31,5,0</FixtureVal>
+   <FixtureVal ID="1">0,21,1,0,2,0,3,0,4,13,5,0</FixtureVal>
+   <FixtureVal ID="2">0,20,1,0,2,0,3,0,4,12,5,0</FixtureVal>
+   <FixtureVal ID="3">0,63,1,0,2,0,3,0,4,9,5,0</FixtureVal>
+   <FixtureVal ID="4">0,31,1,0,2,0,3,0,4,19,5,0</FixtureVal>
+   <FixtureVal ID="5">0,74,1,0,2,0,3,0,4,44,5,0</FixtureVal>
+   <FixtureVal ID="6">0,32,1,0,2,0,3,0,4,19,5,0</FixtureVal>
+   <FixtureVal ID="7">0,47,1,0,2,0,3,0,4,7,5,0</FixtureVal>
+   <FixtureVal ID="8">0,14,1,0,2,0,3,0,4,45,5,0</FixtureVal>
+   <FixtureVal ID="9">0,7,1,0,2,0,3,0,4,24,5,0</FixtureVal>
+   <FixtureVal ID="10">0,20,1,0,2,0,3,0,4,3,5,0</FixtureVal>
+   <FixtureVal ID="11">0,41,1,0,2,0,3,0,4,25,5,0</FixtureVal>
+   <FixtureVal ID="12">0,66,1,0,2,0,3,0,4,10,5,0</FixtureVal>
+   <FixtureVal ID="13">0,17,1,0,2,0,3,0,4,10,5,0</FixtureVal>
+   <FixtureVal ID="14">0,15,1,0,2,0,3,0,4,50,5,0</FixtureVal>
+   <FixtureVal ID="15">0,16,1,0,2,0,3,0,4,54,5,0</FixtureVal>
+   <FixtureVal ID="16">0,15,1,0,2,0,3,0,4,2,5,0</FixtureVal>
+   <FixtureVal ID="17">0,67,1,0,2,0,3,0,4,40,5,0</FixtureVal>
+   <FixtureVal ID="18">0,49,1,0,2,0,3,0,4,29,5,0</FixtureVal>
+   <FixtureVal ID="19">0,73,1,0,2,0,3,0,4,11,5,0</FixtureVal>
+  </Function>
+  <Function ID="333" Type="Scene" Name="Lämmin kenttä 06" Path="Tunnelma/osat">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="0">0,59,1,0,2,0,3,0,4,35,5,0</FixtureVal>
+   <FixtureVal ID="1">0,76,1,0,2,0,3,0,4,46,5,0</FixtureVal>
+   <FixtureVal ID="2">0,32,1,0,2,0,3,0,4,19,5,0</FixtureVal>
+   <FixtureVal ID="3">0,20,1,0,2,0,3,0,4,12,5,0</FixtureVal>
+   <FixtureVal ID="4">0,65,1,0,2,0,3,0,4,39,5,0</FixtureVal>
+   <FixtureVal ID="5">0,27,1,0,2,0,3,0,4,16,5,0</FixtureVal>
+   <FixtureVal ID="6">0,9,1,0,2,0,3,0,4,29,5,0</FixtureVal>
+   <FixtureVal ID="7">0,22,1,0,2,0,3,0,4,73,5,0</FixtureVal>
+   <FixtureVal ID="8">0,19,1,0,2,0,3,0,4,11,5,0</FixtureVal>
+   <FixtureVal ID="9">0,22,1,0,2,0,3,0,4,3,5,0</FixtureVal>
+   <FixtureVal ID="10">0,32,1,0,2,0,3,0,4,5,5,0</FixtureVal>
+   <FixtureVal ID="11">0,47,1,0,2,0,3,0,4,28,5,0</FixtureVal>
+   <FixtureVal ID="12">0,29,1,0,2,0,3,0,4,17,5,0</FixtureVal>
+   <FixtureVal ID="13">0,7,1,0,2,0,3,0,4,23,5,0</FixtureVal>
+   <FixtureVal ID="14">0,50,1,0,2,0,3,0,4,30,5,0</FixtureVal>
+   <FixtureVal ID="15">0,69,1,0,2,0,3,0,4,41,5,0</FixtureVal>
+   <FixtureVal ID="16">0,52,1,0,2,0,3,0,4,31,5,0</FixtureVal>
+   <FixtureVal ID="17">0,35,1,0,2,0,3,0,4,21,5,0</FixtureVal>
+   <FixtureVal ID="18">0,8,1,0,2,0,3,0,4,27,5,0</FixtureVal>
+   <FixtureVal ID="19">0,26,1,0,2,0,3,0,4,16,5,0</FixtureVal>
+  </Function>
+  <Function ID="334" Type="Scene" Name="Lämmin kenttä 07" Path="Tunnelma/osat">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="0">0,15,1,0,2,0,3,0,4,2,5,0</FixtureVal>
+   <FixtureVal ID="1">0,61,1,0,2,0,3,0,4,9,5,0</FixtureVal>
+   <FixtureVal ID="2">0,50,1,0,2,0,3,0,4,30,5,0</FixtureVal>
+   <FixtureVal ID="3">0,58,1,0,2,0,3,0,4,35,5,0</FixtureVal>
+   <FixtureVal ID="4">0,67,1,0,2,0,3,0,4,10,5,0</FixtureVal>
+   <FixtureVal ID="5">0,10,1,0,2,0,3,0,4,35,5,0</FixtureVal>
+   <FixtureVal ID="6">0,6,1,0,2,0,3,0,4,19,5,0</FixtureVal>
+   <FixtureVal ID="7">0,72,1,0,2,0,3,0,4,43,5,0</FixtureVal>
+   <FixtureVal ID="8">0,22,1,0,2,0,3,0,4,72,5,0</FixtureVal>
+   <FixtureVal ID="9">0,14,1,0,2,0,3,0,4,47,5,0</FixtureVal>
+   <FixtureVal ID="10">0,18,1,0,2,0,3,0,4,3,5,0</FixtureVal>
+   <FixtureVal ID="11">0,23,1,0,2,0,3,0,4,78,5,0</FixtureVal>
+   <FixtureVal ID="12">0,27,1,0,2,0,3,0,4,4,5,0</FixtureVal>
+   <FixtureVal ID="13">0,30,1,0,2,0,3,0,4,18,5,0</FixtureVal>
+   <FixtureVal ID="14">0,74,1,0,2,0,3,0,4,44,5,0</FixtureVal>
+   <FixtureVal ID="15">0,16,1,0,2,0,3,0,4,10,5,0</FixtureVal>
+   <FixtureVal ID="16">0,77,1,0,2,0,3,0,4,12,5,0</FixtureVal>
+   <FixtureVal ID="17">0,20,1,0,2,0,3,0,4,3,5,0</FixtureVal>
+   <FixtureVal ID="18">0,10,1,4,2,0,3,0,4,20,5,0</FixtureVal>
+   <FixtureVal ID="19">0,42,1,0,2,0,3,0,4,25,5,0</FixtureVal>
+  </Function>
+  <Function ID="335" Type="Scene" Name="Lämmin kenttä 08" Path="Tunnelma/osat">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="0">0,66,1,0,2,0,3,0,4,10,5,0</FixtureVal>
+   <FixtureVal ID="1">0,34,1,0,2,0,3,0,4,20,5,0</FixtureVal>
+   <FixtureVal ID="2">0,75,1,0,2,0,3,0,4,11,5,0</FixtureVal>
+   <FixtureVal ID="3">0,36,1,0,2,0,3,0,4,5,5,0</FixtureVal>
+   <FixtureVal ID="4">0,23,1,0,2,0,3,0,4,3,5,0</FixtureVal>
+   <FixtureVal ID="5">0,43,1,0,2,0,3,0,4,6,5,0</FixtureVal>
+   <FixtureVal ID="6">0,34,1,12,2,0,3,0,4,68,5,0</FixtureVal>
+   <FixtureVal ID="7">0,24,1,0,2,0,3,0,4,4,5,0</FixtureVal>
+   <FixtureVal ID="8">0,69,1,0,2,0,3,0,4,10,5,0</FixtureVal>
+   <FixtureVal ID="9">0,43,1,0,2,0,3,0,4,26,5,0</FixtureVal>
+   <FixtureVal ID="10">0,23,1,0,2,0,3,0,4,76,5,0</FixtureVal>
+   <FixtureVal ID="11">0,28,1,0,2,0,3,0,4,4,5,0</FixtureVal>
+   <FixtureVal ID="12">0,34,1,12,2,0,3,0,4,67,5,0</FixtureVal>
+   <FixtureVal ID="13">0,14,1,0,2,0,3,0,4,46,5,0</FixtureVal>
+   <FixtureVal ID="14">0,22,1,8,2,0,3,0,4,44,5,0</FixtureVal>
+   <FixtureVal ID="15">0,43,1,0,2,0,3,0,4,6,5,0</FixtureVal>
+   <FixtureVal ID="16">0,56,1,0,2,0,3,0,4,34,5,0</FixtureVal>
+   <FixtureVal ID="17">0,11,1,4,2,0,3,0,4,22,5,0</FixtureVal>
+   <FixtureVal ID="18">0,12,1,0,2,0,3,0,4,40,5,0</FixtureVal>
+   <FixtureVal ID="19">0,12,1,0,2,0,3,0,4,41,5,0</FixtureVal>
+  </Function>
+  <Function ID="336" Type="Scene" Name="Lämmin kenttä 09" Path="Tunnelma/osat">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="0">0,6,1,0,2,0,3,0,4,19,5,0</FixtureVal>
+   <FixtureVal ID="1">0,11,1,0,2,0,3,0,4,38,5,0</FixtureVal>
+   <FixtureVal ID="2">0,27,1,10,2,0,3,0,4,54,5,0</FixtureVal>
+   <FixtureVal ID="3">0,18,1,0,2,0,3,0,4,60,5,0</FixtureVal>
+   <FixtureVal ID="4">0,22,1,0,2,0,3,0,4,72,5,0</FixtureVal>
+   <FixtureVal ID="5">0,34,1,0,2,0,3,0,4,20,5,0</FixtureVal>
+   <FixtureVal ID="6">0,44,1,0,2,0,3,0,4,7,5,0</FixtureVal>
+   <FixtureVal ID="7">0,16,1,6,2,0,3,0,4,33,5,0</FixtureVal>
+   <FixtureVal ID="8">0,65,1,0,2,0,3,0,4,39,5,0</FixtureVal>
+   <FixtureVal ID="9">0,33,1,0,2,0,3,0,4,5,5,0</FixtureVal>
+   <FixtureVal ID="10">0,31,1,0,2,0,3,0,4,19,5,0</FixtureVal>
+   <FixtureVal ID="11">0,49,1,0,2,0,3,0,4,29,5,0</FixtureVal>
+   <FixtureVal ID="12">0,6,1,0,2,0,3,0,4,21,5,0</FixtureVal>
+   <FixtureVal ID="13">0,21,1,0,2,0,3,0,4,71,5,0</FixtureVal>
+   <FixtureVal ID="14">0,23,1,8,2,0,3,0,4,46,5,0</FixtureVal>
+   <FixtureVal ID="15">0,42,1,0,2,0,3,0,4,6,5,0</FixtureVal>
+   <FixtureVal ID="16">0,56,1,0,2,0,3,0,4,34,5,0</FixtureVal>
+   <FixtureVal ID="17">0,34,1,0,2,0,3,0,4,20,5,0</FixtureVal>
+   <FixtureVal ID="18">0,12,1,0,2,0,3,0,4,39,5,0</FixtureVal>
+   <FixtureVal ID="19">0,48,1,0,2,0,3,0,4,29,5,0</FixtureVal>
+  </Function>
+  <Function ID="337" Type="Scene" Name="Lämmin kenttä 10" Path="Tunnelma/osat">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="0">0,12,1,0,2,0,3,0,4,41,5,0</FixtureVal>
+   <FixtureVal ID="1">0,42,1,0,2,0,3,0,4,6,5,0</FixtureVal>
+   <FixtureVal ID="2">0,26,1,9,2,0,3,0,4,52,5,0</FixtureVal>
+   <FixtureVal ID="3">0,67,1,0,2,0,3,0,4,40,5,0</FixtureVal>
+   <FixtureVal ID="4">0,45,1,0,2,0,3,0,4,27,5,0</FixtureVal>
+   <FixtureVal ID="5">0,21,1,0,2,0,3,0,4,69,5,0</FixtureVal>
+   <FixtureVal ID="6">0,7,1,0,2,0,3,0,4,23,5,0</FixtureVal>
+   <FixtureVal ID="7">0,19,1,0,2,0,3,0,4,64,5,0</FixtureVal>
+   <FixtureVal ID="8">0,10,1,0,2,0,3,0,4,32,5,0</FixtureVal>
+   <FixtureVal ID="9">0,20,1,0,2,0,3,0,4,3,5,0</FixtureVal>
+   <FixtureVal ID="10">0,15,1,0,2,0,3,0,4,9,5,0</FixtureVal>
+   <FixtureVal ID="11">0,61,1,0,2,0,3,0,4,37,5,0</FixtureVal>
+   <FixtureVal ID="12">0,6,1,0,2,0,3,0,4,21,5,0</FixtureVal>
+   <FixtureVal ID="13">0,15,1,0,2,0,3,0,4,49,5,0</FixtureVal>
+   <FixtureVal ID="14">0,9,1,0,2,0,3,0,4,29,5,0</FixtureVal>
+   <FixtureVal ID="15">0,32,1,0,2,0,3,0,4,5,5,0</FixtureVal>
+   <FixtureVal ID="16">0,23,1,0,2,0,3,0,4,76,5,0</FixtureVal>
+   <FixtureVal ID="17">0,48,1,0,2,0,3,0,4,29,5,0</FixtureVal>
+   <FixtureVal ID="18">0,44,1,0,2,0,3,0,4,26,5,0</FixtureVal>
+   <FixtureVal ID="19">0,40,1,0,2,0,3,0,4,6,5,0</FixtureVal>
+  </Function>
+  <Function ID="338" Type="Scene" Name="Lämmin kenttä 11" Path="Tunnelma/osat">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="0">0,22,1,0,2,0,3,0,4,72,5,0</FixtureVal>
+   <FixtureVal ID="1">0,26,1,0,2,0,3,0,4,16,5,0</FixtureVal>
+   <FixtureVal ID="2">0,49,1,0,2,0,3,0,4,29,5,0</FixtureVal>
+   <FixtureVal ID="3">0,71,1,0,2,0,3,0,4,11,5,0</FixtureVal>
+   <FixtureVal ID="4">0,38,1,0,2,0,3,0,4,6,5,0</FixtureVal>
+   <FixtureVal ID="5">0,7,1,0,2,0,3,0,4,22,5,0</FixtureVal>
+   <FixtureVal ID="6">0,56,1,0,2,0,3,0,4,8,5,0</FixtureVal>
+   <FixtureVal ID="7">0,58,1,0,2,0,3,0,4,9,5,0</FixtureVal>
+   <FixtureVal ID="8">0,16,1,0,2,0,3,0,4,53,5,0</FixtureVal>
+   <FixtureVal ID="9">0,23,1,0,2,0,3,0,4,14,5,0</FixtureVal>
+   <FixtureVal ID="10">0,21,1,0,2,0,3,0,4,70,5,0</FixtureVal>
+   <FixtureVal ID="11">0,16,1,0,2,0,3,0,4,10,5,0</FixtureVal>
+   <FixtureVal ID="12">0,64,1,0,2,0,3,0,4,38,5,0</FixtureVal>
+   <FixtureVal ID="13">0,43,1,0,2,0,3,0,4,26,5,0</FixtureVal>
+   <FixtureVal ID="14">0,31,1,0,2,0,3,0,4,19,5,0</FixtureVal>
+   <FixtureVal ID="15">0,16,1,0,2,0,3,0,4,10,5,0</FixtureVal>
+   <FixtureVal ID="16">0,58,1,0,2,0,3,0,4,35,5,0</FixtureVal>
+   <FixtureVal ID="17">0,22,1,0,2,0,3,0,4,3,5,0</FixtureVal>
+   <FixtureVal ID="18">0,8,1,0,2,0,3,0,4,25,5,0</FixtureVal>
+   <FixtureVal ID="19">0,51,1,0,2,0,3,0,4,8,5,0</FixtureVal>
+  </Function>
+  <Function ID="339" Type="Scene" Name="Lämmin kenttä 12" Path="Tunnelma/osat">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="0">0,73,1,0,2,0,3,0,4,44,5,0</FixtureVal>
+   <FixtureVal ID="1">0,65,1,0,2,0,3,0,4,10,5,0</FixtureVal>
+   <FixtureVal ID="2">0,11,1,0,2,0,3,0,4,37,5,0</FixtureVal>
+   <FixtureVal ID="3">0,13,1,0,2,0,3,0,4,44,5,0</FixtureVal>
+   <FixtureVal ID="4">0,23,1,0,2,0,3,0,4,78,5,0</FixtureVal>
+   <FixtureVal ID="5">0,23,1,0,2,0,3,0,4,14,5,0</FixtureVal>
+   <FixtureVal ID="6">0,13,1,0,2,0,3,0,4,42,5,0</FixtureVal>
+   <FixtureVal ID="7">0,21,1,0,2,0,3,0,4,13,5,0</FixtureVal>
+   <FixtureVal ID="8">0,29,1,0,2,0,3,0,4,17,5,0</FixtureVal>
+   <FixtureVal ID="9">0,50,1,0,2,0,3,0,4,8,5,0</FixtureVal>
+   <FixtureVal ID="10">0,48,1,0,2,0,3,0,4,7,5,0</FixtureVal>
+   <FixtureVal ID="11">0,17,1,0,2,0,3,0,4,56,5,0</FixtureVal>
+   <FixtureVal ID="12">0,38,1,0,2,0,3,0,4,23,5,0</FixtureVal>
+   <FixtureVal ID="13">0,23,1,0,2,0,3,0,4,14,5,0</FixtureVal>
+   <FixtureVal ID="14">0,74,1,0,2,0,3,0,4,44,5,0</FixtureVal>
+   <FixtureVal ID="15">0,17,1,6,2,0,3,0,4,34,5,0</FixtureVal>
+   <FixtureVal ID="16">0,58,1,0,2,0,3,0,4,35,5,0</FixtureVal>
+   <FixtureVal ID="17">0,66,1,0,2,0,3,0,4,40,5,0</FixtureVal>
+   <FixtureVal ID="18">0,49,1,0,2,0,3,0,4,7,5,0</FixtureVal>
+   <FixtureVal ID="19">0,35,1,0,2,0,3,0,4,21,5,0</FixtureVal>
+  </Function>
+  <Function ID="340" Type="Scene" Name="Lämmin kenttä 13" Path="Tunnelma/osat">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="0">0,54,1,0,2,0,3,0,4,8,5,0</FixtureVal>
+   <FixtureVal ID="1">0,20,1,0,2,0,3,0,4,67,5,0</FixtureVal>
+   <FixtureVal ID="2">0,60,1,0,2,0,3,0,4,9,5,0</FixtureVal>
+   <FixtureVal ID="3">0,21,1,0,2,0,3,0,4,13,5,0</FixtureVal>
+   <FixtureVal ID="4">0,38,1,0,2,0,3,0,4,23,5,0</FixtureVal>
+   <FixtureVal ID="5">0,77,1,0,2,0,3,0,4,46,5,0</FixtureVal>
+   <FixtureVal ID="6">0,20,1,0,2,0,3,0,4,3,5,0</FixtureVal>
+   <FixtureVal ID="7">0,79,1,0,2,0,3,0,4,47,5,0</FixtureVal>
+   <FixtureVal ID="8">0,14,1,0,2,0,3,0,4,46,5,0</FixtureVal>
+   <FixtureVal ID="9">0,15,1,0,2,0,3,0,4,50,5,0</FixtureVal>
+   <FixtureVal ID="10">0,7,1,0,2,0,3,0,4,22,5,0</FixtureVal>
+   <FixtureVal ID="11">0,16,1,6,2,0,3,0,4,32,5,0</FixtureVal>
+   <FixtureVal ID="12">0,8,1,0,2,0,3,0,4,27,5,0</FixtureVal>
+   <FixtureVal ID="13">0,36,1,0,2,0,3,0,4,22,5,0</FixtureVal>
+   <FixtureVal ID="14">0,19,1,0,2,0,3,0,4,62,5,0</FixtureVal>
+   <FixtureVal ID="15">0,27,1,0,2,0,3,0,4,16,5,0</FixtureVal>
+   <FixtureVal ID="16">0,74,1,0,2,0,3,0,4,11,5,0</FixtureVal>
+   <FixtureVal ID="17">0,7,1,0,2,0,3,0,4,23,5,0</FixtureVal>
+   <FixtureVal ID="18">0,26,1,9,2,0,3,0,4,52,5,0</FixtureVal>
+   <FixtureVal ID="19">0,30,1,0,2,0,3,0,4,4,5,0</FixtureVal>
+  </Function>
+  <Function ID="341" Type="Scene" Name="Lämmin kenttä 14" Path="Tunnelma/osat">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="0">0,27,1,0,2,0,3,0,4,4,5,0</FixtureVal>
+   <FixtureVal ID="1">0,57,1,0,2,0,3,0,4,34,5,0</FixtureVal>
+   <FixtureVal ID="2">0,64,1,0,2,0,3,0,4,38,5,0</FixtureVal>
+   <FixtureVal ID="3">0,54,1,0,2,0,3,0,4,8,5,0</FixtureVal>
+   <FixtureVal ID="4">0,68,1,0,2,0,3,0,4,10,5,0</FixtureVal>
+   <FixtureVal ID="5">0,70,1,0,2,0,3,0,4,10,5,0</FixtureVal>
+   <FixtureVal ID="6">0,8,1,0,2,0,3,0,4,25,5,0</FixtureVal>
+   <FixtureVal ID="7">0,28,1,0,2,0,3,0,4,4,5,0</FixtureVal>
+   <FixtureVal ID="8">0,16,1,0,2,0,3,0,4,2,5,0</FixtureVal>
+   <FixtureVal ID="9">0,8,1,3,2,0,3,0,4,16,5,0</FixtureVal>
+   <FixtureVal ID="10">0,15,1,0,2,0,3,0,4,50,5,0</FixtureVal>
+   <FixtureVal ID="11">0,30,1,11,2,0,3,0,4,61,5,0</FixtureVal>
+   <FixtureVal ID="12">0,18,1,0,2,0,3,0,4,61,5,0</FixtureVal>
+   <FixtureVal ID="13">0,43,1,0,2,0,3,0,4,26,5,0</FixtureVal>
+   <FixtureVal ID="14">0,29,1,0,2,0,3,0,4,4,5,0</FixtureVal>
+   <FixtureVal ID="15">0,7,1,0,2,0,3,0,4,24,5,0</FixtureVal>
+   <FixtureVal ID="16">0,60,1,0,2,0,3,0,4,36,5,0</FixtureVal>
+   <FixtureVal ID="17">0,77,1,0,2,0,3,0,4,46,5,0</FixtureVal>
+   <FixtureVal ID="18">0,15,1,0,2,0,3,0,4,9,5,0</FixtureVal>
+   <FixtureVal ID="19">0,67,1,0,2,0,3,0,4,40,5,0</FixtureVal>
+  </Function>
+  <Function ID="342" Type="Scene" Name="Lämmin kenttä 15" Path="Tunnelma/osat">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="0">0,22,1,0,2,0,3,0,4,13,5,0</FixtureVal>
+   <FixtureVal ID="1">0,7,1,0,2,0,3,0,4,24,5,0</FixtureVal>
+   <FixtureVal ID="2">0,18,1,7,2,0,3,0,4,37,5,0</FixtureVal>
+   <FixtureVal ID="3">0,34,1,0,2,0,3,0,4,5,5,0</FixtureVal>
+   <FixtureVal ID="4">0,77,1,0,2,0,3,0,4,46,5,0</FixtureVal>
+   <FixtureVal ID="5">0,18,1,0,2,0,3,0,4,61,5,0</FixtureVal>
+   <FixtureVal ID="6">0,59,1,0,2,0,3,0,4,35,5,0</FixtureVal>
+   <FixtureVal ID="7">0,17,1,0,2,0,3,0,4,10,5,0</FixtureVal>
+   <FixtureVal ID="8">0,19,1,0,2,0,3,0,4,11,5,0</FixtureVal>
+   <FixtureVal ID="9">0,14,1,5,2,0,3,0,4,28,5,0</FixtureVal>
+   <FixtureVal ID="10">0,47,1,0,2,0,3,0,4,28,5,0</FixtureVal>
+   <FixtureVal ID="11">0,15,1,0,2,0,3,0,4,50,5,0</FixtureVal>
+   <FixtureVal ID="12">0,69,1,0,2,0,3,0,4,10,5,0</FixtureVal>
+   <FixtureVal ID="13">0,29,1,10,2,0,3,0,4,58,5,0</FixtureVal>
+   <FixtureVal ID="14">0,23,1,0,2,0,3,0,4,76,5,0</FixtureVal>
+   <FixtureVal ID="15">0,20,1,7,2,0,3,0,4,39,5,0</FixtureVal>
+   <FixtureVal ID="16">0,53,1,0,2,0,3,0,4,32,5,0</FixtureVal>
+   <FixtureVal ID="17">0,27,1,0,2,0,3,0,4,4,5,0</FixtureVal>
+   <FixtureVal ID="18">0,16,1,0,2,0,3,0,4,55,5,0</FixtureVal>
+   <FixtureVal ID="19">0,16,1,0,2,0,3,0,4,52,5,0</FixtureVal>
+  </Function>
+  <Function ID="343" Type="Scene" Name="Lämmin kenttä 16" Path="Tunnelma/osat">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="0">0,37,1,0,2,0,3,0,4,22,5,0</FixtureVal>
+   <FixtureVal ID="1">0,55,1,0,2,0,3,0,4,33,5,0</FixtureVal>
+   <FixtureVal ID="2">0,6,1,0,2,0,3,0,4,21,5,0</FixtureVal>
+   <FixtureVal ID="3">0,69,1,0,2,0,3,0,4,41,5,0</FixtureVal>
+   <FixtureVal ID="4">0,22,1,0,2,0,3,0,4,13,5,0</FixtureVal>
+   <FixtureVal ID="5">0,65,1,0,2,0,3,0,4,39,5,0</FixtureVal>
+   <FixtureVal ID="6">0,11,1,0,2,0,3,0,4,38,5,0</FixtureVal>
+   <FixtureVal ID="7">0,61,1,0,2,0,3,0,4,9,5,0</FixtureVal>
+   <FixtureVal ID="8">0,21,1,0,2,0,3,0,4,13,5,0</FixtureVal>
+   <FixtureVal ID="9">0,10,1,0,2,0,3,0,4,33,5,0</FixtureVal>
+   <FixtureVal ID="10">0,23,1,0,2,0,3,0,4,14,5,0</FixtureVal>
+   <FixtureVal ID="11">0,70,1,0,2,0,3,0,4,10,5,0</FixtureVal>
+   <FixtureVal ID="12">0,6,1,0,2,0,3,0,4,19,5,0</FixtureVal>
+   <FixtureVal ID="13">0,15,1,0,2,0,3,0,4,2,5,0</FixtureVal>
+   <FixtureVal ID="14">0,37,1,0,2,0,3,0,4,6,5,0</FixtureVal>
+   <FixtureVal ID="15">0,10,1,0,2,0,3,0,4,33,5,0</FixtureVal>
+   <FixtureVal ID="16">0,45,1,0,2,0,3,0,4,27,5,0</FixtureVal>
+   <FixtureVal ID="17">0,37,1,13,2,0,3,0,4,74,5,0</FixtureVal>
+   <FixtureVal ID="18">0,12,1,0,2,0,3,0,4,39,5,0</FixtureVal>
+   <FixtureVal ID="19">0,31,1,0,2,0,3,0,4,19,5,0</FixtureVal>
+  </Function>
+  <Function ID="344" Type="Scene" Name="Värinä lämmin kenttä 01" Path="Tunnelma/osat">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="0">0,10,1,0,2,0,3,0,4,2,5,0</FixtureVal>
+   <FixtureVal ID="1">0,110,1,0,2,0,3,0,4,55,5,0</FixtureVal>
+   <FixtureVal ID="2">0,10,1,0,2,0,3,0,4,5,5,0</FixtureVal>
+   <FixtureVal ID="3">0,0,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="4">0,0,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="5">0,45,1,0,2,0,3,0,4,22,5,0</FixtureVal>
+   <FixtureVal ID="6">0,10,1,0,2,0,3,0,4,5,5,0</FixtureVal>
+   <FixtureVal ID="7">0,45,1,0,2,0,3,0,4,22,5,0</FixtureVal>
+   <FixtureVal ID="8">0,0,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="9">0,0,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="10">0,10,1,0,2,0,3,0,4,5,5,0</FixtureVal>
+   <FixtureVal ID="11">0,45,1,0,2,0,3,0,4,9,5,0</FixtureVal>
+   <FixtureVal ID="12">0,110,1,0,2,0,3,0,4,55,5,0</FixtureVal>
+   <FixtureVal ID="13">0,25,1,0,2,0,3,0,4,5,5,0</FixtureVal>
+   <FixtureVal ID="14">0,110,1,0,2,0,3,0,4,55,5,0</FixtureVal>
+   <FixtureVal ID="15">0,10,1,0,2,0,3,0,4,2,5,0</FixtureVal>
+   <FixtureVal ID="16">0,45,1,0,2,0,3,0,4,9,5,0</FixtureVal>
+   <FixtureVal ID="17">0,10,1,0,2,0,3,0,4,5,5,0</FixtureVal>
+   <FixtureVal ID="18">0,45,1,0,2,0,3,0,4,36,5,0</FixtureVal>
+   <FixtureVal ID="19">0,45,1,0,2,0,3,0,4,9,5,0</FixtureVal>
+  </Function>
+  <Function ID="345" Type="Scene" Name="Värinä lämmin kenttä 02" Path="Tunnelma/osat">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="0">0,10,1,0,2,0,3,0,4,5,5,0</FixtureVal>
+   <FixtureVal ID="1">0,25,1,0,2,0,3,0,4,12,5,0</FixtureVal>
+   <FixtureVal ID="2">0,0,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="3">0,10,1,0,2,0,3,0,4,2,5,0</FixtureVal>
+   <FixtureVal ID="4">0,45,1,0,2,0,3,0,4,22,5,0</FixtureVal>
+   <FixtureVal ID="5">0,0,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="6">0,25,1,0,2,0,3,0,4,5,5,0</FixtureVal>
+   <FixtureVal ID="7">0,0,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="8">0,25,1,0,2,0,3,0,4,20,5,0</FixtureVal>
+   <FixtureVal ID="9">0,45,1,0,2,0,3,0,4,9,5,0</FixtureVal>
+   <FixtureVal ID="10">0,110,1,0,2,0,3,0,4,55,5,0</FixtureVal>
+   <FixtureVal ID="11">0,70,1,0,2,0,3,0,4,35,5,0</FixtureVal>
+   <FixtureVal ID="12">0,70,1,0,2,0,3,0,4,14,5,0</FixtureVal>
+   <FixtureVal ID="13">0,10,1,0,2,0,3,0,4,8,5,0</FixtureVal>
+   <FixtureVal ID="14">0,0,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="15">0,25,1,0,2,0,3,0,4,5,5,0</FixtureVal>
+   <FixtureVal ID="16">0,10,1,0,2,0,3,0,4,2,5,0</FixtureVal>
+   <FixtureVal ID="17">0,110,1,0,2,0,3,0,4,22,5,0</FixtureVal>
+   <FixtureVal ID="18">0,110,1,0,2,0,3,0,4,22,5,0</FixtureVal>
+   <FixtureVal ID="19">0,110,1,0,2,0,3,0,4,22,5,0</FixtureVal>
+  </Function>
+  <Function ID="346" Type="Scene" Name="Värinä lämmin kenttä 03" Path="Tunnelma/osat">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="0">0,0,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="1">0,0,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="2">0,10,1,0,2,0,3,0,4,2,5,0</FixtureVal>
+   <FixtureVal ID="3">0,10,1,0,2,0,3,0,4,2,5,0</FixtureVal>
+   <FixtureVal ID="4">0,110,1,0,2,0,3,0,4,22,5,0</FixtureVal>
+   <FixtureVal ID="5">0,45,1,0,2,0,3,0,4,9,5,0</FixtureVal>
+   <FixtureVal ID="6">0,45,1,0,2,0,3,0,4,22,5,0</FixtureVal>
+   <FixtureVal ID="7">0,0,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="8">0,0,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="9">0,0,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="10">0,45,1,0,2,0,3,0,4,9,5,0</FixtureVal>
+   <FixtureVal ID="11">0,45,1,0,2,0,3,0,4,22,5,0</FixtureVal>
+   <FixtureVal ID="12">0,45,1,0,2,0,3,0,4,36,5,0</FixtureVal>
+   <FixtureVal ID="13">0,45,1,0,2,0,3,0,4,9,5,0</FixtureVal>
+   <FixtureVal ID="14">0,0,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="15">0,110,1,0,2,0,3,0,4,88,5,0</FixtureVal>
+   <FixtureVal ID="16">0,45,1,0,2,0,3,0,4,9,5,0</FixtureVal>
+   <FixtureVal ID="17">0,10,1,0,2,0,3,0,4,8,5,0</FixtureVal>
+   <FixtureVal ID="18">0,45,1,0,2,0,3,0,4,36,5,0</FixtureVal>
+   <FixtureVal ID="19">0,25,1,0,2,0,3,0,4,12,5,0</FixtureVal>
+  </Function>
+  <Function ID="347" Type="Scene" Name="Värinä lämmin kenttä 04" Path="Tunnelma/osat">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="0">0,0,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="1">0,45,1,0,2,0,3,0,4,36,5,0</FixtureVal>
+   <FixtureVal ID="2">0,25,1,0,2,0,3,0,4,20,5,0</FixtureVal>
+   <FixtureVal ID="3">0,45,1,0,2,0,3,0,4,9,5,0</FixtureVal>
+   <FixtureVal ID="4">0,0,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="5">0,70,1,0,2,0,3,0,4,56,5,0</FixtureVal>
+   <FixtureVal ID="6">0,70,1,0,2,0,3,0,4,35,5,0</FixtureVal>
+   <FixtureVal ID="7">0,110,1,0,2,0,3,0,4,88,5,0</FixtureVal>
+   <FixtureVal ID="8">0,0,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="9">0,10,1,0,2,0,3,0,4,5,5,0</FixtureVal>
+   <FixtureVal ID="10">0,0,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="11">0,110,1,0,2,0,3,0,4,55,5,0</FixtureVal>
+   <FixtureVal ID="12">0,25,1,0,2,0,3,0,4,12,5,0</FixtureVal>
+   <FixtureVal ID="13">0,25,1,0,2,0,3,0,4,20,5,0</FixtureVal>
+   <FixtureVal ID="14">0,110,1,0,2,0,3,0,4,88,5,0</FixtureVal>
+   <FixtureVal ID="15">0,25,1,0,2,0,3,0,4,5,5,0</FixtureVal>
+   <FixtureVal ID="16">0,45,1,0,2,0,3,0,4,22,5,0</FixtureVal>
+   <FixtureVal ID="17">0,70,1,0,2,0,3,0,4,14,5,0</FixtureVal>
+   <FixtureVal ID="18">0,0,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="19">0,45,1,0,2,0,3,0,4,22,5,0</FixtureVal>
+  </Function>
+  <Function ID="348" Type="Scene" Name="Värinä lämmin kenttä 05" Path="Tunnelma/osat">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="0">0,10,1,0,2,0,3,0,4,8,5,0</FixtureVal>
+   <FixtureVal ID="1">0,0,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="2">0,110,1,0,2,0,3,0,4,88,5,0</FixtureVal>
+   <FixtureVal ID="3">0,10,1,0,2,0,3,0,4,8,5,0</FixtureVal>
+   <FixtureVal ID="4">0,110,1,0,2,0,3,0,4,88,5,0</FixtureVal>
+   <FixtureVal ID="5">0,25,1,0,2,0,3,0,4,12,5,0</FixtureVal>
+   <FixtureVal ID="6">0,70,1,0,2,0,3,0,4,56,5,0</FixtureVal>
+   <FixtureVal ID="7">0,110,1,0,2,0,3,0,4,22,5,0</FixtureVal>
+   <FixtureVal ID="8">0,25,1,0,2,0,3,0,4,20,5,0</FixtureVal>
+   <FixtureVal ID="9">0,10,1,0,2,0,3,0,4,2,5,0</FixtureVal>
+   <FixtureVal ID="10">0,0,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="11">0,25,1,0,2,0,3,0,4,12,5,0</FixtureVal>
+   <FixtureVal ID="12">0,10,1,0,2,0,3,0,4,8,5,0</FixtureVal>
+   <FixtureVal ID="13">0,70,1,0,2,0,3,0,4,14,5,0</FixtureVal>
+   <FixtureVal ID="14">0,25,1,0,2,0,3,0,4,5,5,0</FixtureVal>
+   <FixtureVal ID="15">0,0,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="16">0,25,1,0,2,0,3,0,4,12,5,0</FixtureVal>
+   <FixtureVal ID="17">0,70,1,0,2,0,3,0,4,35,5,0</FixtureVal>
+   <FixtureVal ID="18">0,0,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="19">0,25,1,0,2,0,3,0,4,20,5,0</FixtureVal>
+  </Function>
+  <Function ID="349" Type="Scene" Name="Värinä lämmin kenttä 06" Path="Tunnelma/osat">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="0">0,110,1,0,2,0,3,0,4,55,5,0</FixtureVal>
+   <FixtureVal ID="1">0,45,1,0,2,0,3,0,4,22,5,0</FixtureVal>
+   <FixtureVal ID="2">0,70,1,0,2,0,3,0,4,35,5,0</FixtureVal>
+   <FixtureVal ID="3">0,10,1,0,2,0,3,0,4,8,5,0</FixtureVal>
+   <FixtureVal ID="4">0,45,1,0,2,0,3,0,4,22,5,0</FixtureVal>
+   <FixtureVal ID="5">0,0,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="6">0,45,1,0,2,0,3,0,4,36,5,0</FixtureVal>
+   <FixtureVal ID="7">0,0,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="8">0,10,1,0,2,0,3,0,4,8,5,0</FixtureVal>
+   <FixtureVal ID="9">0,25,1,0,2,0,3,0,4,20,5,0</FixtureVal>
+   <FixtureVal ID="10">0,110,1,0,2,0,3,0,4,55,5,0</FixtureVal>
+   <FixtureVal ID="11">0,25,1,0,2,0,3,0,4,20,5,0</FixtureVal>
+   <FixtureVal ID="12">0,110,1,0,2,0,3,0,4,55,5,0</FixtureVal>
+   <FixtureVal ID="13">0,70,1,0,2,0,3,0,4,35,5,0</FixtureVal>
+   <FixtureVal ID="14">0,25,1,0,2,0,3,0,4,12,5,0</FixtureVal>
+   <FixtureVal ID="15">0,70,1,0,2,0,3,0,4,56,5,0</FixtureVal>
+   <FixtureVal ID="16">0,0,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="17">0,110,1,0,2,0,3,0,4,88,5,0</FixtureVal>
+   <FixtureVal ID="18">0,70,1,0,2,0,3,0,4,14,5,0</FixtureVal>
+   <FixtureVal ID="19">0,25,1,0,2,0,3,0,4,20,5,0</FixtureVal>
+  </Function>
+  <Function ID="350" Type="Scene" Name="Värinä lämmin kenttä 07" Path="Tunnelma/osat">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="0">0,110,1,0,2,0,3,0,4,55,5,0</FixtureVal>
+   <FixtureVal ID="1">0,10,1,0,2,0,3,0,4,5,5,0</FixtureVal>
+   <FixtureVal ID="2">0,110,1,0,2,0,3,0,4,88,5,0</FixtureVal>
+   <FixtureVal ID="3">0,45,1,0,2,0,3,0,4,36,5,0</FixtureVal>
+   <FixtureVal ID="4">0,110,1,0,2,0,3,0,4,22,5,0</FixtureVal>
+   <FixtureVal ID="5">0,70,1,0,2,0,3,0,4,35,5,0</FixtureVal>
+   <FixtureVal ID="6">0,25,1,0,2,0,3,0,4,12,5,0</FixtureVal>
+   <FixtureVal ID="7">0,45,1,0,2,0,3,0,4,36,5,0</FixtureVal>
+   <FixtureVal ID="8">0,25,1,0,2,0,3,0,4,20,5,0</FixtureVal>
+   <FixtureVal ID="9">0,70,1,0,2,0,3,0,4,56,5,0</FixtureVal>
+   <FixtureVal ID="10">0,25,1,0,2,0,3,0,4,20,5,0</FixtureVal>
+   <FixtureVal ID="11">0,25,1,0,2,0,3,0,4,5,5,0</FixtureVal>
+   <FixtureVal ID="12">0,10,1,0,2,0,3,0,4,8,5,0</FixtureVal>
+   <FixtureVal ID="13">0,110,1,0,2,0,3,0,4,22,5,0</FixtureVal>
+   <FixtureVal ID="14">0,10,1,0,2,0,3,0,4,8,5,0</FixtureVal>
+   <FixtureVal ID="15">0,0,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="16">0,25,1,0,2,0,3,0,4,20,5,0</FixtureVal>
+   <FixtureVal ID="17">0,70,1,0,2,0,3,0,4,14,5,0</FixtureVal>
+   <FixtureVal ID="18">0,25,1,0,2,0,3,0,4,5,5,0</FixtureVal>
+   <FixtureVal ID="19">0,70,1,0,2,0,3,0,4,35,5,0</FixtureVal>
+  </Function>
+  <Function ID="351" Type="Scene" Name="Värinä lämmin kenttä 08" Path="Tunnelma/osat">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <FixtureVal ID="0">0,45,1,0,2,0,3,0,4,9,5,0</FixtureVal>
+   <FixtureVal ID="1">0,10,1,0,2,0,3,0,4,5,5,0</FixtureVal>
+   <FixtureVal ID="2">0,25,1,0,2,0,3,0,4,12,5,0</FixtureVal>
+   <FixtureVal ID="3">0,70,1,0,2,0,3,0,4,56,5,0</FixtureVal>
+   <FixtureVal ID="4">0,0,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="5">0,110,1,0,2,0,3,0,4,22,5,0</FixtureVal>
+   <FixtureVal ID="6">0,70,1,0,2,0,3,0,4,56,5,0</FixtureVal>
+   <FixtureVal ID="7">0,45,1,0,2,0,3,0,4,9,5,0</FixtureVal>
+   <FixtureVal ID="8">0,10,1,0,2,0,3,0,4,5,5,0</FixtureVal>
+   <FixtureVal ID="9">0,45,1,0,2,0,3,0,4,22,5,0</FixtureVal>
+   <FixtureVal ID="10">0,45,1,0,2,0,3,0,4,22,5,0</FixtureVal>
+   <FixtureVal ID="11">0,110,1,0,2,0,3,0,4,55,5,0</FixtureVal>
+   <FixtureVal ID="12">0,45,1,0,2,0,3,0,4,36,5,0</FixtureVal>
+   <FixtureVal ID="13">0,70,1,0,2,0,3,0,4,14,5,0</FixtureVal>
+   <FixtureVal ID="14">0,110,1,0,2,0,3,0,4,22,5,0</FixtureVal>
+   <FixtureVal ID="15">0,0,1,0,2,0,3,0,4,0,5,0</FixtureVal>
+   <FixtureVal ID="16">0,110,1,0,2,0,3,0,4,55,5,0</FixtureVal>
+   <FixtureVal ID="17">0,25,1,0,2,0,3,0,4,12,5,0</FixtureVal>
+   <FixtureVal ID="18">0,25,1,0,2,0,3,0,4,12,5,0</FixtureVal>
+   <FixtureVal ID="19">0,110,1,0,2,0,3,0,4,88,5,0</FixtureVal>
+  </Function>
+  <Function ID="352" Type="Chaser" Name="Värinä lämmin" Path="Tunnelma/osat">
+   <Speed FadeIn="0" FadeOut="0" Duration="0"/>
+   <Direction>Forward</Direction>
+   <RunOrder>Random</RunOrder>
+   <SpeedModes FadeIn="PerStep" FadeOut="PerStep" Duration="PerStep"/>
+   <Step Number="0" FadeIn="210" Hold="850" FadeOut="0">350</Step>
+   <Step Number="1" FadeIn="210" Hold="500" FadeOut="0">349</Step>
+   <Step Number="2" FadeIn="160" Hold="300" FadeOut="0">349</Step>
+   <Step Number="3" FadeIn="160" Hold="750" FadeOut="0">346</Step>
+   <Step Number="4" FadeIn="160" Hold="750" FadeOut="0">347</Step>
+   <Step Number="5" FadeIn="110" Hold="850" FadeOut="0">349</Step>
+   <Step Number="6" FadeIn="60" Hold="650" FadeOut="0">345</Step>
+   <Step Number="7" FadeIn="60" Hold="800" FadeOut="0">348</Step>
+   <Step Number="8" FadeIn="60" Hold="650" FadeOut="0">348</Step>
+   <Step Number="9" FadeIn="60" Hold="550" FadeOut="0">344</Step>
+   <Step Number="10" FadeIn="110" Hold="600" FadeOut="0">348</Step>
+   <Step Number="11" FadeIn="110" Hold="350" FadeOut="0">351</Step>
+   <Step Number="12" FadeIn="210" Hold="300" FadeOut="0">347</Step>
+   <Step Number="13" FadeIn="210" Hold="350" FadeOut="0">345</Step>
+   <Step Number="14" FadeIn="210" Hold="450" FadeOut="0">347</Step>
+   <Step Number="15" FadeIn="60" Hold="900" FadeOut="0">347</Step>
+   <Step Number="16" FadeIn="210" Hold="300" FadeOut="0">344</Step>
+   <Step Number="17" FadeIn="60" Hold="350" FadeOut="0">345</Step>
+   <Step Number="18" FadeIn="110" Hold="700" FadeOut="0">349</Step>
+   <Step Number="19" FadeIn="210" Hold="450" FadeOut="0">346</Step>
+   <Step Number="20" FadeIn="110" Hold="350" FadeOut="0">351</Step>
+   <Step Number="21" FadeIn="160" Hold="450" FadeOut="0">349</Step>
+   <Step Number="22" FadeIn="60" Hold="450" FadeOut="0">348</Step>
+   <Step Number="23" FadeIn="160" Hold="500" FadeOut="0">346</Step>
   </Function>
  </Engine>
  <VirtualConsole>
@@ -3072,11 +3953,11 @@ Oloaxolx</Manufacturer>
      <Action>StopAll</Action>
      <Input ID="0" Universe="0" Channel="212" LowerValue="24" UpperValue="30"/>
     </Button>
-    <Button Caption="Värikierto" ID="135">
+    <Button Caption="Lämmin hengitys" ID="135">
      <WindowState Visible="True" X="230" Y="876" Width="115" Height="92"/>
      <Appearance>
       <ForegroundColor>4294967295</ForegroundColor>
-      <BackgroundColor>4283773815</BackgroundColor>
+      <BackgroundColor>4286593048</BackgroundColor>
      </Appearance>
      <Function ID="39"/>
      <Action>Toggle</Action>
@@ -3098,7 +3979,7 @@ Oloaxolx</Manufacturer>
       <ForegroundColor>4278190080</ForegroundColor>
       <BackgroundColor>4280299648</BackgroundColor>
      </Appearance>
-     <Function ID="126"/>
+     <Function ID="137"/>
      <Action>Toggle</Action>
      <Input ID="0" Universe="0" Channel="207" LowerValue="24" UpperValue="120"/>
     </Button>
@@ -3108,7 +3989,7 @@ Oloaxolx</Manufacturer>
       <ForegroundColor>4278190080</ForegroundColor>
       <BackgroundColor>4286595088</BackgroundColor>
      </Appearance>
-     <Function ID="128"/>
+     <Function ID="138"/>
      <Action>Toggle</Action>
      <Input ID="0" Universe="0" Channel="209" LowerValue="24" UpperValue="120"/>
     </Button>
@@ -3118,7 +3999,7 @@ Oloaxolx</Manufacturer>
       <ForegroundColor>4278190080</ForegroundColor>
       <BackgroundColor>4283457664</BackgroundColor>
      </Appearance>
-     <Function ID="215"/>
+     <Function ID="225"/>
      <Action>Toggle</Action>
      <Input ID="0" Universe="0" Channel="211" LowerValue="24" UpperValue="120"/>
     </Button>

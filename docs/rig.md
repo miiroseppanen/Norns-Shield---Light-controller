@@ -47,7 +47,7 @@ Use **User template 1**, MIDI channel 1.
 | `LCXL_TEMPLATE` | `0` | User template 1 |
 | `LCXL_MIDI_CHANNEL` | `1` | Template MIDI channel (reset CC) |
 
-Button off = dark (`LowerValue` colour 12). On: colour buttons and Valko-flash yellow, chasers green, SAVU amber, BLACKOUT and STOP ALL red. Knob LEDs follow the hardware CC (QLC sliders do not emit MIDI feedback): dark at 0, then dim red → red → amber → yellow → green at the top. BLACKOUT latches so MIDI note-off does not clear the LED.
+Button off = dark (`LowerValue` colour 12). On: colour buttons and Valko-flash yellow, chasers green, SAVU amber, BLACKOUT red. STOP ALL is always red and goes dark while held. Knob LEDs follow the hardware CC (QLC sliders do not emit MIDI feedback): dark at 0, then dim red → red → amber → yellow → green at the top. BLACKOUT latches so MIDI note-off does not clear the LED.
 
 One-page shows must have Virtual Console page 0 selected (`VC_PAGE|0`). Fader 8 is Grand Master; keep it up. BLACKOUT and Simple Desk channel overrides both look like “MIDI does nothing”.
 
@@ -59,8 +59,8 @@ One-page shows must have Virtual Console page 0 selected (`VC_PAGE|0`). Fader 8 
 | Faders 1–6 | All fixtures R G B W A UV |
 | Fader 7 | Fog |
 | Fader 8 | Grand Master |
-| Top buttons | Punainen, Oranssi, Keltainen, Vihreä, Syaani, Sininen, Violetti, Valkoinen |
-| Bottom buttons | BLACKOUT, STOP ALL, WiZ kierto, PAR+Varytec kierto, Värikierto, Sininen hengitys, Valko-flash, SAVU (flash) |
+| Top buttons | Punainen, Vihreä, Sininen, Valkoinen, Oranssi, Violetti, SAVU (pidä), BLACKOUT — same columns as faders R G B W A UV Fog GM |
+| Bottom buttons | WiZ kierto, PAR kierto, Lämmin hengitys, Sininen hengitys, Tähtitaivas, Oranssit harvoin, Valkoiset harvoin, STOP ALL |
 
 Taught QLC input channels (Universe 0, User template 1): knobs CC 13–20 / 29–36 / 49–56, faders CC 77–84, top notes 188/190/192/193/195/197/199/176, bottom 200/202/204/205/207/209/211/212.
 

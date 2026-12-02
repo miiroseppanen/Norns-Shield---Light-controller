@@ -54,6 +54,31 @@ def test_prepare_chaser_lab_binds_lcxl_and_keeps_capacity():
     assert 'Channel="188" LowerValue="24" UpperValue="124"' in prepared
     assert 'Channel="212" LowerValue="24" UpperValue="30"' in prepared
     assert 'Channel="176" LowerValue="24" UpperValue="30"' in prepared
+    # Flash pads share fader columns (R G B W A UV Fog); BLACKOUT/STOP stay on 8.
+    assert (
+        'Caption="Punainen" ID="125">' in prepared
+        and 'Channel="188" LowerValue="24" UpperValue="124"' in prepared
+    )
+    assert 'Caption="Vihreä" ID="126">' in prepared
+    assert 'Channel="190" LowerValue="24" UpperValue="124"' in prepared
+    assert 'Caption="Sininen" ID="127">' in prepared
+    assert 'Caption="Valkoinen" ID="128">' in prepared
+    assert 'Caption="Oranssi" ID="129">' in prepared
+    assert 'Caption="Violetti" ID="130">' in prepared
+    assert 'Caption="SAVU (pidä)" ID="131">' in prepared
+    assert 'Channel="199" LowerValue="24" UpperValue="126"' in prepared
+    assert 'Caption="WiZ kierto" ID="132">' in prepared
+    assert 'Channel="200" LowerValue="24" UpperValue="120"' in prepared
+    assert 'Caption="PAR kierto" ID="140">' in prepared
+    assert 'Channel="202" LowerValue="24" UpperValue="120"' in prepared
+    assert 'Caption="Lämmin hengitys" ID="135">' in prepared
+    assert 'Caption="Sininen hengitys" ID="136">' in prepared
+    assert 'Caption="Tähtitaivas" ID="137">' in prepared
+    assert 'Channel="207" LowerValue="24" UpperValue="120"' in prepared
+    assert 'Caption="Oranssit harvoin" ID="138">' in prepared
+    assert 'Channel="209" LowerValue="24" UpperValue="120"' in prepared
+    assert 'Caption="Valkoiset harvoin" ID="139">' in prepared
+    assert 'Channel="211" LowerValue="24" UpperValue="120"' in prepared
     assert 'Channel="13"/>' in prepared
     assert 'Channel="77" UpperValue="0"' in prepared
     assert virtual_console_page_index(prepared) == 0
