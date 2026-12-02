@@ -12,15 +12,16 @@ Fixture definitions in this repo: `qlc/fixtures/`. Source of truth is Dropbox `V
 | PAR 1–4 (Oloaxolx) | 2 → AIR2DMX 192.168.50.107, Art-Net uni 1 | 1, 9, 17, 25 | `6ch` (fixture menu Chnd → 6CH) |
 | Savukone Eurolite N-150 MK2 | 2 | 33 | 1 channel |
 | Varytec 1 / 2 | 2 | 41 / 47 | `6 Channel` (fixture menu Chnd → Ch 6). Varytec 2’s display is broken; confirm the address with a test. |
+| Stairville 01–12 | 2 | 53, 57, …, 97 (N = 53 + 4·(N−1)) | `4 Channel` (menu: Mode → DMX → address `d.053`…`d.097` → `4-ch`) |
 
-Universe 2 must advertise at least 52 channels. Reloading chaser-lab through SHOWS keeps the incoming `UniverseChannels` (and covers the fixture span if the attribute is missing). The old master’s smaller value must not win.
+Universe 2 must advertise **100** channels. Reloading chaser-lab through SHOWS keeps the incoming show’s `UniverseChannels` (and covers the fixture span if the attribute is missing). The old master’s smaller value must not win.
 
 ## Network
 
 | Host | IPv4 | Role |
 |---|---|---|
 | Shield (`shieldxl-light.local`) | 192.168.50.102 | QLC + Light Console + wizbridge |
-| AIR2DMX | 192.168.50.107 | Wired PAR + fog + Varytec. MAC `3c:61:05:97:e1:93` |
+| AIR2DMX | 192.168.50.107 | Wired PAR + fog + Varytec + Stairville. MAC `3c:61:05:97:e1:93` |
 | Other Art-Net node | 192.168.50.105 | **Not** AIR2DMX (`e6:6a:3d:73:dc:dc`) |
 | Production Pi (`valot.local`) | 192.168.88.248 | LIGHT-CONTROL. Do not touch. |
 
@@ -55,8 +56,9 @@ One-page shows must have Virtual Console page 0 selected (`VC_PAGE|0`). Fader 8 
 |---|---|
 | Knob row 1, knobs 1–6 | WiZ R G B W A UV (7 unused; 8 = Valko vilke intensity) |
 | Knob row 2, knobs 1–6 | PAR R G B W A UV (8 = Punaoranssi vilke) |
-| Knob row 3, knobs 1–6 | Varytec R G B W A UV (8 = Sininen vilke) |
-| Faders 1–6 | All fixtures R G B W A UV |
+| Knob row 3, knobs 1–6 | Varytec + Stairville R G B W; Varytec A UV (8 = Sininen vilke) |
+| Faders 1–4 | All fixtures R G B W (incl. Stairville RGBW) |
+| Faders 5–6 | A / UV on fixtures that have those channels |
 | Fader 7 | Fog |
 | Fader 8 | Grand Master |
 | Top buttons | Punainen, Vihreä, Sininen, Valkoinen, Oranssi, Violetti, SAVU (pidä), BLACKOUT — same columns as faders R G B W A UV Fog GM |
