@@ -79,14 +79,13 @@ def test_machine_profile_loads_repo_defaults():
     assert machine.launchpad.uid == "1-1.2:0"
     assert machine.launchpad.profile == "Novation Launchpad Mini"
     assert machine.launch_control_xl is not None
-    assert machine.launch_control_xl.name == "Launch Control XL Launch Contro"
-    assert machine.launch_control_xl.uid == "1-1.4:0"
+    assert machine.launch_control_xl.name == "LCXL QLC"
+    assert machine.launch_control_xl.uid == ""
     assert machine.launch_control_xl.profile == "Novation Launch Control XL"
     assert machine.launch_control_xl.feedback_name == "LCXL LEDs"
     assert machine.launch_control_xl.feedback_uid == ""
     assert machine.launch_control_xl.feedback_line == "3"
     assert "28" not in machine.launch_control_xl.name
-    assert "28" not in machine.launch_control_xl.uid
 
 
 def test_missing_machine_profile_fails_safely(tmp_path):
@@ -140,8 +139,8 @@ LCXL_SRC = """\
 
 def _profile_with_lcxl(**kwargs) -> ShieldMachineProfile:
     lcxl = dict(
-        name="Launch Control XL Launch Contro",
-        uid="1-1.4:0",
+        name="LCXL QLC",
+        uid="",
         profile="Novation Launch Control XL",
         usb_id="1235:0061",
         line_fallback="1",
@@ -193,8 +192,8 @@ def test_prepare_rewrites_launch_control_xl_feedback():
         '<Feedback Plugin="MIDI" Name="LCXL LEDs" '
         'UID="" Line="3" Profile="Novation Launch Control XL"/>'
     ) in patched
-    assert kinds["INPUT"].new_name == "Launch Control XL Launch Contro"
-    assert kinds["INPUT"].new_uid == "1-1.4:0"
+    assert kinds["INPUT"].new_name == "LCXL QLC"
+    assert kinds["INPUT"].new_uid == ""
     assert kinds["INPUT"].new_line == "1"
 
 
@@ -204,23 +203,23 @@ def test_lcxl_feedback_without_virtual_port_follows_hardware():
         profile=_profile_with_lcxl(feedback_name="", feedback_uid="", feedback_line=""),
     )
     kinds = {c.kind: c for c in changes}
-    assert kinds["FEEDBACK"].new_name == "Launch Control XL Launch Contro"
-    assert kinds["FEEDBACK"].new_uid == "1-1.4:0"
+    assert kinds["FEEDBACK"].new_name == "LCXL QLC"
+    assert kinds["FEEDBACK"].new_uid == ""
     assert kinds["FEEDBACK"].new_line == "1"
-    assert kinds["INPUT"].new_uid == "1-1.4:0"
+    assert kinds["INPUT"].new_uid == ""
 
 
 def test_prepare_rewrites_launch_control_xl_mac_binding():
     patched, changes = prepare_for_shield_report(LCXL_SRC, profile=_profile_with_lcxl())
-    assert 'Name="Launch Control XL Launch Contro"' in patched
-    assert 'UID="1-1.4:0"' in patched
+    assert 'Name="LCXL QLC"' in patched
     assert 'UID="-1303241440"' not in patched
     assert 'Profile="Novation Launch Control XL"' in patched
     assert 'Line="1"' in patched
     assert "Launchpad Mini MIDI 1" not in patched
     assert changes[0].old_name == "Launch Control XL"
     assert changes[0].old_uid == "-1303241440"
-    assert changes[0].new_uid == "1-1.4:0"
+    assert changes[0].new_name == "LCXL QLC"
+    assert changes[0].new_uid == ""
     assert "28" not in patched
 
 
@@ -341,6 +340,7 @@ def test_wait_for_launchpad_returns_when_visible():
     assert "28" not in wait_src
     assert "client" not in wait_src.lower() or "client number" in wait_src
     assert "wait_for_lcxl_leds()" in wait_src
+    assert "LCXL QLC" in wait_src
     assert "start-lcxl-led-bridge.sh" in wait_src
     main_src = wait_src.split("def main", 1)[1]
     assert "start_lcxl_led_bridge(" not in main_src

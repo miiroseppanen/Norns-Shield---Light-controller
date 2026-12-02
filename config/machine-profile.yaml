@@ -5,11 +5,11 @@ launchpad:
   usb_id: "1235:0036"
   line_fallback: "1"
 
-# ALSA port name is truncated at 32 chars. UID is USB path + seq port (QLC 5.2.2).
-# Feedback binds to the lcxl-led-bridge virtual port, not the hardware.
+# QLC Input binds to the bridge virtual output LCXL QLC (hotplug).
+# Feedback binds to LCXL LEDs. Hardware USB id is for docs/lsusb only.
 launch_control_xl:
-  name: "Launch Control XL Launch Contro"
-  uid: "1-1.4:0"
+  name: "LCXL QLC"
+  uid: ""
   profile: "Novation Launch Control XL"
   usb_id: "1235:0061"
   line_fallback: "1"

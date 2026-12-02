@@ -58,13 +58,11 @@ def load_machine_profile(path: Path | None = None) -> ShieldMachineProfile:
     lcxl = _parse_yaml_block(text, "launch_control_xl")
     lcxl_binding = None
     if lcxl:
-        if not lcxl.get("name") or not lcxl.get("uid"):
-            raise MachineProfileError(
-                "machine profile launch_control_xl.name and launch_control_xl.uid are required"
-            )
+        if not lcxl.get("name"):
+            raise MachineProfileError("machine profile launch_control_xl.name is required")
         lcxl_binding = LaunchControlXlBinding(
             name=lcxl["name"],
-            uid=lcxl["uid"],
+            uid=lcxl.get("uid") or "",
             profile=lcxl.get("profile") or "Novation Launch Control XL",
             usb_id=lcxl.get("usb_id") or "1235:0061",
             line_fallback=lcxl.get("line_fallback") or "1",

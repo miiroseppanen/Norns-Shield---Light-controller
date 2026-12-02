@@ -50,8 +50,8 @@ def test_prepare_chaser_lab_binds_lcxl_and_keeps_capacity():
     prepared = prepare_for_shield(original)
     assert original == CHASER.read_text(encoding="utf-8")
     assert "192.168.88.248" not in prepared
-    assert 'Name="Launch Control XL Launch Contro"' in prepared
-    assert 'UID="1-1.4:0"' in prepared
+    assert 'Name="LCXL QLC"' in prepared
+    assert 'Name="Launch Control XL Launch Contro"' not in prepared
     assert 'Profile="Novation Launch Control XL"' in prepared
     assert (
         '<Feedback Plugin="MIDI" Name="LCXL LEDs" '
@@ -122,5 +122,5 @@ def test_reload_chaser_lab_keeps_live_air2dmx_and_incoming_channels():
     merged = preserve_managed_universe(prepared, current)
     assert universe_channels(merged, 1) == 100
     assert parse_output_routes(merged)[1].output_ip == AIR2DMX_FALLBACK_IP
-    assert 'UID="1-1.4:0"' in merged
+    assert 'Name="LCXL QLC"' in merged
     assert parse_output_routes(merged)[0].output_ip == "127.0.0.1"
