@@ -67,6 +67,8 @@ def test_stop_all_is_red_idle_and_dark_while_pressed():
     bridge.on_feedback(([0x90, 84, 12], 0))
     assert sent[-1] == [0x90, 84, L.RED]
     assert len(sent) == n + 1
+    bridge.on_feedback(([0x90, 84, 24], 0))
+    assert sent[-1] == [0x90, 84, L.RED]
 
 
 def test_blackout_latches_red_and_ignores_note_off():
@@ -82,6 +84,8 @@ def test_blackout_latches_red_and_ignores_note_off():
     assert sent[-1] == [0x90, 48, L.RED]
     n = len(sent)
     bridge.on_feedback(([0x90, 48, 12], 0))
+    assert len(sent) == n
+    bridge.on_feedback(([0x90, 48, 24], 0))
     assert len(sent) == n
     bridge.on_feedback(([0x90, 48, 63], 0))
     assert sent[-1] == [0x90, 48, L.OFF]
@@ -193,6 +197,8 @@ def test_start_script_vendors_rtmidi_and_does_not_pkill():
     assert "lcxl_led_bridge.py" in text
     assert "pkill" not in text
     assert "flock -n" in text
+    assert "@reboot" in text
+    assert "crontab" in text
 
 
 def test_replay_keeps_stop_red_and_does_not_light_blackout():

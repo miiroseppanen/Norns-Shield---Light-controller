@@ -340,12 +340,12 @@ def test_wait_for_launchpad_returns_when_visible():
     wait_src = (ROOT / "light_console/midi_wait.py").read_text()
     assert "28" not in wait_src
     assert "client" not in wait_src.lower() or "client number" in wait_src
-    assert "start_lcxl_led_bridge()" in wait_src
     assert "wait_for_lcxl_leds()" in wait_src
     assert "start-lcxl-led-bridge.sh" in wait_src
-    assert wait_src.index("start_lcxl_led_bridge()") < wait_src.index(
-        "wait_for_launchpad(profile)"
-    )
+    main_src = wait_src.split("def main", 1)[1]
+    assert "start_lcxl_led_bridge(" not in main_src
+    assert "wait_for_launchpad(profile)" in main_src
+    assert "forked" in wait_src
 
 
 def test_wait_for_lcxl_leds_times_out_and_still_ok():

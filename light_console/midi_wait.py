@@ -1,8 +1,11 @@
 """Wait a bounded time for the Shield Launchpad before QLC starts.
 
-Also starts the LCXL LED bridge so the virtual feedback port exists before
-QLC opens MIDI. Exits 0 whether the pad appears or not. Does not start,
-stop, or restart QLC. Does not use ALSA sequencer numbers.
+Also waits for the LCXL LED virtual port so QLC IOMAP can bind Feedback
+at process start. Do not spawn the LED bridge from this ExecStartPre:
+systemd kills every process forked here before qlcplus-qml runs.
+
+Exits 0 whether the pad appears or not. Does not start, stop, or restart
+QLC. Does not use ALSA sequencer numbers.
 """
 
 from __future__ import annotations
@@ -147,7 +150,6 @@ def _cmd_text(argv: list[str]) -> str:
 def main(argv: list[str] | None = None) -> int:
     del argv
     logging.basicConfig(level=logging.WARNING, format="%(message)s")
-    start_lcxl_led_bridge()
     try:
         profile = load_machine_profile()
     except Exception as exc:

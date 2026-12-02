@@ -43,6 +43,8 @@ POLL_INTERVAL = 1.0
 
 # LCXL colour code = 12 + red(0..3) + 16 * green(0..3)
 OFF = 12
+# QLC widgets send 2× colour as MIDI velocity. Off is 12 or 24.
+QLC_OFF = 24
 BLACKOUT_NOTE = 48  # QLC channel 176
 STOP_NOTE = 84  # QLC channel 212
 
@@ -386,14 +388,14 @@ class Bridge:
         with self.lock:
             if key[0] == "note" and key[2] == BLACKOUT_NOTE:
                 vel = out[2]
-                if vel in (0, OFF):
+                if vel in (0, OFF, QLC_OFF):
                     return
                 prev = self.cache.get(key)
                 lit = prev is not None and prev[2] not in (0, OFF)
                 out = [out[0], out[1], OFF if lit else RED]
             elif key[0] == "note" and key[2] == STOP_NOTE:
                 vel = out[2]
-                out = [out[0], out[1], OFF if vel not in (0, OFF) else RED]
+                out = [out[0], out[1], OFF if vel not in (0, OFF, QLC_OFF) else RED]
             changed = self.cache.get(key) != out
             self.cache[key] = out
             if changed:

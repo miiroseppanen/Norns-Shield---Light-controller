@@ -19,6 +19,21 @@ if [[ ! -f "$BRIDGE" ]]; then
   exit 1
 fi
 
+# Own cgroup at boot: qlcplus ExecStartPre kills forks before qlcplus-qml.
+ensure_reboot_cron() {
+  local line="@reboot $ROOT/packaging/start-lcxl-led-bridge.sh"
+  local current
+  current="$(crontab -l 2>/dev/null || true)"
+  if printf '%s\n' "$current" | grep -Fqx "$line"; then
+    return 0
+  fi
+  printf '%s\n%s\n' "$current" "$line" | crontab -
+}
+
+if [[ -z "${INVOCATION_ID:-}" ]]; then
+  ensure_reboot_cron || true
+fi
+
 if [[ -z "${INVOCATION_ID:-}" ]] && command -v systemctl >/dev/null 2>&1; then
   if systemctl is-active --quiet lcxl-led-bridge.service 2>/dev/null; then
     exit 0

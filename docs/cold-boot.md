@@ -11,7 +11,7 @@ cold power
   -> Linux
   -> network interfaces (wlan0 LIGHT-CONTROL, wlan1 present)
   -> light-console.service (OLED; independent of QLC)
-  -> qlcplus.service ExecStartPre: midi_wait (LED bridge + ≤12s pad, continues if missing)
+  -> qlcplus.service ExecStartPre: midi_wait (waits for pad + LCXL LEDs; does not spawn the bridge)
   -> qlcplus-qml -w -o /home/light/shows/master.qxw
   -> master.qxw + Virtual Console refresh (may be minutes)
   -> WebAccess HTTP :9999

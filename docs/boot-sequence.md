@@ -7,7 +7,7 @@ network / local-fs / sound
         |
 lcxl-led-bridge.service (if enabled; Before=qlcplus)
         |
-python3 -m light_console.midi_wait   (starts LED bridge; ≤12s pad + ≤5s LCXL LEDs)
+python3 -m light_console.midi_wait   (waits ≤12s pad + ≤5s LCXL LEDs; does not spawn the bridge)
         |
     qlcplus.service
   qlcplus-qml -w -o /home/light/shows/master.qxw
