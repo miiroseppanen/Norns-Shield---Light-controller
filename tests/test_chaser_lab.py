@@ -79,6 +79,13 @@ def test_prepare_chaser_lab_binds_lcxl_and_keeps_capacity():
     assert 'Channel="209" LowerValue="24" UpperValue="120"' in prepared
     assert 'Caption="Valkoiset harvoin" ID="139">' in prepared
     assert 'Channel="211" LowerValue="24" UpperValue="120"' in prepared
+    assert 'Function ID="41" Type="Chaser" Name="startup" Path="Perus"' in prepared
+    assert '<Adjust Attribute="0" Function="430"/>' in prepared
+    assert '<Adjust Attribute="0" Function="499"/>' in prepared
+    assert '<Adjust Attribute="0" Function="568"/>' in prepared
+    assert 'Caption="Valko vilke"' in prepared
+    assert 'Caption="Punaoranssi vilke"' in prepared
+    assert 'Caption="Sininen vilke"' in prepared
     assert 'Channel="13"/>' in prepared
     assert 'Channel="77" UpperValue="0"' in prepared
     assert virtual_console_page_index(prepared) == 0

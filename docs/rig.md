@@ -53,9 +53,9 @@ One-page shows must have Virtual Console page 0 selected (`VC_PAGE|0`). Fader 8 
 
 | Control | Function |
 |---|---|
-| Knob row 1, knobs 1–6 | WiZ R G B W A UV (7–8 unused) |
-| Knob row 2, knobs 1–6 | PAR R G B W A UV |
-| Knob row 3, knobs 1–6 | Varytec R G B W A UV |
+| Knob row 1, knobs 1–6 | WiZ R G B W A UV (7 unused; 8 = Valko vilke intensity) |
+| Knob row 2, knobs 1–6 | PAR R G B W A UV (8 = Punaoranssi vilke) |
+| Knob row 3, knobs 1–6 | Varytec R G B W A UV (8 = Sininen vilke) |
 | Faders 1–6 | All fixtures R G B W A UV |
 | Fader 7 | Fog |
 | Fader 8 | Grand Master |
