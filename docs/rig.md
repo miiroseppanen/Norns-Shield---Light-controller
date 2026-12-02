@@ -38,7 +38,7 @@ Use **User template 1**, MIDI channel 1.
 <Feedback Plugin="MIDI" Name="LCXL LEDs" UID="" Line="3" Profile="Novation Launch Control XL"/>
 ```
 
-`lcxl-led-bridge.service` starts at boot (Before=`qlcplus.service`, Wants= from `qlcplus`). `midi_wait` only **waits** for both virtual ports — systemd kills ExecStartPre forks. The bridge forwards physical notes/CCs to `LCXL QLC`, drives LEDs over raw MIDI, and replays the cache on reconnect. STOP is seeded red; BLACKOUT stays dark until latched.
+`lcxl-led-bridge.service` starts at boot (Before=`qlcplus.service`, Wants= from `qlcplus`). `midi_wait` only **waits** for both virtual ports — systemd kills ExecStartPre forks. The bridge forwards physical notes/CCs to `LCXL QLC`, drives LEDs over raw MIDI, and replays the cache on reconnect. STOP is seeded red. BLACKOUT follows QLC feedback (UpperValue on, LowerValue off) with no local toggle.
 
 | Env | Default | Meaning |
 |---|---|---|
@@ -49,15 +49,21 @@ Use **User template 1**, MIDI channel 1.
 | `LCXL_TEMPLATE` | `0` | User template 1 |
 | `LCXL_MIDI_CHANNEL` | `1` | Template MIDI channel (reset CC) |
 
-Button off = dark (`LowerValue` colour 12). On: colour buttons and Valko-flash yellow, chasers green, SAVU amber, BLACKOUT red. STOP ALL is always red and goes dark while held. Knob LEDs follow the hardware CC (QLC sliders do not emit MIDI feedback): dark at 0, then dim red → red → amber → yellow → green at the top. BLACKOUT latches so MIDI note-off does not clear the LED.
+Button off = dark (`LowerValue` colour 12). On: colour buttons and Valko-flash yellow, chasers green, SAVU amber, BLACKOUT red (QLC sends UpperValue 30 / LowerValue 24, and the bridge forwards that velocity). STOP ALL is always red and goes dark while held. Knob LEDs follow the hardware CC (QLC sliders do not emit MIDI feedback): dark at 0, then dim red → red → amber → yellow → green at the top.
 
 One-page shows must have Virtual Console page 0 selected (`VC_PAGE|0`). Fader 8 is Grand Master; keep it up. BLACKOUT and Simple Desk channel overrides both look like “MIDI does nothing”.
 
 | Control | Function |
 |---|---|
-| Knob row 1, knobs 1–6 | WiZ R G B W A UV (7 unused; 8 = Valko vilke intensity) |
-| Knob row 2, knobs 1–6 | PAR R G B W A UV (8 = Punaoranssi vilke) |
-| Knob row 3, knobs 1–6 | Varytec + Stairville R G B W; Varytec A UV (8 = Sininen vilke) |
+| Knob row 1, knobs 1–6 | WiZ R G B W A UV |
+| Knob row 1, knob 7 (CC19) | Valko vilke |
+| Knob row 1, knob 8 (CC20) | Tempo. Center ≈ 120 BPM, fully left ≈ 30 (quarter time), fully right ≈ 240 (double time). The bridge still forwards the CC and lights the LED, and after 150 ms of stillness sends a primer tap plus three Note On/Off taps (ch 1, note 120) spaced at `60000/BPM` ms. QLC 5.2.2 has no BPM WebSocket command and does not load `<ControlBPM>`, so these taps do not move chaser tempo on this build. |
+| Knob row 2, knobs 1–6 | PAR R G B W A UV |
+| Knob row 2, knob 7 (CC35) | Punaoranssi vilke |
+| Knob row 2, knob 8 (CC36) | Syaani virta |
+| Knob row 3, knobs 1–6 | Varytec + Stairville R G B W; Varytec A UV |
+| Knob row 3, knob 7 (CC55) | Sininen vilke |
+| Knob row 3, knob 8 (CC56) | Meri ja hehku |
 | Faders 1–4 | All fixtures R G B W (incl. Stairville RGBW) |
 | Faders 5–6 | A / UV on fixtures that have those channels |
 | Fader 7 | Fog |
@@ -65,7 +71,9 @@ One-page shows must have Virtual Console page 0 selected (`VC_PAGE|0`). Fader 8 
 | Top buttons | Punainen, Vihreä, Sininen, Valkoinen, Oranssi, Violetti, SAVU (pidä), BLACKOUT — same columns as faders R G B W A UV Fog GM |
 | Bottom buttons | WiZ kierto, PAR kierto, Lämmin hengitys, Sininen hengitys, Tähtitaivas, Oranssit harvoin, Valkoiset harvoin, STOP ALL |
 
-Taught QLC input channels (Universe 0, User template 1): knobs CC 13–20 / 29–36 / 49–56, faders CC 77–84, top notes 188/190/192/193/195/197/199/176, bottom 200/202/204/205/207/209/211/212.
+Taught QLC input channels (Universe 0, User template 1): knobs CC 13–20 / 29–36 / 49–56, faders CC 77–84, top notes 188/190/192/193/195/197/199/176, bottom 200/202/204/205/207/209/211/212. Tempo's tap is note 120 (QLC channel 248) on the SpeedDial widget.
+
+The 18 chasers, including startup, are `<Tempo>Beats</Tempo>` with step times doubled from the previous time-based show. At the workspace BPM of 120 they match that timing. Syaani virta (1420) ping-pongs a cyan wave. Meri ja hehku (1435) is 14 random fields.
 
 ## WiZ bridge: par6 vs legacy
 
