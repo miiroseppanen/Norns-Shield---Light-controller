@@ -1,3 +1,4 @@
+import re
 from pathlib import Path
 
 from light_console.output.fixtures import parse_fixtures
@@ -89,15 +90,44 @@ def test_prepare_chaser_lab_binds_lcxl_and_keeps_capacity():
     assert '<Adjust Attribute="0" Function="1135"/>' in prepared
     assert '<Adjust Attribute="0" Function="1258"/>' in prepared
     assert '<Adjust Attribute="0" Function="1381"/>' in prepared
+    assert '<Adjust Attribute="0" Function="1420"/>' in prepared
+    assert '<Adjust Attribute="0" Function="1435"/>' in prepared
+    assert '<SpeedDial Caption="Tempo" ID="187">' in prepared
+    assert "<ControlBPM>True</ControlBPM>" in prepared
+    assert '<Input ID="1" Universe="0" Channel="248"/>' in prepared
+    assert prepared.count("<Tempo>Beats</Tempo>") == 18
+    assert "<Tempo>Time</Tempo>" not in prepared
     assert 'Caption="Valko vilke"' in prepared
     assert 'Caption="Punaoranssi vilke"' in prepared
     assert 'Caption="Sininen vilke"' in prepared
+    assert 'Caption="Syaani virta"' in prepared
+    assert 'Caption="Meri ja hehku"' in prepared
+    # Column 7 is the vilke knobs. Column 8 is Tempo, Syaani virta, Meri ja hehku.
+    assert 'Channel="19"/>' in prepared
+    assert 'Channel="35"/>' in prepared
+    assert 'Channel="55"/>' in prepared
+    assert 'Channel="36"/>' in prepared
+    assert 'Channel="56"/>' in prepared
+    assert 'Channel="20"' not in prepared
     assert 'Channel="13"/>' in prepared
     assert 'Channel="77" UpperValue="0"' in prepared
     assert virtual_console_page_index(prepared) == 0
     assert universe_channels(prepared, 1) == 100
     routes = parse_output_routes(prepared)
     assert routes[0].output_ip == "127.0.0.1"
+
+
+def test_chaser_lab_step_and_button_targets_exist():
+    text = CHASER.read_text(encoding="utf-8")
+    ids = set(re.findall(r'<Function ID="(\d+)"', text))
+    steps = re.findall(r"<Step\b[^>]*>(\d+)</Step>", text)
+    adjusts = re.findall(r'<Adjust\b[^>]*Function="(\d+)"', text)
+    buttons = re.findall(r'<Function ID="(\d+)"/>', text)
+    assert ids
+    assert all(step in ids for step in steps)
+    assert all(fn in ids for fn in adjusts)
+    assert all(fn in ids or fn == "4294967295" for fn in buttons)
+    assert 'Name="startup"' in text and "<Tempo>Beats</Tempo>" in text.split('Name="startup"', 1)[1][:200]
 
 
 def test_chaser_lab_stairvilles_do_not_overlap_u2():
