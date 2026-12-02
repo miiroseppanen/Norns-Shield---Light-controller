@@ -1,5 +1,6 @@
 from pathlib import Path
 
+from light_console.output.fixtures import parse_fixtures
 from light_console.output.mutate import (
     patch_managed_artnet,
     preserve_managed_universe,
@@ -22,7 +23,7 @@ def test_chaser_lab_is_qlc_xml_without_ns_prefixes():
     assert "<!DOCTYPE Workspace>" in text
     assert "ns0:" not in text
     assert 'xmlns="http://www.qlcplus.org/Workspace"' in text
-    assert universe_channels(text, 1) == 52
+    assert universe_channels(text, 1) == 100
 
 
 def test_fixture_profiles_are_qlc_xml():
@@ -30,6 +31,11 @@ def test_fixture_profiles_are_qlc_xml():
         "WiZ RGB.qxf": ("6 Channel", "6ch RGBWAUV"),
         "Oloaxolx 60w Battery Led Par Spot.qxf": ("8ch", "6ch"),
         "Varytec Battery Event Par IP65 6in1.qxf": ("6 Channel", "9 Channel", "11 Channel"),
+        "Stairville Outdoor Stage PAR 12x4W Quad IR RGBW.qxf": (
+            "4 Channel",
+            "6 Channel",
+            "8 Channel",
+        ),
     }
     for name, modes in expected.items():
         text = (FIXTURES / name).read_text(encoding="utf-8")
@@ -80,18 +86,32 @@ def test_prepare_chaser_lab_binds_lcxl_and_keeps_capacity():
     assert 'Caption="Valkoiset harvoin" ID="139">' in prepared
     assert 'Channel="211" LowerValue="24" UpperValue="120"' in prepared
     assert 'Function ID="41" Type="Chaser" Name="startup" Path="Perus"' in prepared
-    assert '<Adjust Attribute="0" Function="430"/>' in prepared
-    assert '<Adjust Attribute="0" Function="499"/>' in prepared
-    assert '<Adjust Attribute="0" Function="568"/>' in prepared
+    assert '<Adjust Attribute="0" Function="1135"/>' in prepared
+    assert '<Adjust Attribute="0" Function="1258"/>' in prepared
+    assert '<Adjust Attribute="0" Function="1381"/>' in prepared
     assert 'Caption="Valko vilke"' in prepared
     assert 'Caption="Punaoranssi vilke"' in prepared
     assert 'Caption="Sininen vilke"' in prepared
     assert 'Channel="13"/>' in prepared
     assert 'Channel="77" UpperValue="0"' in prepared
     assert virtual_console_page_index(prepared) == 0
-    assert universe_channels(prepared, 1) == 52
+    assert universe_channels(prepared, 1) == 100
     routes = parse_output_routes(prepared)
     assert routes[0].output_ip == "127.0.0.1"
+
+
+def test_chaser_lab_stairvilles_do_not_overlap_u2():
+    fx = parse_fixtures(CHASER.read_text(encoding="utf-8"))
+    stairs = [f for f in fx if f.name.startswith("Stairville")]
+    assert [f.fixture_id for f in stairs] == list(range(27, 39))
+    assert [f.start_1 for f in stairs] == list(range(53, 98, 4))
+    assert all(f.universe_id == 1 and f.channels == 4 and f.mode == "4 Channel" for f in stairs)
+    occupied: dict[tuple[int, int], str] = {}
+    for f in fx:
+        for ch in range(f.address, f.address + f.channels):
+            key = (f.universe_id, ch)
+            assert key not in occupied, f"overlap {occupied[key]} vs {f.name}"
+            occupied[key] = f.name
 
 
 def test_reload_chaser_lab_keeps_live_air2dmx_and_incoming_channels():
@@ -100,7 +120,7 @@ def test_reload_chaser_lab_keeps_live_air2dmx_and_incoming_channels():
     plan = apply_plan_for(TargetId.AIR2DMX, AIR2DMX_FALLBACK_IP, lan_uid="192.168.88.246")
     current = set_artnet_universe_channels(patch_managed_artnet(prepared, plan), 1, 33)
     merged = preserve_managed_universe(prepared, current)
-    assert universe_channels(merged, 1) >= 52
+    assert universe_channels(merged, 1) == 100
     assert parse_output_routes(merged)[1].output_ip == AIR2DMX_FALLBACK_IP
     assert 'UID="1-1.4:0"' in merged
     assert parse_output_routes(merged)[0].output_ip == "127.0.0.1"
