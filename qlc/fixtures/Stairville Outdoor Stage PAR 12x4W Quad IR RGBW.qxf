@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE FixtureDefinition>
+<FixtureDefinition xmlns="http://www.qlcplus.org/FixtureDefinition">
+ <Creator>
+  <Name>Q Light Controller Plus</Name>
+  <Version>5.2.2</Version>
+  <Author>Miiro Seppänen</Author>
+ </Creator>
+ <Manufacturer>Stairville</Manufacturer>
+ <Model>Outdoor Stage PAR 12x4W Quad IR RGBW</Model>
+ <Type>Color Changer</Type>
+ <Channel Name="Dimmer" Preset="IntensityMasterDimmer"/>
+ <Channel Name="Red" Preset="IntensityRed"/>
+ <Channel Name="Green" Preset="IntensityGreen"/>
+ <Channel Name="Blue" Preset="IntensityBlue"/>
+ <Channel Name="White" Preset="IntensityWhite"/>
+ <Channel Name="Strobe">
+  <Group Byte="0">Shutter</Group>
+  <Capability Min="0" Max="18" Preset="ShutterOpen">No strobe</Capability>
+  <Capability Min="19" Max="255" Preset="StrobeSlowToFast">Strobe slow to fast</Capability>
+ </Channel>
+ <Channel Name="Programme">
+  <Group Byte="0">Effect</Group>
+  <Capability Min="0" Max="35">No function (manual RGBW)</Capability>
+  <Capability Min="36" Max="71">Programme 01 (static colours, ch 7 selects)</Capability>
+  <Capability Min="72" Max="107">Programme 02</Capability>
+  <Capability Min="108" Max="143">Programme 03</Capability>
+  <Capability Min="144" Max="179">Programme 04</Capability>
+  <Capability Min="180" Max="215">Programme 05</Capability>
+  <Capability Min="216" Max="251">Programme 06</Capability>
+  <Capability Min="252" Max="255">Programme 07</Capability>
+ </Channel>
+ <Channel Name="Programme colour / speed" Preset="SpeedSlowToFast"/>
+ <Mode Name="4 Channel">
+  <Channel Number="0">Red</Channel>
+  <Channel Number="1">Green</Channel>
+  <Channel Number="2">Blue</Channel>
+  <Channel Number="3">White</Channel>
+ </Mode>
+ <Mode Name="6 Channel">
+  <Channel Number="0">Dimmer</Channel>
+  <Channel Number="1" ActsOn="0">Red</Channel>
+  <Channel Number="2" ActsOn="0">Green</Channel>
+  <Channel Number="3" ActsOn="0">Blue</Channel>
+  <Channel Number="4" ActsOn="0">White</Channel>
+  <Channel Number="5">Strobe</Channel>
+ </Mode>
+ <Mode Name="8 Channel">
+  <Channel Number="0">Dimmer</Channel>
+  <Channel Number="1" ActsOn="0">Red</Channel>
+  <Channel Number="2" ActsOn="0">Green</Channel>
+  <Channel Number="3" ActsOn="0">Blue</Channel>
+  <Channel Number="4" ActsOn="0">White</Channel>
+  <Channel Number="5">Programme</Channel>
+  <Channel Number="6">Programme colour / speed</Channel>
+  <Channel Number="7">Strobe</Channel>
+ </Mode>
+ <Physical>
+  <Bulb Type="LED" Lumens="0" ColourTemperature="0"/>
+  <Dimensions Weight="3" Width="250" Height="250" Depth="150"/>
+  <Lens Name="Other" DegreesMin="25" DegreesMax="25"/>
+  <Focus Type="Fixed" PanMax="0" TiltMax="0"/>
+  <Technical PowerConsumption="55" DmxConnector="3-pin"/>
+ </Physical>
+</FixtureDefinition>
