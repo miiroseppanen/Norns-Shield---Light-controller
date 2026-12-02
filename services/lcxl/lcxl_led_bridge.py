@@ -11,7 +11,8 @@ The bridge drives the physical Launch Control XL (Mk1) LEDs:
     input). CC is mapped to colour: 0 = off, then dim red -> red -> amber ->
     yellow -> green, and sent as Set LED SysEx over raw MIDI.
   * BLACKOUT (note 48): QLC sends off on MIDI note-off; the bridge latches so
-    the LED follows the toggle. Colour is red, same as STOP ALL.
+    the LED follows the toggle. Colour is red.
+  * STOP ALL (note 84): always red; goes dark while the pad is held.
   * Everything else (faders, other CCs) is ignored.
 
 The last state of every LED is cached and replayed whenever the controller
@@ -26,10 +27,12 @@ from __future__ import annotations
 import ctypes
 import ctypes.util
 import os
+import re
 import signal
 import subprocess
 import threading
 import time
+from typing import NamedTuple
 
 VIRTUAL_PORT = os.environ.get("LCXL_LED_PORT", "LCXL LEDs")
 DEVICE_MATCH = os.environ.get("LCXL_DEVICE_MATCH", "Launch Control XL")
@@ -110,6 +113,135 @@ def physical_rawmidi_port(ports: list[tuple[str, str]] | None = None) -> str | N
         return override
     rows = list_rawmidi_ports() if ports is None else ports
     return next((hw for hw, name in rows if is_physical_rawmidi(hw, name)), None)
+
+
+_CLIENT_RE = re.compile(r"^client\s+(\d+):\s+'([^']*)'")
+_PORT_RE = re.compile(r"^\s+(\d+)\s+'([^']*)'")
+_ADDR_RE = re.compile(r"(\d+):(\d+)")
+
+
+class SeqPort(NamedTuple):
+    client: int
+    port: int
+    client_name: str
+    port_name: str
+    connecting_to: tuple[tuple[int, int], ...] = ()
+    connected_from: tuple[tuple[int, int], ...] = ()
+
+
+def _seq_addrs(blob: str) -> tuple[tuple[int, int], ...]:
+    return tuple((int(a), int(b)) for a, b in _ADDR_RE.findall(blob))
+
+
+def parse_aconnect_list(text: str) -> list[SeqPort]:
+    """Parse `aconnect -l` into sequencer ports. Client numbers are not hardcoded."""
+    ports: list[SeqPort] = []
+    client_id: int | None = None
+    client_name = ""
+    current: dict | None = None
+
+    def flush() -> None:
+        nonlocal current
+        if current is None:
+            return
+        ports.append(
+            SeqPort(
+                client=current["client"],
+                port=current["port"],
+                client_name=current["client_name"],
+                port_name=current["port_name"],
+                connecting_to=tuple(current["connecting_to"]),
+                connected_from=tuple(current["connected_from"]),
+            )
+        )
+        current = None
+
+    for raw in text.splitlines():
+        headed = _CLIENT_RE.match(raw)
+        if headed:
+            flush()
+            client_id = int(headed.group(1))
+            client_name = headed.group(2).strip()
+            continue
+        ported = _PORT_RE.match(raw)
+        if ported and client_id is not None:
+            flush()
+            current = {
+                "client": client_id,
+                "port": int(ported.group(1)),
+                "client_name": client_name,
+                "port_name": ported.group(2).strip(),
+                "connecting_to": [],
+                "connected_from": [],
+            }
+            continue
+        if current is None:
+            continue
+        stripped = raw.strip()
+        if stripped.startswith("Connecting To:"):
+            current["connecting_to"].extend(_seq_addrs(stripped.split(":", 1)[1]))
+        elif stripped.startswith("Connected From:"):
+            current["connected_from"].extend(_seq_addrs(stripped.split(":", 1)[1]))
+    flush()
+    return ports
+
+
+def find_qlc_output(ports: list[SeqPort]) -> SeqPort | None:
+    return next((p for p in ports if p.client_name.strip().lower() == "qlcplus"), None)
+
+
+def find_leds_input(ports: list[SeqPort], virtual_port: str = VIRTUAL_PORT) -> SeqPort | None:
+    needle = virtual_port.lower()
+    return next(
+        (
+            p
+            for p in ports
+            if needle in p.port_name.lower() or needle in p.client_name.lower()
+        ),
+        None,
+    )
+
+
+def qlc_feedback_commands(
+    ports: list[SeqPort], *, virtual_port: str = VIRTUAL_PORT
+) -> list[list[str]]:
+    """aconnect argv list: drop QLC->hardware LED steal, then attach QLC to LCXL LEDs."""
+    qlc = find_qlc_output(ports)
+    if qlc is None:
+        return []
+    src = f"{qlc.client}:{qlc.port}"
+    cmds: list[list[str]] = []
+    by_addr = {(p.client, p.port): p for p in ports}
+    for dest in qlc.connecting_to:
+        peer = by_addr.get(dest)
+        if peer is None:
+            continue
+        label = f"{peer.client_name} {peer.port_name}"
+        if is_physical_lcxl(peer.client_name) or is_physical_lcxl(peer.port_name) or is_physical_lcxl(label):
+            cmds.append(["aconnect", "-d", src, f"{dest[0]}:{dest[1]}"])
+    leds = find_leds_input(ports, virtual_port)
+    if leds is None:
+        return cmds
+    dst = (leds.client, leds.port)
+    already = dst in qlc.connecting_to or (qlc.client, qlc.port) in leds.connected_from
+    if not already:
+        cmds.append(["aconnect", src, f"{leds.client}:{leds.port}"])
+    return cmds
+
+
+def apply_qlc_feedback_link() -> None:
+    try:
+        text = subprocess.check_output(["aconnect", "-l"], text=True, timeout=2)
+    except (OSError, subprocess.SubprocessError) as exc:
+        print(f"[LCXL] aconnect -l failed: {exc!r}", flush=True)
+        return
+    for argv in qlc_feedback_commands(parse_aconnect_list(text)):
+        try:
+            subprocess.check_call(argv, timeout=2)
+        except (OSError, subprocess.SubprocessError) as exc:
+            print(f"[LCXL] {' '.join(argv)} failed: {exc!r}", flush=True)
+        else:
+            print(f"[LCXL] {' '.join(argv)}", flush=True)
 
 
 def knob_colour(value: int) -> int:
@@ -213,7 +345,10 @@ class RawMidiOut:
 class Bridge:
     def __init__(self) -> None:
         self.lock = threading.Lock()
-        self.cache: dict[tuple, list[int]] = {}
+        chan = (MIDI_CHANNEL - 1) & 0x0F
+        self.cache: dict[tuple, list[int]] = {
+            ("note", chan, STOP_NOTE): [0x90 | chan, STOP_NOTE, RED],
+        }
         self.out = None
         self.out_name: str | None = None
 
@@ -256,6 +391,9 @@ class Bridge:
                 prev = self.cache.get(key)
                 lit = prev is not None and prev[2] not in (0, OFF)
                 out = [out[0], out[1], OFF if lit else RED]
+            elif key[0] == "note" and key[2] == STOP_NOTE:
+                vel = out[2]
+                out = [out[0], out[1], OFF if vel not in (0, OFF) else RED]
             changed = self.cache.get(key) != out
             self.cache[key] = out
             if changed:
@@ -313,7 +451,7 @@ def main() -> int:
             bridge.on_feedback((raw, 0))
         elif status in (0x90, 0x80) and data1 == STOP_NOTE:
             vel = data2 if status == 0x90 else 0
-            bridge.on_feedback(([0x90, STOP_NOTE, RED if vel else OFF], 0))
+            bridge.on_feedback(([0x90 | (raw[0] & 0x0F), STOP_NOTE, vel], 0))
 
     # One MidiIn used only to list ports. Opening a new client every poll leaks.
     scanner = rtmidi.MidiIn()
@@ -336,12 +474,13 @@ def main() -> int:
             try:
                 port = RawMidiOut(found)
             except Exception as exc:
-                print(f"[LCXL] open failed: {found}: {exc!r}", flush=True)
+                print(f"[LCXL] open failed: {found}: {exc!r} (will retry)", flush=True)
             else:
                 with bridge.lock:
                     bridge.out, bridge.out_name = port, found
                 print(f"[LCXL] connected: {found}", flush=True)
                 bridge.replay()
+        apply_qlc_feedback_link()
         if knob_in_name and tap_name != knob_in_name:
             _close_midi(knob_in)
             knob_in, knob_in_name = None, None

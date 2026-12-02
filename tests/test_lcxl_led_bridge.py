@@ -49,6 +49,26 @@ def test_knob_cc_becomes_set_led_sysex_for_template():
     assert out == [0xF0, 0x00, 0x20, 0x29, 0x02, 0x11, 0x78, 0, 8, L.GREEN, 0xF7]
 
 
+def test_stop_all_is_red_idle_and_dark_while_pressed():
+    bridge = L.Bridge()
+    sent = []
+
+    class Out:
+        def send_message(self, m):
+            sent.append(list(m))
+
+    bridge.out = Out()
+    assert bridge.cache[("note", 0, 84)][2] == L.RED
+    bridge.on_feedback(([0x90, 84, 15], 0))
+    assert sent[-1] == [0x90, 84, L.OFF]
+    bridge.on_feedback(([0x90, 84, 0], 0))
+    assert sent[-1] == [0x90, 84, L.RED]
+    n = len(sent)
+    bridge.on_feedback(([0x90, 84, 12], 0))
+    assert sent[-1] == [0x90, 84, L.RED]
+    assert len(sent) == n + 1
+
+
 def test_blackout_latches_red_and_ignores_note_off():
     bridge = L.Bridge()
     sent = []
@@ -109,6 +129,88 @@ def test_close_out_releases_port():
     assert closed == ["close", "delete"]
 
 
+ACONNECT_BOOT = """
+client 0: 'System' [type=kernel]
+    0 'Timer           '
+client 14: 'Midi Through' [type=kernel]
+    0 'Midi Through Port-0'
+client 28: 'Launch Control XL' [type=kernel,card=3]
+    0 'Launch Control XL Launch Contro'
+	Connecting To: 128:0
+    1 'Launch Control XL HUI'
+client 128: 'qlcplus' [type=user,pid=1599]
+    0 '__QLC__         '
+	Connected From: 28:0
+client 132: 'python3' [type=user,pid=4000]
+    0 'LCXL LEDs'
+"""
+
+ACONNECT_LINKED = """
+client 28: 'Launch Control XL' [type=kernel,card=3]
+    0 'Launch Control XL Launch Contro'
+	Connecting To: 128:0
+client 128: 'qlcplus' [type=user,pid=1599]
+    0 '__QLC__         '
+	Connecting To: 132:0
+	Connected From: 28:0
+client 132: 'python3' [type=user,pid=4000]
+    0 'LCXL LEDs'
+	Connected From: 128:0
+"""
+
+ACONNECT_STEAL = """
+client 28: 'Launch Control XL' [type=kernel,card=3]
+    0 'Launch Control XL Launch Contro'
+	Connected From: 128:0
+client 128: 'qlcplus' [type=user,pid=1599]
+    0 '__QLC__         '
+	Connecting To: 28:0
+client 132: 'python3' [type=user,pid=4000]
+    0 'LCXL LEDs'
+"""
+
+
+def test_aconnect_attaches_qlc_feedback_to_virtual_port():
+    ports = L.parse_aconnect_list(ACONNECT_BOOT)
+    qlc = L.find_qlc_output(ports)
+    leds = L.find_leds_input(ports)
+    assert qlc is not None and leds is not None
+    assert qlc.port_name == "__QLC__"
+    assert leds.port_name == "LCXL LEDs"
+    assert L.qlc_feedback_commands(ports) == [["aconnect", "128:0", "132:0"]]
+    assert L.qlc_feedback_commands(L.parse_aconnect_list(ACONNECT_LINKED)) == []
+
+
+def test_aconnect_drops_qlc_output_to_physical_lcxl():
+    cmds = L.qlc_feedback_commands(L.parse_aconnect_list(ACONNECT_STEAL))
+    assert cmds[0] == ["aconnect", "-d", "128:0", "28:0"]
+    assert cmds[-1] == ["aconnect", "128:0", "132:0"]
+
+
+def test_start_script_vendors_rtmidi_and_does_not_pkill():
+    text = (ROOT / "packaging/start-lcxl-led-bridge.sh").read_text()
+    assert "apt-get download python3-rtmidi libjack0" in text
+    assert "lcxl_led_bridge.py" in text
+    assert "pkill" not in text
+    assert "flock -n" in text
+
+
+def test_replay_keeps_stop_red_and_does_not_light_blackout():
+    bridge = L.Bridge()
+    sent = []
+
+    class Out:
+        def send_message(self, m):
+            sent.append(list(m))
+
+    bridge.out = Out()
+    assert ("note", 0, 48) not in bridge.cache
+    bridge.replay()
+    assert sent[0] == L.reset_leds(1)
+    assert [0x90, 84, L.RED] in sent
+    assert not any(len(m) > 2 and m[0] & 0xF0 == 0x90 and m[1] == 48 for m in sent)
+
+
 def test_cache_keeps_last_value_per_led():
     bridge = L.Bridge()
     sent = []
@@ -125,4 +227,5 @@ def test_cache_keeps_last_value_per_led():
     sent.clear()
     bridge.replay()
     assert sent[0] == L.reset_leds(1)
-    assert len(sent) == 3
+    assert len(sent) == 1 + len(bridge.cache)
+    assert [0x90, 84, L.RED] in sent
