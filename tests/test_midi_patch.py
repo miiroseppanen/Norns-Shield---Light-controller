@@ -9,7 +9,11 @@ from light_console.machine import (
     ShieldMachineProfile,
     load_machine_profile,
 )
-from light_console.midi_wait import wait_for_launchpad
+from light_console.midi_wait import (
+    start_lcxl_led_bridge,
+    wait_for_launchpad,
+    wait_for_lcxl_leds,
+)
 from light_console.qxw import (
     format_midi_report,
     prepare_file,
@@ -336,3 +340,43 @@ def test_wait_for_launchpad_returns_when_visible():
     wait_src = (ROOT / "light_console/midi_wait.py").read_text()
     assert "28" not in wait_src
     assert "client" not in wait_src.lower() or "client number" in wait_src
+    assert "start_lcxl_led_bridge()" in wait_src
+    assert "wait_for_lcxl_leds()" in wait_src
+    assert "start-lcxl-led-bridge.sh" in wait_src
+    assert wait_src.index("start_lcxl_led_bridge()") < wait_src.index(
+        "wait_for_launchpad(profile)"
+    )
+
+
+def test_wait_for_lcxl_leds_times_out_and_still_ok():
+    seen = {"n": 0}
+
+    def missing():
+        seen["n"] += 1
+        return False
+
+    clock = {"t": 0.0}
+
+    def now():
+        return clock["t"]
+
+    def sleep(dt):
+        clock["t"] += dt
+
+    present = wait_for_lcxl_leds(timeout_s=1.0, visible=missing, now=now, sleep=sleep)
+    assert present is False
+    assert seen["n"] >= 2
+
+
+def test_start_lcxl_led_bridge_runs_script_when_present(tmp_path):
+    script = tmp_path / "start-lcxl-led-bridge.sh"
+    script.write_text("#!/bin/bash\n")
+    called = []
+    start_lcxl_led_bridge(script=script, run=called.append)
+    assert called == [script]
+
+
+def test_start_lcxl_led_bridge_skips_missing_script(tmp_path):
+    called = []
+    start_lcxl_led_bridge(script=tmp_path / "missing.sh", run=called.append)
+    assert called == []

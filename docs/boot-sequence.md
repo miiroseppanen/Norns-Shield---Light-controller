@@ -5,9 +5,11 @@
 ```
 network / local-fs / sound
         |
-python3 -m light_console.midi_wait   (≤12s, then continue)
+lcxl-led-bridge.service (if enabled; Before=qlcplus)
         |
-qlcplus.service
+python3 -m light_console.midi_wait   (starts LED bridge; ≤12s pad + ≤5s LCXL LEDs)
+        |
+    qlcplus.service
   qlcplus-qml -w -o /home/light/shows/master.qxw
         |
 workspace + Virtual Console refresh   (may be minutes)
@@ -42,6 +44,7 @@ Shield trials that SIGTERM'd at 20s during `Refresh 2D view` were too short. Tha
 | Unit | Role |
 |------|------|
 | `qlcplus.service` | `-w -o /home/light/shows/master.qxw`, midi_wait ExecStartPre |
+| `lcxl-led-bridge.service` | virtual `LCXL LEDs` + raw MIDI out; enable via `packaging/install-lcxl-led-bridge.sh` |
 | `qlc-startup-chaser.service` | `python3 -m light_console.startup_chaser` |
 | `light-console.service` | OLED status / shutdown |
 | `wizbridge.service` | **not enabled** |
@@ -52,7 +55,7 @@ Install: `sudo bash packaging/install-appliance.sh`
 
 See [`docs/cold-boot.md`](cold-boot.md). Do not fail a boot because WebAccess is still refreshing.
 
-- `midi_wait`: ≤12s, then QLC starts whether or not the pad appeared
+- `midi_wait`: starts the LCXL LED bridge, waits ≤12s for the Launchpad and ≤5s for `LCXL LEDs`, then QLC starts whether or not they appeared
 - QLC process start: seconds after midi_wait
 - Virtual Console / WebAccess: **up to ~360s** (production Pi ~4 min after process start)
 - `qlc-startup-chaser.service`: `TimeoutStartSec=360`

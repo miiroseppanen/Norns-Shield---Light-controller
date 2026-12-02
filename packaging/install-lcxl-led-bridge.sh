@@ -1,7 +1,8 @@
 #!/bin/bash
 # Install LCXL LED bridge: apt python3-rtmidi + systemd unit.
 # Enables the unit at boot (Before=qlcplus). Does not touch master.qxw,
-# restart QLC, or enable wizbridge.
+# restart QLC, or enable wizbridge. midi_wait can start the same bridge
+# without this unit via packaging/start-lcxl-led-bridge.sh.
 # Run on the Shield: sudo bash packaging/install-lcxl-led-bridge.sh
 set -euo pipefail
 

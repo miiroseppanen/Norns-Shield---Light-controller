@@ -1,7 +1,8 @@
 """Wait a bounded time for the Shield Launchpad before QLC starts.
 
-Exits 0 whether the pad appears or not. Does not start, stop, or restart QLC.
-Does not use ALSA client numbers.
+Also starts the LCXL LED bridge so the virtual feedback port exists before
+QLC opens MIDI. Exits 0 whether the pad appears or not. Does not start,
+stop, or restart QLC. Does not use ALSA sequencer numbers.
 """
 
 from __future__ import annotations
@@ -12,13 +13,17 @@ import subprocess
 import sys
 import time
 from collections.abc import Callable
+from pathlib import Path
 
 from light_console.machine import ShieldMachineProfile, load_machine_profile
 from light_console.status.midi import launchpad_usb_present
 
 LOG = logging.getLogger("wait-launchpad")
 DEFAULT_TIMEOUT_S = 12.0
+LED_WAIT_S = 5.0
 POLL_S = 0.4
+LED_PORT_NAME = "LCXL LEDs"
+START_SCRIPT = Path(__file__).resolve().parents[1] / "packaging/start-lcxl-led-bridge.sh"
 
 
 def launchpad_visible(profile: ShieldMachineProfile) -> bool:
@@ -73,6 +78,61 @@ def wait_for_launchpad(
     return False
 
 
+def lcxl_leds_visible() -> bool:
+    return LED_PORT_NAME in _cmd_text(["aconnect", "-l"])
+
+
+def start_lcxl_led_bridge(
+    *,
+    script: Path | None = None,
+    run: Callable[[Path], None] | None = None,
+) -> None:
+    path = script or START_SCRIPT
+    if not path.is_file():
+        LOG.warning("LCXL LED start script missing (%s)", path)
+        return
+    runner = run or _run_led_start
+    try:
+        runner(path)
+    except Exception as exc:
+        LOG.warning("LCXL LED bridge start failed: %s", exc)
+
+
+def _run_led_start(path: Path) -> None:
+    subprocess.run(
+        [str(path)],
+        capture_output=True,
+        text=True,
+        timeout=20,
+        check=False,
+    )
+
+
+def wait_for_lcxl_leds(
+    *,
+    timeout_s: float = LED_WAIT_S,
+    visible: Callable[[], bool] | None = None,
+    now: Callable[[], float] = time.monotonic,
+    sleep: Callable[[float], None] = time.sleep,
+) -> bool:
+    probe = visible or lcxl_leds_visible
+    deadline = now() + max(0.0, timeout_s)
+    if probe():
+        LOG.warning("LCXL LED port present (%s)", LED_PORT_NAME)
+        return True
+    while now() < deadline:
+        sleep(min(POLL_S, max(0.0, deadline - now())))
+        if probe():
+            LOG.warning("LCXL LED port present (%s)", LED_PORT_NAME)
+            return True
+    LOG.warning(
+        "LCXL LED port not seen in %.0fs (%s); starting QLC anyway",
+        timeout_s,
+        LED_PORT_NAME,
+    )
+    return False
+
+
 def _cmd_text(argv: list[str]) -> str:
     binary = argv[0]
     if shutil.which(binary) is None:
@@ -87,12 +147,15 @@ def _cmd_text(argv: list[str]) -> str:
 def main(argv: list[str] | None = None) -> int:
     del argv
     logging.basicConfig(level=logging.WARNING, format="%(message)s")
+    start_lcxl_led_bridge()
     try:
         profile = load_machine_profile()
     except Exception as exc:
         LOG.warning("Launchpad wait skipped: %s; starting QLC anyway", exc)
+        wait_for_lcxl_leds()
         return 0
     wait_for_launchpad(profile)
+    wait_for_lcxl_leds()
     return 0
 
 
